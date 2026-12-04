@@ -105,7 +105,7 @@ def build(f: dict, result: dict, answers: dict, partner=None) -> dict:
             "years": years, "months": months, "periods": periods}
 
 
-STYLE = T.style("재물운", """
+STYLE = T.style("재물사주", """
 [재물운 규칙]
 - 독자는 돈을 모으고 싶거나, 언제 나아질지 궁금한 사람입니다. 현실적이고 구체적으로 씁니다.
 - 근거는 '재물 재료'(돈 버는 형 type, 재성·식상·비겁 개수, 재물 점수 t_score와 표시 t_signs, 좋은 해·달)를 먼저 씁니다.

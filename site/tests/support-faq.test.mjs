@@ -26,7 +26,7 @@ test('재구매 금액 답은 실제 할인 계산과 같다', () => {
   const life = PRODUCTS.lifetime?.price ?? Object.values(PRODUCTS).find(p => p.id === 'lifetime')?.price;
   assert.equal(life, 49800);
   assert.ok(list.includes(`29,800원 리포트는 ${won(discounted(29800))}`));
-  assert.ok(list.includes(`평생사주는 ${won(discounted(life))}`));
+  assert.ok(list.includes(`평생총운은 ${won(discounted(life))}`));
 });
 
 test('결제 수단 답은 결제 화면 수단과 같다', () => {

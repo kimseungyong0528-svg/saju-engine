@@ -29,7 +29,7 @@ function revealCompute(p,d,lib){
  const area=p.id==='lifetime'?null:tst.areaView(fp,v,texts,p.id),parts=p.id==='lifetime'?null:tst.areaParts(fp,v,texts,p.id);
  return {name:r.name,r,R,T:texts,area,parts,map:rv.luckMap(fp,v.sex,p.id,texts,revealStartYear(),revealShownStart(p,d,rv)),fill:tst.fill,A:texts.AREAS,pair:revealPair(p,d,lib,fp),answers:{...(d.answers||{})},ab:abPreview(),cmp:revealCompare(p,lib),boundary:rv.boundaryLines(data,v,v.calendar==='lunar'?date.solarDate:v.birth),note:id=>tst.situationNote(id,d.answers,texts),jie:data.jie};
 }
-// 깊은 궁합·재회사주: 그 사람 사주와 함께 본 '두 사람 궁합 점수'(saju/pair.py pair_score 와 같은 계산, 리포트에 같은 점수가 나온다).
+// 연인궁합·재회사주: 그 사람 사주와 함께 본 '두 사람 궁합 점수'(saju/pair.py pair_score 와 같은 계산, 리포트에 같은 점수가 나온다).
 function revealPair(p,d,lib,fp){
  if(!['intimate','reunion'].includes(p.id)||!d.partner||!personValid(d.partner))return null;
  const {eng,data,rv}=lib,o=d.partner,od=validateBirthDate(o);
@@ -210,7 +210,7 @@ function revealPage(p,i){
   // 한 페이지 (사장님 2026-11-03): 다섯 장면을 줄이지 않고 그대로 위에서 아래로 이어 붙인다. 버튼은 마지막(결제) 하나.
   if(REVEAL_ONE_PAGE)revealState.scene=n=REVEAL_SCENES-1;
   const body=REVEAL_ONE_PAGE?[rvScene0,rvScene1,rvScene2,rvScene3,rvScene4].map((f,k)=>`<section class="rv-sec" id="rv-sec-${k}">${f(p,v)}</section>`).join(''):[rvScene0,rvScene1,rvScene2,rvScene3,rvScene4][n](p,v);
-  const cta=n===REVEAL_SCENES-1?`${({intimate:'깊은 궁합'})[p.id]||p.short||p.name} 전체 리포트 받기`:n===2&&p.id==='newyear'?'내 운이 들어오는 달 보기':RV_CTA[n];
+  const cta=n===REVEAL_SCENES-1?`${({intimate:'연인궁합'})[p.id]||p.short||p.name} 전체 리포트 받기`:n===2&&p.id==='newyear'?'내 운이 들어오는 달 보기':RV_CTA[n];
   app.innerHTML=`<div class="shell flow reveal-flow" style="--accent:${p.color}">${progress(p,i)}${REVEAL_ONE_PAGE?'':`<div class="rv-dots" aria-label="${n+1} / ${REVEAL_SCENES}">${Array.from({length:REVEAL_SCENES},(_,k)=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div>`}<main id="main"><div class="flow-content rv-body"><button type="button" class="rv-edit" data-rv-edit>입력한 정보 고치기</button>${n===0&&typeof savedCoupon==='function'&&savedCoupon()?'<button type="button" class="rv-edit" data-rv-skip>이야기 건너뛰기</button>':''}${body}</div></main>${n===REVEAL_SCENES-1?bottom(p,i,cta).replace('<div class="flow-bottom">','<div class="flow-bottom rv-bottom">'+rvNearCta(p,v)):bottom(p,i,cta)}</div>`;
   document.activeElement?.blur?.();
   const next=document.querySelector('[data-next]'),back=document.querySelector('.back-square');

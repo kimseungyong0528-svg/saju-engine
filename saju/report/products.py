@@ -14,17 +14,17 @@ SITE_URL = os.environ.get("SAJU_SITE_URL", "https://unmyeong-saju.com").rstrip("
 PRODUCTS = [
     {"id": "newyear", "name": "금월선녀의 2027 신년운세", "category": "운세/평생운", "price": 29800, "original": 55000,
      "line": "2027년, 나에게 어떤 해가 될까요"},
-    {"id": "lifetime", "name": "금월선녀의 평생사주", "category": "운세/평생운", "price": 49800, "original": 110000,
+    {"id": "lifetime", "name": "금월선녀의 평생총운", "category": "운세/평생운", "price": 49800, "original": 110000,
      "line": "지나온 나를 이해하고 앞으로의 길을 만나다"},
     {"id": "romance", "name": "금월선녀의 연애사주", "category": "연애/재회", "price": 29800, "original": 55000,
      "line": "다음 사랑은 어떤 모습으로 올까요"},
     {"id": "reunion", "name": "금월선녀의 재회사주", "category": "연애/재회", "price": 29800, "original": 55000,
      "line": "끝나지 않은 마음, 다시 이어질 수 있을까"},
-    {"id": "intimate", "name": "금월선녀의 깊은 궁합", "category": "연애/재회", "price": 29800, "original": 55000,
+    {"id": "intimate", "name": "금월선녀의 연인궁합", "category": "연애/재회", "price": 29800, "original": 55000,
      "line": "말하지 못한 마음까지, 우리 얼마나 닮았을까"},
-    {"id": "wealth", "name": "금월선녀의 재물운", "category": "금전", "price": 29800, "original": 55000,
+    {"id": "wealth", "name": "금월선녀의 재물사주", "category": "금전", "price": 29800, "original": 55000,
      "line": "내 삶의 결실은 언제 익어갈까요"},
-    {"id": "career", "name": "금월선녀의 직업·이직운", "category": "금전", "price": 29800, "original": 55000,
+    {"id": "career", "name": "금월선녀의 직장·이직운", "category": "금전", "price": 29800, "original": 55000,
      "line": "나에게 맞는 일, 움직여야 할 순간"},
     {"id": "business", "name": "금월선녀의 사업운", "category": "금전", "price": 29800, "original": 55000,
      "line": "내가 키우는 일, 사업의 다음 장을 읽다"},
@@ -62,7 +62,7 @@ def _screen(f: dict):
 def _first_good(f: dict, pid: str, current: str = "") -> tuple[str, str] | None:
     """그 상품의 결제 전 12년 지도에서 처음 나오는 좋은 해와 그 해의 설명(화면 문장 그대로). 제1조항: 화면과 다른 해를 말하지 않는다.
     current: 지금 읽는 책. 그 책의 지도에서 조심할 표시가 있는 해는 고르지 않는다
-    (손님 테스트 3차: 평생사주 지도는 2034년이 '큰 변화'인데 직업운 안내가 '2034년은 자리의 별'이라고 했다)."""
+    (손님 테스트 3차: 평생총운 지도는 2034년이 '큰 변화'인데 직업운 안내가 '2034년은 자리의 별'이라고 했다)."""
     from .. import reveal as RV
     from ..taster import fill, texts
     fp, sex = _screen(f)
@@ -98,7 +98,7 @@ def hooks(f: dict, current: str = "") -> dict[str, str]:
     year_line = lambda pid, tail: (lambda g: f"{g[0]}년은 {g[1]}예요. " if g else tail)(_first_good(f, pid, current))
     return {
         "lifetime": (f"{name} 님의 일간은 {dm['stem']}({dm['element_name']})이고 사주의 틀은 {ieyo(f['gyeokguk']['name'])}. "
-                     "성격, 일, 돈, 연애, 건강과 앞으로의 10년 운, 연도별·월별 운세까지 인생 전체를 15장, 100쪽이 넘는 한 권으로 풀어 드려요. 다른 리포트가 한 가지 주제를 깊게 본다면, 평생사주는 모든 주제를 함께 봐요."),
+                     "성격, 일, 돈, 연애, 건강과 앞으로의 10년 운, 연도별·월별 운세까지 인생 전체를 15장, 100쪽이 넘는 한 권으로 풀어 드려요. 다른 리포트가 한 가지 주제를 깊게 본다면, 평생총운은 모든 주제를 함께 봐요."),
         "romance": ((f"태어날 때 받은 {name} 님의 여덟 글자 안에 배우자를 뜻하는 {spouse_group}이 {n_spouse}개 있어요. " if n_spouse
                      else f"태어날 때 받은 {name} 님의 여덟 글자 안에는 배우자를 뜻하는 {spouse_group}이 없어서, 인연은 바깥에서 들어오는 해를 잡는 것이 중요해요. ")
                     + (f"{', '.join(peach)}도 있어 사람을 끌어당기는 힘이 있어요. " if peach else "")
@@ -129,12 +129,12 @@ def _newyear_hook(f: dict) -> str:
     return hook(f)
 
 
-# 사이트 카테고리 탭 순서: 신년운세(2026-10-13 맨 위 배너) → 연애(연애사주, 깊은 궁합) → 재회 → 금전(재물·직업·사업) → 건강 → 인생총운(평생사주)
+# 사이트 카테고리 탭 순서: 신년운세(2026-10-13 맨 위 배너) → 연애(연애사주, 연인궁합) → 재회 → 금전(재물·직업·사업) → 건강 → 인생총운(평생총운)
 SITE_ORDER = ("newyear", "romance", "intimate", "reunion", "wealth", "career", "business", "health", "lifetime")
 
 
 def no_love_books(f: dict, current: str = "") -> bool:
-    """연애사주('다음 사랑')·재회사주('헤어진 인연')를 권하지 않을 손님: 결혼했거나 연애 중, 깊은 궁합을 산(함께 산) 손님, 60세 이상
+    """연애사주('다음 사랑')·재회사주('헤어진 인연')를 권하지 않을 손님: 결혼했거나 연애 중, 연인궁합을 산(함께 산) 손님, 60세 이상
     (손님 테스트 3·4차: 결혼 35주년 선물 책·68세 손님 책 끝에 '다음 사랑은…'). 책 끝 추천, 보너스 쪽 링크가 같은 기준을 쓴다."""
     rel = str((f.get("order") or {}).get("relationship") or "")
     status = str(((f.get("theme") or {}).get("data") or {}).get("status") or "")
@@ -149,10 +149,10 @@ def no_love_books(f: dict, current: str = "") -> bool:
 
 def cross_sell(f: dict, current: str = "lifetime", site: str | None = None, first: list[str] | None = None,
                coupon: str | None = None) -> list[dict]:
-    """다른 상품 안내. 사이트 카테고리 순서(신년운세→연애→재회→금전→건강→인생총운)로 두고 평생사주는 맨 끝.
+    """다른 상품 안내. 사이트 카테고리 순서(신년운세→연애→재회→금전→건강→인생총운)로 두고 평생총운은 맨 끝.
     first는 예전 호출과 맞추려고 받기만 한다(2026-10-12 사장님 요청으로 순서를 바꾸지 않음)."""
     h = hooks(f, current)
-    # 결혼했거나 연애 중인 손님(깊은 궁합을 산 손님 포함)에게 '다음 사랑'·'헤어진 인연' 책은 권하지 않는다(손님 테스트 3차: 결혼 35주년 선물 책 끝에 '다음 사랑은…')
+    # 결혼했거나 연애 중인 손님(연인궁합을 산 손님 포함)에게 '다음 사랑'·'헤어진 인연' 책은 권하지 않는다(손님 테스트 3차: 결혼 35주년 선물 책 끝에 '다음 사랑은…')
     coupled = no_love_books(f, current)
     items = [{**p, "url": product_url(p["id"], site, coupon), "hook": h.get(p["id"], ""),
               "price_text": f"{p['price']:,}원", "original_text": f"{p['original']:,}원",

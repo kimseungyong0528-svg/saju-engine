@@ -2718,8 +2718,8 @@ function personValid(value={}){
 const PRODUCTS=[
   {
     "id": "lifetime",
-    "name": "금월선녀의 평생사주",
-    "short": "평생사주",
+    "name": "금월선녀의 평생총운",
+    "short": "평생총운",
     "guide": "금월선녀",
     "category": "운세/평생운",
     "color": "#d8bb78",
@@ -2760,8 +2760,8 @@ const PRODUCTS=[
   },
   {
     "id": "intimate",
-    "name": "금월선녀의 깊은 궁합",
-    "short": "깊은 궁합",
+    "name": "금월선녀의 연인궁합",
+    "short": "연인궁합",
     "guide": "금월선녀",
     "category": "연애/재회",
     "color": "#d5a090",
@@ -2774,8 +2774,8 @@ const PRODUCTS=[
   },
   {
     "id": "wealth",
-    "name": "금월선녀의 재물운",
-    "short": "재물운",
+    "name": "금월선녀의 재물사주",
+    "short": "재물사주",
     "guide": "금월선녀",
     "category": "금전",
     "color": "#d8bb78",
@@ -2788,8 +2788,8 @@ const PRODUCTS=[
   },
   {
     "id": "career",
-    "name": "금월선녀의 직업·이직운",
-    "short": "직업·이직운",
+    "name": "금월선녀의 직장·이직운",
+    "short": "직장·이직운",
     "guide": "금월선녀",
     "category": "금전",
     "color": "#d8bb78",

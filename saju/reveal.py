@@ -55,7 +55,7 @@ def _marker(fp: FourPillars, sex: str):
         "boss": lambda p: has(p, ["상관"]),
         "bigmoney": lambda p: has(p, ["편재"]),
         "make": lambda p: has(p, ["식신"]),
-        # 연애사주·평생사주(사장님 2026-10-30): '인연의 별' 하나로 묶지 않고 배우자 별·도화·합을 따로 짚는다
+        # 연애사주·평생총운(사장님 2026-10-30): '인연의 별' 하나로 묶지 않고 배우자 별·도화·합을 따로 짚는다
         "spouse": lambda p: has(p, ["정관" if sex == "female" else "정재"]),
         "peach": lambda p: p["branch"] == PEACH_OF[db],
         # 재회사주: 배우자 자리와 육합하는 달이 가장 좋은 달, 반합하는 달이 다시 이어지기 쉬운 달
@@ -83,7 +83,7 @@ def _mark_key(key: str, sex: str) -> str:
 
 def ny_verdict(fp: FourPillars, sex: str) -> tuple[str, int]:
     """무료 풀이 '2027년 운'이 좋은 쪽인지 조심할 쪽인지와 그 점수. 맛보기 TOP3에 든 쪽을 따르고, 들지 않았으면 50점 이상이 좋은 쪽.
-    평생사주 12년 지도의 2027년 칸과 리포트의 2027년 점수가 이것을 그대로 따른다(제1조항: 한 고객에게 2027년이 좋다·나쁘다를 엇갈리게 말하지 않는다)."""
+    평생총운 12년 지도의 2027년 칸과 리포트의 2027년 점수가 이것을 그대로 따른다(제1조항: 한 고객에게 2027년이 좋다·나쁘다를 엇갈리게 말하지 않는다)."""
     r = taster.reading(fp, "", sex)
     score = r["scores"]["newyear"]
     if any(a["id"] == "newyear" for a in r["good"]):

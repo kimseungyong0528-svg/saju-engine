@@ -1,4 +1,4 @@
-"""평생사주 PDF 만들기.
+"""평생총운 PDF 만들기.
 
 예) python -m saju.report --name 홍길동 --sex male --birth 1990-05-15 --time 10:30 --region 1100000000 --out report.pdf
     ANTHROPIC_API_KEY가 있으면 Claude가 본문을 쓰고, 없거나 --draft면 초안 글로 만든다.

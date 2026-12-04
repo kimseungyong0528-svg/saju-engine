@@ -1,4 +1,4 @@
-// 상대 생일 없이 보는 재회사주(2026-11-05): 재회사주만 생일 없이 접수되고, 깊은 궁합은 여전히 생일이 있어야 한다.
+// 상대 생일 없이 보는 재회사주(2026-11-05): 재회사주만 생일 없이 접수되고, 연인궁합은 여전히 생일이 있어야 한다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ test('재회사주: 상대 생일을 몰라도 접수된다', () => {
   assert.equal(d.paymentAllowed, true, d.code);
   assert.equal(d.payload.partner.birthUnknown, true);
 });
-test('재회사주: 표시 없이 생일이 비면 막는다. 깊은 궁합은 늘 생일이 필요하다', () => {
+test('재회사주: 표시 없이 생일이 비면 막는다. 연인궁합은 늘 생일이 필요하다', () => {
   assert.equal(assess({ productId: 'reunion', self, partner: { name: 'x' }, answers: {} }).code, 'PARTNER_BIRTH_REQUIRED');
   assert.equal(assess({ productId: 'intimate', self, partner: { name: 'x', birthUnknown: true }, answers: {} }).code, 'PARTNER_BIRTH_REQUIRED');
 });

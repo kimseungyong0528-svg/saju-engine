@@ -88,7 +88,7 @@ def main() -> None:
             "_fp": taster.pillars_from_result(r),
             "boundary": _boundary(r),
         })
-    # 깊은 궁합·재회사주 결제 전 화면의 '두 사람 궁합 점수': 손님 i와 손님 i+7을 짝지어 본다
+    # 연인궁합·재회사주 결제 전 화면의 '두 사람 궁합 점수': 손님 i와 손님 i+7을 짝지어 본다
     edges = [c for c in cases if c.get("edge")]
     cases = [c for c in cases if not c.get("edge")]
     for i, c in enumerate(cases):

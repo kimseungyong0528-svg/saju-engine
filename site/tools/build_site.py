@@ -117,7 +117,7 @@ def patch_texts(s: str, b: dict) -> str:
               ".shell.sales .chapter { margin: 12px 0; padding: 24px 22px; }"
               ".shell.sales .faq { padding: 20px 24px 0; } .shell.sales .faq h2 { margin-bottom: 12px; } .shell.sales .faq details { padding: 15px 0; }"
               ".shell.checkout .checkout-content { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }")
-    # 첫 화면 섹션 제목·설명 (사장님 문구, 2026-10-13). 평생사주는 건강운과 같은 '인생 총운' 줄로 옮김.
+    # 첫 화면 섹션 제목·설명 (사장님 문구, 2026-10-13). 평생총운은 건강운과 같은 '인생 총운' 줄로 옮김.
     s = _swap(s, "<h2>오리지널 사주</h2><p>연애, 궁합, 재회부터 나의 평생운까지</p></div>${cards(['romance','intimate','reunion','lifetime'])}",
               "<h2>오리지널 연애 사주</h2><p>나의 연애, 재회, 궁합까지 운명적인 사랑 이야기</p></div>${cards(['romance','reunion','intimate'])}")
     s = _swap(s, "<h2>나의 금전운</h2><p>재물, 직업·이직, 사업의 이야기를 차례로</p>",
@@ -127,7 +127,7 @@ def patch_texts(s: str, b: dict) -> str:
     # 첫 화면(전체)과 카테고리 탭의 상품 카드, 검색 결과에서 가격을 뺀다(2026-10-21 사장님 요청).
     # 가격은 마지막 접수 화면에서만 보인다.
     s = _swap(s, "<div class=\"product-meta\"><strong>${p.name}</strong>${priceLabel(p)}</div>", "<div class=\"product-meta\"><strong>${p.name}</strong></div>")
-    # 연애사주·깊은 궁합 카드는 제목 붓글씨가 그림 안에 들어간 포스터 그림을 쓴다(2026-10-21 사장님이 고른 그림).
+    # 연애사주·연인궁합 카드는 제목 붓글씨가 그림 안에 들어간 포스터 그림을 쓴다(2026-10-21 사장님이 고른 그림).
     # 그림에 제목이 있으니 카드 위 글씨와 어둡게 덮는 그늘은 뺀다. 상품 소개 화면 그림은 그대로.
     s = _swap(s, "return `<a href=\"${link(p)}\" class=\"product-card\">${art(p,p.id+'.cover','product-cover',`<h3>${p.short}</h3><p>${p.line}</p>`)}",
               "const poster=CARD_POSTERS[p.id];return `<a href=\"${link(p)}\" class=\"product-card${poster?' poster-card':''}\">${art(p,p.id+(poster?'.card':'.cover'),'product-cover',poster?'':`<h3>${p.short}</h3><p>${p.line}</p>`)}")
@@ -184,7 +184,7 @@ def patch_texts(s: str, b: dict) -> str:
     s = _swap(s, "<p>현재는 접수 가능 여부만 확인하며, 실제 결제·사주 분석·이메일 발송은 진행되지 않습니다.</p><p>날짜가 불확실하거나 핵심 분석이 불가능하면 구매를 제한하고 필요한 정보를 안내합니다.</p>",
               "<p>사주 결과는 결제 후 개인별로 새로 작성하는 디지털 콘텐츠입니다. 결과 PDF를 이메일로 보낸 뒤에는 단순 변심으로 인한 청약철회가 제한됩니다(전자상거래법 제17조 제2항).</p><p>결과를 보내기 전에는 전액 환불할 수 있습니다. 이메일이 오지 않거나 결과에 오류가 있으면 다시 보내드리거나 환불해 드립니다.</p>")
     s = _swap(s, "<p>현재는 화면 확인용 미리보기입니다. 입력한 이름, 출생 정보, 질문과 이메일은 이 브라우저 세션에 보관됩니다. 접수 가능 여부 확인을 누르면 출생 정보와 상품 질문을 이 사이트의 접수 서버에서 검사합니다. 현재 검사 서버는 요청 본문을 저장하거나 외부 업체에 전달하지 않습니다.</p><p>정식 운영 전 수집 목적, 보관 기간, 처리 위탁과 운영자 정보를 별도로 확정해야 합니다.</p>",
-              "<p>사주 결과를 작성하고 이메일로 보내기 위해 이름, 성별, 생년월일과 양력·음력, 태어난 시간, 태어난 지역, 질문, 이메일을 받습니다. 재회사주·깊은 궁합은 상대방(애인·배우자 등)의 같은 출생 정보도 받습니다.</p><p>출생 정보와 질문은 결과 메일을 보내는 즉시 지웁니다. 자세한 내용은 개인정보 처리방침에서 확인할 수 있어요.</p>")
+              "<p>사주 결과를 작성하고 이메일로 보내기 위해 이름, 성별, 생년월일과 양력·음력, 태어난 시간, 태어난 지역, 질문, 이메일을 받습니다. 재회사주·연인궁합은 상대방(애인·배우자 등)의 같은 출생 정보도 받습니다.</p><p>출생 정보와 질문은 결과 메일을 보내는 즉시 지웁니다. 자세한 내용은 개인정보 처리방침에서 확인할 수 있어요.</p>")
     s = _swap(s, '<p class="fine-print">결과는 자동 검증을 통과한 뒤 발행됩니다. 현재 전체 풀이·결제·PDF 발행은 준비 중이에요.</p>',
               '<p class="fine-print">결제 후 사주 결과를 작성하고 자동 검사를 거쳐 이메일로 보내드려요.</p>')
 
@@ -311,7 +311,7 @@ def add_newyear(s: str) -> str:
         "STORY_FACES.newyear={...STORY_FACES.lifetime,neural:{...STORY_FACES.lifetime.neural,atlas:'assets/geumwol/blank.png'},"
         "smile:{...STORY_FACES.lifetime.smile,atlas:'assets/geumwol/blank.png'}};}\n"
         "function home(){"))
-    # 상단 카테고리: 인생총운 → 운세/평생운. 신년운세와 평생사주가 이 탭에 들어가고 신년운세가 첫 번째.
+    # 상단 카테고리: 인생총운 → 운세/평생운. 신년운세와 평생총운이 이 탭에 들어가고 신년운세가 첫 번째.
     s = _swap(s, 'const CATEGORIES=["전체","연애","재회","금전","건강","인생총운"];', 'const CATEGORIES=["전체","연애","재회","금전","건강","운세/평생운"];')
     s = _swap(s, '"guide": "금월선녀",\n    "category": "인생총운",', '"guide": "금월선녀",\n    "category": "운세/평생운",')
     s = _swap(s, "'인생 총운':'인생총운',", "'인생 총운':'운세/평생운','인생총운':'운세/평생운',")
@@ -536,7 +536,7 @@ def fix_detail_copy(s: str) -> str:
 
 def fix_flows(s: str) -> str:
     """질문 보기 고치기(손님 테스트 2026-10-28). 접수 규칙(intake.mjs)에도 들어가야 하므로 write_intake_module 보다 먼저 부른다.
-    - 깊은 궁합 '알고 지낸 기간': 25년 함께한 부부도 고를 수 있게 3년 넘는 보기를 나눈다."""
+    - 연인궁합 '알고 지낸 기간': 25년 함께한 부부도 고를 수 있게 3년 넘는 보기를 나눈다."""
     s = _swap(s, "choice('duration','서로 알고 지낸 기간은 얼마나 되나요?',['3개월 미만','3~6개월','6개월~1년','1~3년','3년 이상'],true)",
               "choice('duration','서로 알고 지낸 기간은 얼마나 되나요?',['3개월 미만','3~6개월','6개월~1년','1~3년','3~10년','10년 이상'],true)")
     # 질문 보기 더하기(손님 테스트): 연애사주 '짝사랑', 사업운 '부업'·'매출 감소'. 리포트 프로그램은 이 답을 이미 안다.
@@ -681,7 +681,7 @@ def extras_data() -> dict:
         sections = importlib.import_module(f"saju.report.{mod}").SECTIONS
         toc[pid] = [[num, title, desc] for num, title, desc in sections if str(num).isdigit()]
     from saju.report.render import PRODUCT
-    header = {pid: PRODUCT.get(pid, {}).get("header", "平生四柱") for pid in REPORT_MODULES}
+    header = {pid: PRODUCT.get(pid, {}).get("header", "平生總運") for pid in REPORT_MODULES}
     return {"toc": toc, "header": header, "event": NEWYEAR_EVENT, "bundle": True}
 
 
@@ -758,7 +758,7 @@ def add_sales_pages(s: str) -> str:
     """재물운·직업운에도 리포트 안내 화면을 붙인다(2026-10-27 사장님: 대충이라도 만들어 목차·미리보기를 거기에, 나중에 다시 고침)."""
     s = _swap(s, "'언제 나아질지 궁금해요','잠시 쉬고 있어요'],true),checkout]",
               "'언제 나아질지 궁금해요','잠시 쉬고 있어요'],true),"
-              "scene('ready','나의 재물운을\\n한 권에 담았어요','돈이 들어오는 길과 새는 곳, 좋은 해와 조심할 해를 차례로 확인해 보세요.','재물운 리포트 살펴보기'),sales,checkout]")
+              "scene('ready','나의 재물운을\\n한 권에 담았어요','돈이 들어오는 길과 새는 곳, 좋은 해와 조심할 해를 차례로 확인해 보세요.','재물사주 리포트 살펴보기'),sales,checkout]")
     s = _swap(s, "{...question,title:'직업에 관해 꼭 묻고 싶은 것이 있나요?'},checkout],",
               "{...question,title:'직업에 관해 꼭 묻고 싶은 것이 있나요?'},"
               "scene('ready','나의 직업운을\\n한 권에 담았어요','나에게 맞는 일과 이직하기 좋은 시기를 차례로 확인해 보세요.','직업운 리포트 살펴보기'),sales,checkout],")
@@ -800,7 +800,7 @@ def add_discounts(s: str) -> str:
               "orderName:(config.productNames?.[productId]??'운명서재 사주 결과')+(draft.extras.length?` 외 ${draft.extras.length}건`:''),")
     s = _swap(s, "e.message==='COUPON_NOT_AVAILABLE'?'체험용 쿠폰은 실제 결제에 사용할 수 없어요.'",
               "e.message==='COUPON_INVALID'?'재구매 할인 링크를 확인하지 못했어요. 리포트 안의 링크로 다시 들어와 결제해주세요.'"
-              ":e.message==='BUNDLE_INCOMPLETE'?((typeof showBundleGap==='function'&&showBundleGap())||'함께 살 리포트의 질문(재회사주·깊은 궁합은 상대방 정보)을 채워 주세요. 사지 않으려면 그 상품의 체크를 풀어 주세요.')"
+              ":e.message==='BUNDLE_INCOMPLETE'?((typeof showBundleGap==='function'&&showBundleGap())||'함께 살 리포트의 질문(재회사주·연인궁합은 상대방 정보)을 채워 주세요. 사지 않으려면 그 상품의 체크를 풀어 주세요.')"
               ":e.message==='EMAIL_REQUIRED'?'이메일 주소를 다시 확인해 주세요. 끝(.com, .net)까지 넣어야 해요. 예: name@naver.com'")
     return s
 

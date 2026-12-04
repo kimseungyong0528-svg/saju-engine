@@ -62,7 +62,7 @@
   from = "/bw"
   to = "/p/wealth/?from=bw"
   status = 302
-# 블로그 → 깊은 궁합
+# 블로그 → 연인궁합
 [[redirects]]
   from = "/bc"
   to = "/p/intimate/?from=bc"

@@ -91,7 +91,7 @@ test('친구 초대·할인 메일은 없다: 초대 링크(ref)는 할인되지
   assert.equal((await t.call('GET', '/api/unsubscribe?h=x&t=y')).status, 404);
 });
 
-test('재회·깊은궁합 묶음: 상대방 정보가 있는 주문에서만 함께 담긴다', async () => {
+test('재회·연인궁합 묶음: 상대방 정보가 있는 주문에서만 함께 담긴다', async () => {
   const t = setup();
   const partner = { ...self, name: '이상대', sex: 'male', birth: '1993-07-01' };
   const q = await (await t.call('POST', '/api/quote', { ...draft, productId: 'reunion', partner, answers: { breakup: '3개월 이내예요' },

@@ -7,7 +7,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { PRODUCTS, intakePayload, evaluateIntake } from './intake.mjs';
 
 export const PERCENT = 10;
-// 묶음에 함께 담을 수 있는 상품. 재회·깊은궁합은 상대방 정보가 필요해서, 주 주문에 상대방 정보가 있을 때만 접수 검사를 통과한다.
+// 묶음에 함께 담을 수 있는 상품. 재회·연인궁합은 상대방 정보가 필요해서, 주 주문에 상대방 정보가 있을 때만 접수 검사를 통과한다.
 export const BUNDLE_PRODUCTS = ['newyear', 'romance', 'intimate', 'reunion', 'wealth', 'career', 'business', 'health', 'lifetime'];
 const LABELS = { bundle: '첫 구매 묶음 할인', rebuy: '재구매 할인', trial: '체험단 무료 제공' };
 // 체험단 초대 코드(2026-11-05 사장님 선택 "체험단 후기 30명"): 사장님이 관리 사이트에서 만든 코드 하나로 리포트 한 권(주 상품)을 무료로. 한 번만 쓴다.
@@ -26,7 +26,7 @@ export function bundleWanted(body) {
   return [...new Set(Array.isArray(body?.extras) ? body.extras.map(String) : [])]
     .filter(id => id !== main && BUNDLE_PRODUCTS.includes(id)).slice(0, BUNDLE_PRODUCTS.length);
 }
-// 체크한 상품 가운데 그 상품 질문의 답(재회·깊은궁합은 상대방 정보)이 아직 없어 접수가 안 되는 것.
+// 체크한 상품 가운데 그 상품 질문의 답(재회·연인궁합은 상대방 정보)이 아직 없어 접수가 안 되는 것.
 export const bundleIncomplete = body => bundleWanted(body).filter(id => !evaluateIntake(intakePayload(id, extraBody(body, id))).inputAccepted);
 // 접수가 되는 것만(예전 이름).
 export const bundleItems = body => { const bad = new Set(bundleIncomplete(body)); return bundleWanted(body).filter(id => !bad.has(id)); };

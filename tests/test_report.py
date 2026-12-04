@@ -1,4 +1,4 @@
-"""평생사주 리포트: 재료, 목차, 글 형식, PDF 쪽수."""
+"""평생총운 리포트: 재료, 목차, 글 형식, PDF 쪽수."""
 
 from datetime import date
 from types import SimpleNamespace

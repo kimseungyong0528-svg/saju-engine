@@ -61,7 +61,7 @@ function marker(fp, sex) {
     boss: p => has(p, ['상관']),
     bigmoney: p => has(p, ['편재']),
     make: p => has(p, ['식신']),
-    // 연애사주·평생사주(사장님 2026-10-30): '인연의 별' 하나로 묶지 않고 배우자 별·도화·합을 따로 짚는다
+    // 연애사주·평생총운(사장님 2026-10-30): '인연의 별' 하나로 묶지 않고 배우자 별·도화·합을 따로 짚는다
     spouse: p => has(p, [sex === 'female' ? '정관' : '정재']),
     peach: p => p.branch === PEACH_OF[db],
     // 재회사주: 배우자 자리와 육합하는 달이 가장 좋은 달, 반합하는 달이 다시 이어지기 쉬운 달
@@ -82,7 +82,7 @@ const markKey = (key, sex) => key === 'spouse' ? key + (sex === 'female' ? '_f' 
 // 상품 하나의 지도: 12년(지지 열두 개가 한 번씩 다 돈다)(신년운세는 2027년 열두 달)마다 좋은·조심할 표시.
 // 돌려주는 값: { unit:'year'|'month', cells:[{label, ko, hanja, good:[key], bad:[key]}], good:{key:[label]}, bad:{key:[label]}, weak }
 // 무료 풀이 '2027년 운'이 좋은 쪽인지 조심할 쪽인지(맛보기 TOP3에 든 쪽, 들지 않았으면 50점 이상이 좋은 쪽)와 점수.
-// 평생사주 12년 지도의 2027년 칸과 리포트의 2027년 점수가 이것을 따른다(saju/reveal.py ny_verdict 와 같다, 제1조항).
+// 평생총운 12년 지도의 2027년 칸과 리포트의 2027년 점수가 이것을 따른다(saju/reveal.py ny_verdict 와 같다, 제1조항).
 export function nyVerdict(fp, sex, T) {
   const r = reading(fp, { name: '', sex }, T), score = r.scores.newyear;
   if (r.good.some(a => a.id === 'newyear')) return ['good', score];
@@ -141,7 +141,7 @@ export function luckMap(fp, sex, product, T, startYear = FIRST_YEAR, start = nul
   return cap ? { unit, cells, good, bad, weak } : { unit, cells, good, bad, weak, pow };
 }
 
-// ── 두 사람 궁합 점수(깊은 궁합·재회사주 결제 전 화면) ─────────────────
+// ── 두 사람 궁합 점수(연인궁합·재회사주 결제 전 화면) ─────────────────
 // saju/pair.py compare·pair_score 와 같은 계산. 리포트의 '두 사람 궁합 점수'가 이 점수 그대로다(제1조항).
 const PK = (a, b) => (a < b ? a + ',' + b : b + ',' + a);
 const PSET = arr => new Set(arr.map(([a, b]) => PK(a, b)));
