@@ -1,4 +1,4 @@
-"""주제 사주 7종(사업운은 13장)(재회·깊은 궁합·재물·직업·사업·건강·2027 신년운세): 목차, 쪽수, 두 사람 상품, 다른 상품 안내."""
+"""주제 사주 7종(사업운은 13장)(재회·연인궁합·재물·직업·사업·건강·2027 신년운세): 목차, 쪽수, 두 사람 상품, 다른 상품 안내."""
 
 from datetime import date
 import importlib
@@ -79,7 +79,7 @@ def test_pdf_50_pages_and_cross_sell(pid, tmp_path):
 
 def test_lifetime_and_romance_writer_untouched():
     from saju.report import ClaudeWriter
-    assert ClaudeWriter.final_section == "15" and "'평생사주'" in ClaudeWriter.style
+    assert ClaudeWriter.final_section == "15" and "'평생총운'" in ClaudeWriter.style
     for pid in THEME_PRODUCTS:
         M = importlib.import_module(f"saju.report.{pid}")
         assert "{name}" in M.STYLE

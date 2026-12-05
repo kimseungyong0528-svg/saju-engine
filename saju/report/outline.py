@@ -1,4 +1,4 @@
-"""평생사주 목차(114쪽 기준)를 쪽 단위로 만든다.
+"""평생총운 목차(114쪽 기준)를 쪽 단위로 만든다.
 
 목차 원본: /mnt/project-files/plan/lifetime-report-toc.md (2026-10-11 확정)
 각 쪽은 제목, 그림(figure), 고정 글(static), AI가 쓸 글 칸(slot)으로 이뤄진다.

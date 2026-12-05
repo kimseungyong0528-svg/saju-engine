@@ -48,7 +48,7 @@ test('시험 키일 때 사장님 이메일이 아닌 주문은 결제창까지�
 test('payment-config: 키가 다 있어야 결제가 열린다', async () => {
   let t = setup();
   let c = await (await t.call('GET', '/api/payment-config')).json();
-  assert.equal(c.customerAnalysisReady, true); assert.equal(c.clientKey, 'test_ck'); assert.equal(c.productNames.lifetime, '금월선녀의 평생사주');
+  assert.equal(c.customerAnalysisReady, true); assert.equal(c.clientKey, 'test_ck'); assert.equal(c.productNames.lifetime, '금월선녀의 평생총운');
   t = setup({ env: { ...ENV, RESEND_API_KEY: '' } });
   c = await (await t.call('GET', '/api/payment-config')).json();
   assert.equal(c.customerAnalysisReady, false); assert.equal(c.clientKey, '');
@@ -133,8 +133,8 @@ test('결제 승인 성공 흐름', async () => {
   v = await (await t.call('POST', `/api/internal/orders/${o.orderId}/result`, { raw: new Uint8Array([37, 80, 68, 70, 1, 2, 3]), headers: { ...w, 'Content-Type': 'application/pdf' } })).json();
   assert.equal(v.status, 'email_accepted'); assert.equal(v.pdfAvailable, true); assert.equal(t.calls.email.length, 1);
   const pdf = await t.call('GET', `/api/orders/${o.orderId}/pdf`, { headers: auth });
-  assert.ok(pdf.headers.get('content-disposition').includes(encodeURIComponent('김테스트님의 평생사주 - 금월선녀의 운명서재.pdf')));
-  assert.equal((await (await t.call('GET', `/api/orders/${o.orderId}`, { headers: auth })).json()).fileName, '김테스트님의 평생사주 - 금월선녀의 운명서재.pdf');
+  assert.ok(pdf.headers.get('content-disposition').includes(encodeURIComponent('김테스트님의 평생총운 - 금월선녀의 운명서재.pdf')));
+  assert.equal((await (await t.call('GET', `/api/orders/${o.orderId}`, { headers: auth })).json()).fileName, '김테스트님의 평생총운 - 금월선녀의 운명서재.pdf');
   assert.equal(pdf.headers.get('content-type'), 'application/pdf'); assert.equal((await pdf.arrayBuffer()).byteLength, 7);
   // 다시 보내기: 같은 키는 한 번, 최대 3번
   const rk = { ...auth, 'Idempotency-Key': 'r1' };

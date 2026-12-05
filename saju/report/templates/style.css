@@ -1,4 +1,4 @@
-/* 평생사주 리포트 · 동양풍 도안 (한지 바탕, 먹색 글씨, 붉은 낙관)
+/* 평생총운 리포트 · 동양풍 도안 (한지 바탕, 먹색 글씨, 붉은 낙관)
    모든 글자 14pt 이상. */
 @font-face { font-family: "Gowun Batang"; src: url("../fonts/GowunBatang-Regular.ttf"); font-weight: 400; }
 @font-face { font-family: "Gowun Batang"; src: url("../fonts/GowunBatang-Bold.ttf"); font-weight: 700; }
@@ -10,7 +10,7 @@
 @page {
   size: A4; margin: 24mm 20mm 22mm; background: #f1e9d6;
   border: 3.5pt double #3a2e22; padding: 6mm 7mm;
-  @top-left { content: "平生四柱"; font-family: "Song Myung", "Noto Serif CJK KR", serif; font-size: 14pt; color: #3d362c; vertical-align: bottom; padding-bottom: 2mm; }
+  @top-left { content: "平生總運"; font-family: "Song Myung", "Noto Serif CJK KR", serif; font-size: 14pt; color: #3d362c; vertical-align: bottom; padding-bottom: 2mm; }
   @top-right { content: string(customer); font-family: "Gowun Batang", "Noto Serif CJK KR", serif; font-size: 14pt; color: #3d362c; vertical-align: bottom; padding-bottom: 2mm; }
   @bottom-center { content: counter(page); font-family: "Gowun Batang", "Noto Serif CJK KR", serif; font-size: 14pt; color: #3d362c; vertical-align: top; padding-top: 2mm; }
 }

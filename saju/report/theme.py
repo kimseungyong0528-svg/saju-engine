@@ -1,6 +1,6 @@
-"""주제 사주(재회·깊은 궁합·재물·직업·사업·건강)가 같이 쓰는 도구.
+"""주제 사주(재회·연인궁합·재물·직업·사업·건강)가 같이 쓰는 도구.
 
-평생사주 모듈은 이 파일을 쓰지 않는다. 연애사주는 screen_years·reveal_fix만 같이 쓴다(제1조항).
+평생총운 모듈은 이 파일을 쓰지 않는다. 연애사주는 screen_years·reveal_fix만 같이 쓴다(제1조항).
 상품 모듈은 build(f, result, answers, partner) → f["theme"]를 만들고, 그 안에
 label(AI에게 보낼 재료 이름), digest(AI에게 보낼 값), periods(대운별 t_score, 그래프용)를 둔다.
 """
@@ -264,9 +264,9 @@ def chart_brief(f: dict) -> dict:
 
 
 def style(product_name: str, extra: str) -> str:
-    """평생사주 글쓰기 규칙을 바탕으로 상품 규칙을 더한다."""
+    """평생총운 글쓰기 규칙을 바탕으로 상품 규칙을 더한다."""
     from .writer import STYLE_RULES
-    return STYLE_RULES.replace("사주 리포트 '평생사주'", f"사주 리포트 '{product_name}'").replace(
+    return STYLE_RULES.replace("사주 리포트 '평생총운'", f"사주 리포트 '{product_name}'").replace(
         "- 물상 그림은 한 장에 한두 번만 씁니다. 고전 이름(자평진전, 적천수)은 2장의 '사주의 뼈대와 흐름' 쪽에서만 소개합니다.",
         "- 물상 그림은 한 장에 한두 번만 씁니다. 고전 이름(자평진전, 적천수)은 쓰지 않습니다.") + extra
 

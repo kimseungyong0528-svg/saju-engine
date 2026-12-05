@@ -67,7 +67,7 @@ test('결제 전 이야기 화면: 상품별 점수 글과 해·달 지도가 �
   }
 });
 
-test('두 사람 궁합 점수(깊은 궁합·재회사주 결제 전 화면)가 파이썬 리포트와 같다', async () => {
+test('두 사람 궁합 점수(연인궁합·재회사주 결제 전 화면)가 파이썬 리포트와 같다', async () => {
   const { pairScore } = await import('../public/assets/free/reveal.mjs');
   const bad = [];
   for (const c of cases) {

@@ -56,7 +56,7 @@ def test_make_pdf_from_site_payload(tmp_path, product, answers, partner):
     from saju.report.writer import facts_digest
     seen = facts_digest(r["facts"])["무료 맛보기에서 고객이 본 내용"]
     assert len(seen["좋은 운"]) == 3 and len(seen["조심할 운"]) == 3
-    # '이 상품을 산 이유'는 이 상품이 맛보기 6개(8개 운 중 위 3·아래 3)에 들었거나 평생사주일 때만 있다
+    # '이 상품을 산 이유'는 이 상품이 맛보기 6개(8개 운 중 위 3·아래 3)에 들었거나 평생총운일 때만 있다
     from saju import taster
     from saju.chart import analyze_person
     view = taster.reading_for_person(analyze_person(SELF, current_year=2026))

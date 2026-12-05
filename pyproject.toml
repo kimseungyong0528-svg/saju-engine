@@ -1,7 +1,7 @@
 [project]
 name = "saju-engine"
 version = "0.2.0"
-description = "운명서재 사주 엔진: 만세력, 사주팔자, 오행, 십신, 대운, 평생사주 PDF"
+description = "운명서재 사주 엔진: 만세력, 사주팔자, 오행, 십신, 대운, 평생총운 PDF"
 requires-python = ">=3.11"
 dependencies = [
     "ephem>=4.1",

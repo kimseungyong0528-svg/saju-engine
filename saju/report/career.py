@@ -1,4 +1,4 @@
-"""직업·이직운 리포트(50쪽 이상): 일하는 스타일, 맞는 직무, 조직 성향, 이직·승진 시기.
+"""직장·이직운 리포트(50쪽 이상): 일하는 스타일, 맞는 직무, 조직 성향, 이직·승진 시기.
 
 목차 원본: /mnt/project-files/plan/career-report-toc.md (2026-10-11, 인터뷰 주제 20가지 반영)
 사이트 입력: 내 정보, 가장 큰 고민(concern), 질문.
@@ -128,8 +128,8 @@ def build(f: dict, result: dict, answers: dict, partner=None) -> dict:
             "years": years, "months": months, "periods": periods}
 
 
-STYLE = T.style("직업·이직운", """
-[직업·이직운 규칙]
+STYLE = T.style("직장·이직운", """
+[직장·이직운 규칙]
 - 독자는 취업, 이직, 재취업, 창업, 적성을 고민하는 사람입니다. 현실적인 직무 이름과 장면으로 씁니다.
 - 근거는 '직업 재료'(일하는 형 style, 십신 개수, 맞는 분야 fields와 역할 roles, 일의 흐름 점수 t_score와 표시 t_signs, 이직하기 좋은 해)를 먼저 씁니다.
 - 직업은 하나로 단정하지 않고 '이런 조건의 일'과 예시 여러 개로 씁니다.

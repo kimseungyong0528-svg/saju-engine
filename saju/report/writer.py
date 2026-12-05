@@ -30,7 +30,7 @@ DEFAULT_MODEL = os.environ.get("SAJU_WRITER_MODEL", "claude-haiku-5-5")
 FINAL_MODEL = os.environ.get("SAJU_WRITER_FINAL_MODEL", "claude-opus-5-5")
 EFFORT = os.environ.get("SAJU_WRITER_EFFORT", "medium")
 
-STYLE_RULES = """당신은 사주 리포트 '평생사주'의 본문을 쓰는 작가입니다.
+STYLE_RULES = """당신은 사주 리포트 '평생총운'의 본문을 쓰는 작가입니다.
 
 [독자]
 - 사주를 처음 보는 일반인이 재미와 취미로 읽습니다.
@@ -277,7 +277,7 @@ FIX_RULES = """[고쳐 쓰기]
 
 
 class ClaudeWriter:
-    # 상품마다 바꿔 쓰는 글쓰기 규칙(기본값은 평생사주)
+    # 상품마다 바꿔 쓰는 글쓰기 규칙(기본값은 평생총운)
     style = STYLE_RULES
     final_section = FINAL_SECTION
     final_rules = FINAL_RULES

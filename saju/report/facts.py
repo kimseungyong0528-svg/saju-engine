@@ -353,8 +353,8 @@ NY_AREA = {"career": "work", "wealth": "money", "business": "biz", "romance": "l
 
 def _attach_2027(f: dict, result: dict) -> None:
     """제1조항: 2027년 달은 신년운세 계산(saju/report/newyear.py year_months) 한 곳에서만 매긴다.
-    평생사주 달력의 2027년 달 점수는 신년운세 달 점수 그대로이고, 다른 책의 2027년 달에는 신년운세 분야 점수(ny_areas)를 붙여 그대로 쓰게 한다
-    (손님 테스트 4차: 신년운세 '6월 조심할 달 40점'인데 평생사주 달력은 6월 64점, 연애사주와 신년운세 연애 달 점수가 1~12점 달랐다)."""
+    평생총운 달력의 2027년 달 점수는 신년운세 달 점수 그대로이고, 다른 책의 2027년 달에는 신년운세 분야 점수(ny_areas)를 붙여 그대로 쓰게 한다
+    (손님 테스트 4차: 신년운세 '6월 조심할 달 40점'인데 평생총운 달력은 6월 64점, 연애사주와 신년운세 연애 달 점수가 1~12점 달랐다)."""
     from .newyear import TARGET_YEAR, year_months
     _, ny = year_months(f, result)
     by_gz = {m["ganzhi"]: m for m in ny}
