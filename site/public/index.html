@@ -1465,6 +1465,17 @@ html,body,#app{background:#fff}
 .shell:not(.flow) .hero-copy{display:none!important}
 .shell:not(.flow) .product-meta .card-free,.shell:not(.flow) .product-meta .card-price{display:none!important}
 .shell:not(.flow) .banner h3{font-size:clamp(21px,6.4vw,28px)!important;word-break:keep-all}
+/* 홈 순서 (사장님 2026-12-05): 큰 그림 5장 → 연애 → 돈 → 몸과 평생 → 무료 3가지 → 계산 정확도·근거 → 선물 */
+.home-catalog:has(>.hero-wrap)>:nth-child(1){order:1}
+.home-catalog:has(>.hero-wrap)>:nth-child(4){order:2}
+.home-catalog:has(>.hero-wrap)>:nth-child(5){order:3}
+.home-catalog:has(>.hero-wrap)>:nth-child(6){order:4}
+.home-catalog:has(>.hero-wrap)>:nth-child(2){order:5}
+.home-catalog:has(>.hero-wrap)>:nth-child(3){order:6}
+.home-catalog:has(>.hero-wrap)>:nth-child(8){order:7}
+.home-catalog:has(>.hero-wrap)>:nth-child(7){order:8}
+.home-catalog:has(>.hero-wrap)>.taster-after{display:none!important}
+.shell:not(.flow) .product-meta .card-hook{display:none!important}
 </style></head><body><a class="skip" href="#main">본문으로 이동</a><div id="app"></div><div id="overlay"></div><div id="toast" role="status" aria-live="polite"></div><script type="module">
 /* korean-lunar-calendar 0.4.0; https://github.com/usingsky/korean_lunar_calendar_js
 MIT License
