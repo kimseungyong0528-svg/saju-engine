@@ -1655,6 +1655,9 @@ mark{background:linear-gradient(transparent 55%,#e6c77a88 55%);color:inherit}
 .cw-set s{font-size:13px;color:#999}.cw-set strong{font-size:17px}
 .cw-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .co2 .cw-slot[data-slot="33"]{margin:0 0 6px}
+.cw-cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:3;background:#0b0806;pointer-events:none}
+.cover-copy[hidden]{display:none!important}
+.is-cover .layered-story:has(.cw-cover-video) .story-shade,.is-cover .layered-story:has(.cw-cover-video) .story-person-position{display:none}
 </style></head><body><a class="skip" href="#main">본문으로 이동</a><div id="app"></div><div id="overlay"></div><div id="toast" role="status" aria-live="polite"></div><script type="module">
 /* korean-lunar-calendar 0.4.0; https://github.com/usingsky/korean_lunar_calendar_js
 MIT License
@@ -6727,8 +6730,9 @@ function coverSit(p){const M=COVER_SIT[p.id];if(!M||typeof draft!=='function')re
 // First scene of every product: logo + menu on top, big portrait, name · big title · one quote line, one wide button.
 function coverMarkup(p,escape){
  const first=FLOWS[p.id]?.[0]||{},full=p.short||p.name,lead=(full.match(/^(\d+)\s+/)||[])[1]||'',title=lead?full.slice(full.indexOf(' ')+1):full,units=[...title].reduce((n,c)=>n+(c==='·'?.38:c===' '?.3:/\d/.test(c)?.6:.97),0),size=Math.min(96,Math.round(362/Math.max(3.6,units)));
- return `<div class="cover-top"><a class="cover-logo" href="#/" aria-label="${escape(BRAND.name)} 홈으로"><i aria-hidden="true">運命<br>書齋</i><b>${escape(BRAND.name)}</b></a><a class="cover-gift" href="#${escape(pathFor(p,1))}" data-gift-entry="${escape(p.id)}">선물하기</a><button class="icon-btn cover-menu" data-action="menu" aria-label="메뉴 열기">${icon('menu')}</button></div>
- <div class="cover-copy"><span class="cover-name">${escape(p.guide)}</span><h1 class="cover-title" style="--fs:${size}px">${lead?`<small>${escape(lead)}</small>`:''}${escape(title)}</h1>${p.id==='newyear'&&typeof eventDays==='function'&&eventDays()!==null&&EXTRA_DATA.event?.end?(e=>`<p class="cover-deadline">판매 마감 ${e[0]}년 ${Number(e[1])}월 ${Number(e[2])}일</p>`)(EXTRA_DATA.event.end.split('-')):''}${(cs=>`<p class="cover-quote">“ ${escape(cs?cs[0]:COVER_QUOTES[p.id]||(first.title||'').replace(/\n/g,' '))} ”</p>${cs||COVER_SUB[p.id]?`<p class="cover-sub">${escape(cs?cs[1]:COVER_SUB[p.id])}</p>`:''}`)(coverSit(p))}</div>`;
+ const cwv=typeof CW_COVER_VIDEO!=='undefined'&&CW_COVER_VIDEO[p.id];
+ return `${cwv?`<video class="cw-cover-video" autoplay muted loop playsinline preload="auto" poster="${escape(cwv)}.webp" aria-hidden="true"><source src="${escape(cwv)}.webm" type="video/webm"><source src="${escape(cwv)}.mp4" type="video/mp4"></video>`:''}<div class="cover-top"><a class="cover-logo" href="#/" aria-label="${escape(BRAND.name)} 홈으로"><i aria-hidden="true">運命<br>書齋</i><b>${escape(BRAND.name)}</b></a><a class="cover-gift" href="#${escape(pathFor(p,1))}" data-gift-entry="${escape(p.id)}">선물하기</a><button class="icon-btn cover-menu" data-action="menu" aria-label="메뉴 열기">${icon('menu')}</button></div>
+ <div class="cover-copy"${cwv?' hidden':''}><span class="cover-name">${escape(p.guide)}</span><h1 class="cover-title" style="--fs:${size}px">${lead?`<small>${escape(lead)}</small>`:''}${escape(title)}</h1>${p.id==='newyear'&&typeof eventDays==='function'&&eventDays()!==null&&EXTRA_DATA.event?.end?(e=>`<p class="cover-deadline">판매 마감 ${e[0]}년 ${Number(e[1])}월 ${Number(e[2])}일</p>`)(EXTRA_DATA.event.end.split('-')):''}${(cs=>`<p class="cover-quote">“ ${escape(cs?cs[0]:COVER_QUOTES[p.id]||(first.title||'').replace(/\n/g,' '))} ”</p>${cs||COVER_SUB[p.id]?`<p class="cover-sub">${escape(cs?cs[1]:COVER_SUB[p.id])}</p>`:''}`)(coverSit(p))}</div>`;
 }
 
 function storyMarkup(p,s,escape){
@@ -7682,6 +7686,8 @@ const modelContext=document.modelContext;if(modelContext?.registerTool){const to
 // 그림 칸은 크기만 잡아 둔 빈칸(.cw-slot). 그림은 사장님이 챗GPT에서 만들어 넣는다. 말풍선 글은 그림 위에 글자로 얹어 손님 이름이 들어간다.
 // 계산은 결제 전 이야기 화면과 같은 계산기(assets/free)를 쓴다. 사주표 12운성·대운·용신·돈 버는 형은 detail.mjs(리포트와 600명 대조).
 const CW_IDS=['wealth'];
+// 첫 화면 움직이는 그림(사장님 2026-12-06 GIF, 제목 글씨가 그림 안에 있다 → 사이트 제목 글자는 숨김). GIF 4.6MB를 mp4·webm(0.2MB)으로 바꿔 씀.
+var CW_COVER_VIDEO={wealth:'assets/cw/wealth-cover'};
 const cwOn=id=>CW_IDS.includes(id);
 if(cwOn('wealth')){
  COVER_QUOTES.wealth='당신이 얻게 될, 재물의 비밀';delete COVER_SUB.wealth;
