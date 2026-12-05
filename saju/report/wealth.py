@@ -1,7 +1,7 @@
 """재물운 리포트(50쪽 이상): 재물 그릇, 돈 버는 방식, 새는 곳, 투자 성향, 대운·연도·월별 재물운.
 
 목차 원본: /mnt/project-files/plan/wealth-report-toc.md (2026-10-11, 인터뷰 주제 20가지 반영)
-사이트 입력: 내 정보, 현재 상황(occupation, 필수). 질문 칸은 없다.
+사이트 입력: 내 정보, 현재 상황(occupation, 필수), 가장 궁금한 것(focus), 추가 질문 칸(question, 선택, 2026-12-05 청월식 화면).
 """
 
 from __future__ import annotations
@@ -89,6 +89,7 @@ def build(f: dict, result: dict, answers: dict, partner=None) -> dict:
     data = {
         "screen_score": screen,
         "occupation": answers.get("occupation", ""),
+        "focus": answers.get("focus", ""),   # 청월식 화면(2026-12-05): 가장 궁금한 것
         "type": mtype, "type_text": mtext, "risk": _risk(f),
         "counts": {g: T.count(f, g) for g in T.GODS},
         "편재": T.god_count(f, "편재"), "정재": T.god_count(f, "정재"),
@@ -234,9 +235,14 @@ def build_outline(f: dict) -> list[dict]:
         P("w10_old", "말년의 재물과 노후 준비",
           slot=S("w10_old", "시주와 말년 대운을 근거로 노후의 재물 흐름을 쓰고, 지금부터 할 노후 준비를 단계별로 써 주세요.")),
     ])
+    q = f["order"]["question"]
+    focus = t.get("focus", "")
     section("11", [
         P("w11_now", "지금 내 상황에 맞는 돈 전략", opener=True,
-          slot=S("w11_now", f"현재 상황은 '{occ}'이에요. 이 상황에서 앞으로 1년 동안의 돈 전략을 사주 근거와 함께 순서대로 써 주세요.", FULL - 120)),
+          slot=S("w11_now", f"현재 상황은 '{occ}'이에요." + (f" 고객이 가장 궁금하다고 고른 것은 '{focus}'예요. 이 부분을 가장 자세히 다루고," if focus else "") + " 이 상황에서 앞으로 1년 동안의 돈 전략을 사주 근거와 함께 순서대로 써 주세요.", FULL - 120)),
+        P("w11_q", "질문에 대한 답", figure="question",
+          slot=S("w11_q", (f"고객 질문: \"{q}\". 사주 근거를 들어 솔직하고 구체적으로 답해 주세요." if q else
+                            "질문이 없으니, 이 상황을 가진 사람이 돈에 대해 가장 궁금해할 한 가지에 답해 주세요."), FULL - 200)),
         P("w11_qa", "자주 묻는 질문",
           slot=S("w11_qa", "이 사주를 가진 사람이 돈에 대해 가장 많이 물을 질문 3가지(예: 언제 나아질까, 지금 투자해도 될까, 왜 모이지 않을까)를 묻고 근거와 함께 답해 주세요.", FULL, "qa")),
     ])
