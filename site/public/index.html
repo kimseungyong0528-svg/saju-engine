@@ -1480,7 +1480,8 @@ html,body,#app{background:#fff}
 .cat-gap{height:16px}
 
 /* 청월식 재물사주 (2026-12-05). 그림 칸(.cw-slot)은 크기만 잡은 빈칸: 사장님이 챗GPT 그림을 넣는다 */
-.cw-talk-main{padding-bottom:var(--qg)}.cw-talk:not(:has(.qi-bottom)) .cw-talk-main{padding-bottom:120px}
+.cw-talk-main{padding-top:calc(62.5dvh - 56px)!important;padding-bottom:0!important;justify-content:center}.cw-talk-main>:first-child{margin:auto 0!important}.cw-talk:not(:has(.qi-bottom)) .cw-talk-main{padding-bottom:96px!important}
+.cw-talk .cw-talk-quote{white-space:nowrap;letter-spacing:-.6px;font-size:min(25px,6.6vw)!important;line-height:1.55}
 .cw-talk-quote{margin:0;text-align:center;font:700 min(21px,5.4vw)/1.6 'Gowun Batang','Noto Serif CJK KR',serif;color:#fff;text-shadow:0 2px 12px #000;word-break:keep-all}
 .cw-talk{cursor:pointer}
 .cw-q-box{position:relative;margin-top:18px}
@@ -7695,7 +7696,7 @@ const cwOn=id=>CW_IDS.includes(id);
 if(cwOn('wealth')){
  COVER_QUOTES.wealth='당신이 얻게 될, 재물의 비밀';delete COVER_SUB.wealth;
  const f=FLOWS.wealth;
- f.splice(1,0,{id:'hello',type:'cwtalk',quote:'반가워요,\n당신의 재물운을 풀어드릴 금월선녀예요.',auto:true},{id:'name',type:'cwtalk',quote:'재물운을 확인하기 전에,\n먼저 이름을 여쭤봐도 될까요?',cta:'물론이죠, 제 이름은..'});
+ f.splice(1,0,{id:'hello',type:'cwtalk',quote:'반가워요,\n당신의 재물운을 풀어드릴\n금월선녀예요.',auto:true},{id:'name',type:'cwtalk',quote:'재물운을 확인하기 전에,\n먼저 이름을 여쭤봐도 될까요?',cta:'물론이죠, 제 이름은..'});
  const ai=f.findIndex(s=>s.type==='survey');
  if(ai>=0){f[ai].quote='좋아요, 하나만 더 여쭤볼게요!\n지금 어떤 일로 돈을 벌고 계세요?';
   f[ai].lines.push({id:'focus',pre:'가장 궁금한 건',ph:'궁금한 것',post:'',josa:true,labels:['돈이 들어오는 시기','돈이 빠져나가는 시기','투자와 부업','자산과 노후'],options:['돈이 들어오는 시기','돈이 빠져나가는 시기','투자와 부업','자산과 노후'],required:true});
