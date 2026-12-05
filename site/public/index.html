@@ -7694,7 +7694,7 @@ const CW_IDS=['wealth'];
 var CW_COVER_VIDEO={wealth:'assets/cw/wealth-cover'};
 // 인사·이름·입력·질문 화면 배경(사장님 그림 3번, 2026-12-06). 5·6번이 오면 화면별로 바꾼다.
 // 화면별 배경(사장님 그림 번호대로): ask=5번(돈 상황 묻기), question=6번(오면 넣음)
-var CW_STEP_BG={wealth:{ask:'assets/cw/wealth-05.webp'}};
+var CW_STEP_BG={wealth:{ask:'assets/cw/wealth-05.webp',question:'assets/cw/wealth-06.webp'}};
 if(typeof STORY_MEDIA!=='undefined')STORY_MEDIA['wealth.name']={originalImage:'assets/cw/wealth-03.webp',alt:'금월선녀'};
 const cwOn=id=>CW_IDS.includes(id);
 if(cwOn('wealth')){
@@ -7710,7 +7710,7 @@ if(cwOn('wealth')){
 }
 const cwMk=a=>a.find(m=>!/^ny_/.test(m))||a[0];const cwTag=(R,a)=>R.MARKS[cwMk(a)].tag.replace(/^\d{4}년 /,'');
 const cwJosa=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<=11171&&c%28?'이에요.':'예요.'};
-function cwBg(p){const m=STORY_MEDIA[p.id+'.name']||STORY_MEDIA[p.id+'.intro']||{};return m.character&&m.background?`<img src="${esc(storyAsset(m.background))}" alt="" decoding="async"><img class="qi-person" src="${esc(storyAsset(m.character))}" alt="" decoding="async">`:`<img src="${esc(storyAsset(m.originalImage||m.background||''))}" alt="" decoding="async">`}
+function cwBg(p,sid){const sb=CW_STEP_BG[p.id]?.[sid];if(sb)return `<img src="${esc(storyAsset(sb))}" alt="" decoding="async">`;const m=STORY_MEDIA[p.id+'.name']||STORY_MEDIA[p.id+'.intro']||{};return m.character&&m.background?`<img src="${esc(storyAsset(m.background))}" alt="" decoding="async"><img class="qi-person" src="${esc(storyAsset(m.character))}" alt="" decoding="async">`:`<img src="${esc(storyAsset(m.originalImage||m.background||''))}" alt="" decoding="async">`}
 // A3·A4: 인사(자동으로 넘어감), 이름 묻기(손님 대답 버튼)
 function cwTalk(p,i,s){
  app.innerHTML=`<div class="shell flow survey-page cw-talk" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${cwBg(p)}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
@@ -7731,7 +7731,7 @@ function cwWave(el,text,onDone){
 }
 // A9: 추가로 궁금한 것 (적지 않아도 넘어감). 답은 리포트 11장에서 답한다.
 function cwQuestion(p,i,s,d){
- app.innerHTML=`<div class="shell flow survey-page cw-q" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${cwBg(p)}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
+ app.innerHTML=`<div class="shell flow survey-page cw-q" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${cwBg(p,s.id)}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
 <main id="main" class="sv-main"><h1 class="sv-quote" data-cw-wave="추가로 궁금하신 내용이 있다면\n따로 풀이를 적어 드릴게요."></h1><p class="sv-note">* 답변하지 않아도 다음으로 넘어갈 수 있어요</p><div class="cw-q-box"><textarea id="question" maxlength="200" rows="4" placeholder="정성껏 답해 드릴게요. 지금 상황을 자세히 적어 주세요.">${esc(d.question||'')}</textarea><span class="cw-q-count"><b id="count">${(d.question||'').length}</b>/200</span></div></main>
 <div class="qi-bottom"><button class="qi-next" data-next="${i}">다음으로</button></div></div>`;
  const wq=document.querySelector('[data-cw-wave]');cwWave(wq,wq.dataset.cwWave);
