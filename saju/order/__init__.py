@@ -42,7 +42,7 @@ def order_info(product: str, payload: dict, when: datetime) -> tuple[OrderInfo, 
     if product == "lifetime":
         return OrderInfo(d, question, daily=answers.get("occupation", ""), relationship=answers.get("relationship", ""), gift=gift, gift_message=gift_message, gift_from=gift_from), {}
     if product == "romance":
-        return OrderInfo(d, question, relationship=answers.get("status", ""), experience=answers.get("experience", ""), gift=gift, gift_message=gift_message, gift_from=gift_from), {}
+        return OrderInfo(d, question, relationship=answers.get("status", ""), experience=answers.get("experience", ""), focus=answers.get("focus", ""), gift=gift, gift_message=gift_message, gift_from=gift_from), {}
     if product == "newyear" and not question:   # 신년운세는 질문을 answers.question으로 받는다(선택)
         question = str(answers.get("question") or "")[:1000]
     pinfo = payload.get("partner") or {}

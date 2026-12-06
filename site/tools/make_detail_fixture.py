@@ -14,7 +14,7 @@ from saju.analysis import twelve_stage
 from saju.chart import analyze_person
 from saju.regions import REGIONS
 from saju.timeutil import SEOUL_TZ
-from saju.report import wealth
+from saju.report import romance, wealth
 
 OUT = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "detail-parity.json"
 
@@ -49,9 +49,10 @@ def main() -> None:
         ys = an["classics"]["yongsin"]
         stages = [row.get("twelve_stage") for row in an["pillars"]]
         f = {"ten_god_groups": [{"group": g, "n": n} for g, n in an["ten_god_groups"].items()],
-             "pillars": an["pillars"], "strength": an["strength"]}
+             "pillars": an["pillars"], "strength": an["strength"], "person": {"sex": person["sex"]}}
         cases.append({
             "money": [wealth._money_type(f)[0], wealth._risk(f)],
+            "love": [romance.love_type(f)[0], romance.love_risk(f)],
             "person": person,
             "key": v["key"],
             "stages": stages,

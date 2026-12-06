@@ -196,3 +196,19 @@ export function riskType(fp) {
   const safe = godN(fp, '정재') + godN(fp, '정관') + groupN(fp, '인성');
   return bold > safe + 1 ? '도전형' : safe > bold + 1 ? '안정형' : '균형형';
 }
+
+// 연애사주 결과 화면의 '연애 유형'·'연애 성향'. saju/report/romance.py love_type·love_risk 와 같은 규칙(제1조항).
+// 배우자 별: 남자 = 재성, 여자 = 관성.
+export function loveType(fp, sex) {
+  const spouse = groupN(fp, sex === 'male' ? '재성' : '관성');
+  const bold = sex === 'male' ? godN(fp, '편재') > godN(fp, '정재') : godN(fp, '편관') > godN(fp, '정관');
+  if (spouse === 0) return '운에서 인연이 오는 형';
+  if (groupN(fp, '식상') >= 2) return '마음을 표현하는 형';
+  if (bold) return '먼저 다가가는 형';
+  return '천천히 깊어지는 형';
+}
+export function loveRisk(fp) {
+  const bold = godN(fp, '상관') + godN(fp, '편관') + godN(fp, '겁재');
+  const safe = godN(fp, '정관') + godN(fp, '정재') + groupN(fp, '인성');
+  return bold > safe + 1 ? '직진형' : safe > bold + 1 ? '신중형' : '균형형';
+}

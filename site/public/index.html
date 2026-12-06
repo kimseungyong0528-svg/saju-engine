@@ -5622,7 +5622,7 @@ const question={id:'question',type:'question',title:'가장 궁금한 이야기�
 const sales={id:'sales',type:'sales'}; const checkout={id:'checkout',type:'checkout'};
 const FLOWS={
 lifetime:[intro('열심히 사는데 왜\n나만 제자리일까요','남들보다 늦는 것 같아 속상했다면, 태어난 날을 먼저 봐야 해요.','왜 그런지 볼래요'),scene('welcome','잘 풀리는 해는\n사람마다 달라요','태어난 해·달·날·시, 여덟 글자를 보면 일이 풀리는 해와 큰일이 몰리는 해가 보여요.','내 해는 언제예요?'),scene('invite','점수랑 12년 지도,\n바로 보여 드려요','생년월일 넣고 질문 몇 개만 답하면 나와요.','지금 바로 확인하기'),info,choice('occupation','요즘 어떤 일상을 보내고 있나요?',['직장에 다니고 있어요','사업을 하고 있어요','프리랜서로 일해요','공부하고 있어요','잠시 쉬고 있어요','은퇴를 앞두고 있어요']),choice('relationship','지금, 연애와 결혼은 어떤 상태인가요?',['지금은 혼자예요','연애하고 있어요','결혼했어요','이혼하거나 사별했어요']),question,scene('ready','당신에게 필요한\n이야기를 모았어요','타고난 성향부터 앞으로의 선택까지, 차례로 펼쳐보세요.','내 리포트 살펴보기'),sales,checkout],
-romance:[intro('왜 내 연애는 늘\n비슷하게 끝날까요','좋아하는 마음은 큰데 자꾸 어긋났다면, 사주에 그 이유가 보여요.','그 이유 궁금해요'),scene('meet','오래 갈 사람이\n오는 해가 있어요','배우자 별이나 도화가 바깥에서 들어오는 해엔 인연이 오고, 부딪히는 해(충)엔 헤어지기 쉬워요.','그 해가 언제예요?'),scene('tease','내 연애운 점수부터\n바로 볼까요','생년월일 넣고 질문 두 개만 답하면 12년 지도까지 나와요.','지금 바로 확인하기'),info,choice('status','지금, 당신의 마음은 어디에 있나요?',['썸을 타고 있어요','연애 중이에요','혼자 좋아하고 있어요(짝사랑)','지금은 솔로예요','최근에 헤어졌어요','오랫동안 혼자였어요'],true),choice('experience','지금까지 연애 경험은 얼마나 있나요?',['아직 없어요','1~2번','3~5번','6번 이상','정확히 세기 어려워요'],true),scene('ready','당신의 사랑에\n다음 장이 열린다면','반복되는 관계의 모습과 새로운 만남에 대해 차근차근 살펴봐요.','연애 리포트 살펴보기'),sales,checkout],
+romance:[intro('왜 내 연애는 늘\n비슷하게 끝날까요','좋아하는 마음은 큰데 자꾸 어긋났다면, 사주에 그 이유가 보여요.','그 이유 궁금해요'),scene('meet','오래 갈 사람이\n오는 해가 있어요','배우자 별이나 도화가 바깥에서 들어오는 해엔 인연이 오고, 부딪히는 해(충)엔 헤어지기 쉬워요.','그 해가 언제예요?'),scene('tease','내 연애운 점수부터\n바로 볼까요','생년월일 넣고 질문 두 개만 답하면 12년 지도까지 나와요.','지금 바로 확인하기'),info,choice('status','지금, 당신의 마음은 어디에 있나요?',['썸을 타고 있어요','연애 중이에요','혼자 좋아하고 있어요(짝사랑)','지금은 솔로예요','최근에 헤어졌어요','오랫동안 혼자였어요'],true),choice('experience','지금까지 연애 경험은 얼마나 있나요?',['아직 없어요','1~2번','3~5번','6번 이상','정확히 세기 어려워요']),scene('ready','당신의 사랑에\n다음 장이 열린다면','반복되는 관계의 모습과 새로운 만남에 대해 차근차근 살펴봐요.','연애 리포트 살펴보기'),sales,checkout],
 reunion:[intro('아직도 그 사람 연락\n기다리고 있나요','하루에도 몇 번씩 카톡을 열어 봤다면, 오늘은 그 마음 얘기부터 해요.','재회운 알아보기'),scene('flight','연락은 아무 때나\n하면 안 돼요','마음이 다시 닿는 달이 있고, 또 엇갈리는 달이 있어요. 엇갈리는 달에 보낸 \'잘 지내?\'는 멀어지기 쉬워요.','그럼 언제 해요?'),scene('invite','앞으로 24개월,\n그 달 찾아 드려요','내 생일이랑 그 사람 생일, 질문 하나면 돼요. 시간은 몰라도 괜찮아요.','지금 바로 확인하기'),info,partner,choice('breakup','헤어진 지 얼마나 되었나요?',['3개월 이내예요','3~6개월 정도예요','6개월~1년 정도예요','1년 이상 지났어요','아직 헤어지지 않았어요']),{...question,title:'두 사람에게 어떤 일이 있었나요?'},scene('ready','돌아봄의 끝에서\n나의 선택을 찾도록','관계의 패턴과 대화의 방향을 차분히 읽어보세요.','재회 리포트 살펴보기'),sales,checkout],
 intimate:[intro('같이 있는데\n왜 자꾸 서운할까요','마음은 같은데 표현이 자꾸 엇갈린다면, 두 사람 사주에 이유가 있어요.','우리 얘기 해 볼래요'),scene('meet','둘이 가까워지는\n해가 있어요','태어난 날과 손잡는 해(합)엔 사이가 깊어지고, 정면으로 부딪히는 해(충)엔 크게 다투기 쉬워요.','우리는 언제예요?'),choice('status','지금 두 사람은 어떤 관계인가요?',['연애 중이에요','서로 알아가는 중이에요','결혼한 사이예요','헤어진 사이예요']),choice('duration','서로 알고 지낸 기간은 얼마나 되나요?',['3개월 미만','3~6개월','6개월~1년','1~3년','3~10년','10년 이상'],true),scene('infobridge','우리 궁합운 점수,\n바로 나와요','두 사람 생일만 있으면 돼요. 태어난 시간은 몰라도 괜찮아요.','지금 바로 확인하기'),info,partner,{...question,title:'둘 사이에 궁금한 점이 있나요?'},sales,checkout],
 compatibility:[intro('우리의 인연은\n어디로 향할까요','두 사람의 다음 장을 찾아가는 작은 여행.'),scene('guide','함께 걸어가요','마음이 향하는 사람을 떠올려 보세요.'),scene('train','잠시, 마음을\n쉬어가는 시간','지금부터 두 사람의 이야기에 집중해요.'),choice('greeting','어떤 마음으로 찾아왔나요?',['우리의 다름을 이해하고 싶어요','앞으로의 관계가 궁금해요']),scene('bond','두 사람을 잇는\n이야기를 펼쳐요','정답보다 서로를 이해하는 실마리를 찾아보세요.','우리 이야기 들려주기'),info,partner,choice('status','두 사람은 어떤 사이인가요?',['연애 중','짝사랑','썸','결혼','헤어진 관계']),choice('duration','함께한 시간은 얼마나 되나요?',['3개월 미만','3~6개월','6개월~2년','2년 이상']),{...question,title:'우리 사이, 무엇이 가장 궁금한가요?'},sales,checkout],
@@ -6809,7 +6809,7 @@ function portraitMarkup(p,m,escape){
 }
 
 // Quote line under the big title (Mr KIM 2026-11-02, his exact words).
-const coverCta=p=>{if(p.id==='wealth')return '내 재물사주 바로 확인하기';const nm=({intimate:'궁합'})[p.id]||p.short||p.name;let me=null;try{me=typeof savedMe==='function'?savedMe():null}catch{}return me&&me.name&&me.birth&&!(typeof isGift==='function'&&isGift(p.id))?`${nm} 무료로 보기`:`${nm} 무료로 보기`};
+const coverCta=p=>{if(p.id==='wealth'||p.id==='romance')return `내 ${p.id==='wealth'?'재물사주':'연애사주'} 바로 확인하기`;const nm=({intimate:'궁합'})[p.id]||p.short||p.name;let me=null;try{me=typeof savedMe==='function'?savedMe():null}catch{}return me&&me.name&&me.birth&&!(typeof isGift==='function'&&isGift(p.id))?`${nm} 무료로 보기`:`${nm} 무료로 보기`};
 // 2026-11-05 자청 점검 C-1(사장님 승인: '전부 고치는거 반영'): 추상어(운명·과연·비밀)를 빼고, 손님이 실제로 하는 질문 한 줄로.
 const COVER_QUOTES={lifetime:'열심히 사는데 왜 나만 제자리일까요?',newyear:'2027년, 내 운이 풀리는 달은 언제?',romance:'왜 내 연애는 늘 비슷하게 끝날까요?',reunion:'그 사람에게 연락해도 되는 달은 언제?',intimate:'이 사람이랑 오래 가도 될까요?',wealth:'나한테 돈 들어오는 해는 언제?',career:'지금 옮겨도 될까, 버텨야 할까?',business:'내 사업, 키울 때일까 버틸 때일까?',health:'요즘 왜 이렇게 지칠까요?'};
 // 표지 둘째 줄(2026-11-05 자청 마케팅): 무료 미리보기에서 실제로 보여 주는 것을 숫자로 약속한다(결제 전 화면 STEP 3·4와 같은 말).
@@ -7779,7 +7779,36 @@ const modelContext=document.modelContext;if(modelContext?.registerTool){const to
 // ── 청월식 재물사주 (사장님 2026-12-05: 청월아씨 흐름 그대로, 카피는 재물사주-청월식-로드맵.md 확정본) ──
 // 그림 칸은 크기만 잡아 둔 빈칸(.cw-slot). 그림은 사장님이 챗GPT에서 만들어 넣는다. 말풍선 글은 그림 위에 글자로 얹어 손님 이름이 들어간다.
 // 계산은 결제 전 이야기 화면과 같은 계산기(assets/free)를 쓴다. 사주표 12운성·대운·용신·돈 버는 형은 detail.mjs(리포트와 600명 대조).
-const CW_IDS=['wealth'];
+// 상품별 글(사장님 2026-12-06: 연애사주는 재물사주 글 그대로, 소재만 연애. 비교표 site-redesign/연애사주-청월식/글-비교표.md)
+const CW_TX={
+ wealth:{nm:'재물사주',un:'재물운',w:'재물',flow:'돈의 흐름',story:'재물',dw:'돈의 큰 흐름인',sd12a:'돈이 쏟아지는 시기를',sd12b:'돈 버는 방법까지',
+  frame:'돈을 가져다줄 일이 보이고..',jobH:'의 돈이 쏟아지는 일',dl:['돈 버는 방법','재능'],riskW:'투자 성향',frame2:'얼마나 많은 재물을<br>모으고 잃게 될지도 보이고요,',
+  crisis:'돈이 빠져나갈 위기들도,',vague:['올해 재물운은 무난한 편입니다','꾸준히 노력하면 결실이 있습니다','돈 관리에 신경 쓰면 좋아집니다'],
+  box:['나에게 돈을 벌어다 줄 시기, 미리 알려드려요','곧 다가올 돈의 기회와 위기들, 놓치지 않게 미리 알려드려요','내 돈이 빠져나가는 곳까지, 지금 확인해 보세요','10년 뒤 나에게 들어오는 돈의 흐름까지<br>미리 볼 수 있어요'],
+  box3none:'나가는 돈을 막는 법은 리포트 5장에',lead:'당신의 재물,',p1:'돈 들어오는 해',worry:'돈 걱정',p3close:'당신에게 들어오는 돈의 흐름,',
+  why:['열심히 돈을 버는데 통장은 늘 그대로인 분','어떤 부업과 투자를 해야 할지 몇 년째 고민하는 분','사업을 벌였다가 돈이 묶인 분','집이나 자산을 언제 사야 할지 모르는 분'],
+  gut:'큰돈이 걸린 선택 앞에서',rec:['요즘 돈이 유독 안 모이는 분','이직·창업 전에 돈이 들어오는 때를 알고 싶은 분','어떤 투자나 부업을 해야 할지 고민되는 분','집 장만 시기를 정하고 싶은 분','내 인생 재물운을 한 번에 제대로 보고 싶은 분','볼 때마다 특별한 것 없는 재물운이 답답했던 분'],
+  letter:'돈 이야기는 더 정확해야 해요. 돈이 들어오는 해가 한 해만 어긋나도 결정이 달라지니까요.',
+  faceSide:k=>Number(k),
+  faces:v=>({'1':`'${esc(v.ilju)}'의 기운을 타고나셨네요!`,'2':`${esc(v.name)}님은<br>'${esc(v.money)}'이에요.`,'6':`투자는 '${esc(v.risk)}'이라<br>원칙부터 세워야 해요.`,'8':(c=>c?`${c.label}년, 돈의 별이 들어와요.<br>이 해를 꼭 잡으세요.`:'')(v.map.cells.find(c=>c.good.includes('money'))),'5':(c=>c?`${c.label}년엔<br>나가는 돈을 조심해야 해요.`:'')(v.map.cells.find(c=>c.bad.length))}),
+  cover:'당신이 얻게 될, 재물의 비밀',hello:'반가워요,\n당신의 재물운을 풀어드릴\n금월선녀예요.',ask:'재물운을 확인하기 전에,\n먼저 이름을 여쭤봐도 될까요?',
+  q1:'좋아요, 하나만 더 여쭤볼게요!\n지금 어떤 일로 돈을 벌고 계세요?',focus:['돈이 들어오는 시기','돈이 빠져나가는 시기','투자와 부업','자산과 노후'],
+  sets:[{ids:[],name:'재물사주'},{ids:['business'],name:'재물사주 + 사업운',rec:true},{ids:['business','career'],name:'재물사주 + 사업운 + 직장·이직운'}]},
+ romance:{nm:'연애사주',un:'연애운',w:'연애',flow:'사랑의 흐름',story:'사랑',dw:'사랑의 큰 흐름인',sd12a:'인연이 들어오는 시기를',sd12b:'인연 만나는 방법까지',
+  frame:'사랑을 가져다줄 사람이 보이고..',jobH:'에게 인연이 찾아오는 모습',dl:['연애 유형','매력'],riskW:'연애 성향',frame2:'어떤 사람을<br>만나고 떠나보내게 될지도 보이고요,',
+  crisis:'마음이 흔들릴 위기들도,',vague:['올해 연애운은 무난한 편입니다','인연은 때가 되면 찾아옵니다','마음을 열면 좋은 사람이 옵니다'],
+  box:['나에게 인연이 찾아올 시기, 미리 알려드려요','곧 다가올 사랑의 기회와 위기들, 놓치지 않게 미리 알려드려요','내 연애가 엇갈리는 이유까지, 지금 확인해 보세요','10년 뒤 나에게 찾아올 사랑의 흐름까지<br>미리 볼 수 있어요'],
+  box3none:'엇갈리는 이유와 푸는 법은 리포트 4장에',lead:'당신의 사랑,',p1:'인연이 오는 해',worry:'사랑 고민',p3close:'당신에게 찾아오는 인연의 흐름,',
+  why:['좋아하는 마음은 큰데 연애는 늘 엇갈리는 분','이 사람이 맞는 사람인지 몇 년째 고민하는 분','헤어진 사람을 아직 잊지 못한 분','결혼을 언제 해야 할지 모르는 분'],
+  gut:'평생 함께할 사람을 고르는 순간',rec:['요즘 연애가 유독 안 풀리는 분','고백 전에 마음이 통하는 때를 알고 싶은 분','어떤 사람을 만나야 할지 고민되는 분','결혼 시기를 정하고 싶은 분','내 인생 연애운을 한 번에 제대로 보고 싶은 분','볼 때마다 특별한 것 없는 연애운이 답답했던 분'],
+  letter:'사랑 이야기는 더 정확해야 해요. 인연이 오는 해가 한 해만 어긋나도 마음먹는 때가 달라지니까요.',
+  faceSide:k=>({'1':1,'3':0,'4':1,'6':0,'7':1})[k],
+  faces:v=>({'1':`'${esc(v.ilju)}'의 기운을 타고나셨네요!`,'3':`${esc(v.name)}님은<br>'${esc(v.money)}'이에요.`,'4':(c=>c?`${c.label}년엔<br>마음이 흔들리기 쉬워요.`:'')(v.map.cells.find(c=>c.bad.length)),'6':`연애는 '${esc(v.risk)}'이라<br>${v.risk==='직진형'?'속도를 맞춰 가야 해요.':v.risk==='신중형'?'천천히 알아가야 해요.':'마음 가는 대로 가도 돼요.'}`,'7':(c=>c?`${c.label}년, 배우자 별이 들어와요.<br>이 해를 꼭 잡으세요.`:'')(v.map.cells.find(c=>c.good.some(k=>/^spouse/.test(k))))}),
+  cover:'당신이 만나게 될, 인연의 비밀',hello:'반가워요,\n당신의 연애운을 풀어드릴\n금월선녀예요.',ask:'연애운을 확인하기 전에,\n먼저 이름을 여쭤봐도 될까요?',
+  q1:'좋아요, 하나만 더 여쭤볼게요!\n지금 연애는 어떤 상황이세요?',focus:['다음 인연이 오는 시기','연애가 엇갈리는 이유','다음 연인은 어떤 사람','결혼운'],
+  sets:[{ids:[],name:'연애사주'},{ids:['intimate'],name:'연애사주 + 연인궁합',rec:true},{ids:['intimate','reunion'],name:'연애사주 + 연인궁합 + 재회사주'}]}
+};
+const CW_IDS=['wealth','romance'];
 // 첫 화면 움직이는 그림(사장님 2026-12-06 GIF, 제목 글씨가 그림 안에 있다 → 사이트 제목 글자는 숨김). GIF 4.6MB를 mp4·webm(0.2MB)으로 바꿔 씀.
 var CW_COVER_VIDEO={wealth:'assets/cw/wealth-cover'};
 // 인사·이름·입력·질문 화면 배경(사장님 그림 3번, 2026-12-06). 5·6번이 오면 화면별로 바꾼다.
@@ -7787,13 +7816,13 @@ var CW_COVER_VIDEO={wealth:'assets/cw/wealth-cover'};
 var CW_STEP_BG={wealth:{ask:'assets/cw/wealth-05.webp',question:'assets/cw/wealth-06.webp'}};
 if(typeof STORY_MEDIA!=='undefined')STORY_MEDIA['wealth.name']={originalImage:'assets/cw/wealth-03.webp',alt:'금월선녀'};
 const cwOn=id=>CW_IDS.includes(id);
-if(cwOn('wealth')){
- COVER_QUOTES.wealth='당신이 얻게 될, 재물의 비밀';delete COVER_SUB.wealth;
- const f=FLOWS.wealth;
- f.splice(1,0,{id:'hello',type:'cwtalk',quote:'반가워요,\n당신의 재물운을 풀어드릴\n금월선녀예요.',auto:true},{id:'name',type:'cwtalk',quote:'재물운을 확인하기 전에,\n먼저 이름을 여쭤봐도 될까요?',cta:'물론이죠, 제 이름은..'});
+for(const id of CW_IDS){const T=CW_TX[id],f=FLOWS[id];if(!f)continue;
+ COVER_QUOTES[id]=T.cover;delete COVER_SUB[id];
+ f.splice(1,0,{id:'hello',type:'cwtalk',quote:T.hello,auto:true},{id:'name',type:'cwtalk',quote:T.ask,cta:'물론이죠, 제 이름은..'});
  const ai=f.findIndex(s=>s.type==='survey');
- if(ai>=0){f[ai].quote='좋아요, 하나만 더 여쭤볼게요!\n지금 어떤 일로 돈을 벌고 계세요?';
-  f[ai].lines.push({id:'focus',pre:'가장 궁금한 건',ph:'궁금한 것',post:'',josa:true,labels:['돈이 들어오는 시기','돈이 빠져나가는 시기','투자와 부업','자산과 노후'],options:['돈이 들어오는 시기','돈이 빠져나가는 시기','투자와 부업','자산과 노후'],required:true});
+ if(ai>=0){f[ai].quote=T.q1;
+  f[ai].lines=f[ai].lines.filter(l=>l.id!=='experience');   // 연애사주: 재물사주 틀에 없는 '연애 경험' 칸은 뺀다(사장님 2026-12-06 같은 틀)
+  f[ai].lines.push({id:'focus',pre:'가장 궁금한 건',ph:'궁금한 것',post:'',josa:true,labels:T.focus,options:T.focus,required:true});
   f.splice(ai+1,0,{id:'question',type:'cwq'});}
  const ri=f.findIndex(s=>s.type==='reveal');if(ri>=0)f[ri]={id:'reveal',type:'reveal',cw:true};
  const si=f.findIndex(s=>s.type==='sales');if(si>=0)f.splice(si,1);   // 청월처럼 결과 페이지에서 바로 결제 화면으로
@@ -7832,9 +7861,9 @@ function cwQuestion(p,i,s,d){
 const CW_EL={목:'#4f7a4a',화:'#b2452f',토:'#b58b3c',금:'#8c8a84',수:'#2c3f5c'}; // 리포트(style.css .el-*)와 같은 색
 const CW_EL_HANJA={목:'木',화:'火',토:'土',금:'金',수:'水'};
 const CW_STEM_EL=[0,0,1,1,2,2,3,3,4,4].map(i=>['목','화','토','금','수'][i]),CW_BR_EL=[4,2,0,0,2,1,1,2,3,3,2,4].map(i=>['목','화','토','금','수'][i]);
-const CW_TOC_PAGES={"1":["이 책을 읽는 방법","사주와 재물 짧게 알기","나의 사주표","재물을 보는 글자"],"2":["한눈에 보는 나의 재물운"],"3":["타고난 재물 그릇","돈복의 크기를 정하는 것","돈복의 모양","재물에서 나의 강점과 약점"],"4":["나에게 맞는 돈 버는 방식","돈이 되는 일의 조건","지금 상황에서 수입을 늘리는 법","돈을 가져다주는 사람"],"5":["돈이 새는 구조","나의 소비 습관","사람 때문에 나가는 돈","돈이 새기 쉬운 시기"],"6":["나의 투자 성향","나에게 맞는 돈 불리기 원칙","부업과 두 번째 수입","빚과 대출을 다루는 법"],"7":["나이별 재물운 그래프","지난 10년 돌아보기","지금 지나는 10년의 재물운","다음 10년의 재물운","큰돈이 들어오는 시기"],"8":["앞으로 12년 재물운","올해 재물운","큰돈이 오가는 해 대비하기"],"9":["앞으로 12개월 월별 재물운","쓸 달과 아낄 달","달마다 지킬 돈 습관"],"10":["집과 문서의 운","가족과 돈","말년의 재물과 노후 준비"],"11":["지금 내 상황에 맞는 돈 전략","질문에 대한 답","자주 묻는 질문"],"12":["내 재물운 핵심 정리","재물을 부르는 색·숫자·방향","1년 돈 계획","오늘부터 할 돈 습관","돈 걱정에 대한 답","마지막 조언"]};
+const CW_TOC_PAGES_W={"1":["이 책을 읽는 방법","사주와 재물 짧게 알기","나의 사주표","재물을 보는 글자"],"2":["한눈에 보는 나의 재물운"],"3":["타고난 재물 그릇","돈복의 크기를 정하는 것","돈복의 모양","재물에서 나의 강점과 약점"],"4":["나에게 맞는 돈 버는 방식","돈이 되는 일의 조건","지금 상황에서 수입을 늘리는 법","돈을 가져다주는 사람"],"5":["돈이 새는 구조","나의 소비 습관","사람 때문에 나가는 돈","돈이 새기 쉬운 시기"],"6":["나의 투자 성향","나에게 맞는 돈 불리기 원칙","부업과 두 번째 수입","빚과 대출을 다루는 법"],"7":["나이별 재물운 그래프","지난 10년 돌아보기","지금 지나는 10년의 재물운","다음 10년의 재물운","큰돈이 들어오는 시기"],"8":["앞으로 12년 재물운","올해 재물운","큰돈이 오가는 해 대비하기"],"9":["앞으로 12개월 월별 재물운","쓸 달과 아낄 달","달마다 지킬 돈 습관"],"10":["집과 문서의 운","가족과 돈","말년의 재물과 노후 준비"],"11":["지금 내 상황에 맞는 돈 전략","질문에 대한 답","자주 묻는 질문"],"12":["내 재물운 핵심 정리","재물을 부르는 색·숫자·방향","1년 돈 계획","오늘부터 할 돈 습관","돈 걱정에 대한 답","마지막 조언"]};
 let cwDetail=null;
-async function cwLoad(){const lib=await revealLoad();if(!cwDetail)cwDetail=await import('./assets/free/detail.mjs?v=20261205a');return {...lib,dt:cwDetail}}
+async function cwLoad(){const lib=await revealLoad();if(!cwDetail)cwDetail=await import('./assets/free/detail.mjs?v=20261206r');return {...lib,dt:cwDetail}}
 function cwCompute(p,d,lib){
  const {eng,tst,data,texts,rv,dt}=lib,v=d.self,date=validateBirthDate(v),solar=v.calendar==='lunar'?date.solarDate:v.birth;
  const fp=eng.chartFromPerson(data,v,solar),an=eng.analyze(fp),r=tst.reading(fp,v,texts);
@@ -7843,14 +7872,19 @@ function cwCompute(p,d,lib){
  const table=cols.map(([h,pp,nm])=>pp?{h,stem:pp.stem,branch:pp.branch,hanja:pp.hanja,ko:pp.ko,sg:nm==='일주'?'일간':eng.tenGod(ds,pp.stem),bg:eng.branchTenGod(ds,pp.branch),stage:dt.twelveStage(ds,pp.branch),
   sal:sal.filter(x=>x.pillar===nm&&!/귀인/.test(x.name)).map(x=>x.name),gui:sal.filter(x=>x.pillar===nm&&/귀인/.test(x.name)).map(x=>x.name)}:{h,none:true});
  const dw=dt.daewoon(data,fp,dt.birthUtc(data,v,solar,fp),v.sex);
- const map=rv.luckMap(fp,v.sex,'wealth',texts,revealStartYear());
+ const map=rv.luckMap(fp,v.sex,p.id,texts,revealStartYear());
  return {name:r.name,full:(v.name||'').trim()||r.name,birth:v.birth,cal:v.calendar,fp,table,dw,counts:dt.elementCounts(fp),pct:an.elements,st:an.strength,ys:dt.yongsin(fp),
-  money:dt.moneyType(fp),risk:dt.riskType(fp),groups:an.groups,map,R:texts.REVEAL,ilju:fp.day.ko+'일주',occ:(d.answers||{}).occupation||''};
+  money:p.id==='romance'?dt.loveType(fp,v.sex):dt.moneyType(fp),risk:p.id==='romance'?dt.loveRisk(fp):dt.riskType(fp),groups:an.groups,map,R:texts.REVEAL,ilju:fp.day.ko+'일주',occ:(d.answers||{}).occupation||'',pid:p.id,T:CW_TX[p.id]};
 }
 // 27번 휴대폰 아래쪽: 실제 리포트 1장의 글(손님마다 같은 고정 글)
-const CW_REP_TXT=[['이 책을 읽는 방법',["이 책은 태어난 날과 시간으로 계산한 사주를 바탕으로, 타고난 재물 그릇부터 돈 버는 방식, 돈이 새는 곳, 투자 성향, 나이별·연도별·월별 재물운까지 순서대로 풀어 놓은 책이에요.","가장 궁금한 내용은 2장 '한눈에 보는 나의 재물운'에 먼저 모아 두었어요. 자세한 이유와 방법은 뒤의 장에서 하나씩 설명해요.","이 책은 특정 투자 상품이나 종목, 금액을 권하지 않아요. 내 사주에 맞는 돈의 흐름과 습관, 시기를 알려 드리는 책이에요.","사주 용어는 쉬운 말과 생활 장면으로 자세히 풀었고, 쪽 끝 '기억할 한 줄'에 그 쪽의 핵심을 한 문장으로 정리했어요."]],['사주와 재물 짧게 알기',["사주(四柱)는 태어난 해, 달, 날, 시간의 네 기둥이에요. 기둥마다 위 글자(천간)와 아래 글자(지지)가 있어 모두 여덟 글자가 돼요.","태어난 날의 위 글자(일간)가 '나 자신'이에요. 내가 누르는(극하는) 오행을 '재성(財星)'이라고 하고, 사주에서는 이 글자를 돈과 재물로 봐요.","재물운은 재성 하나로만 보지 않아요. 돈을 만들어 내는 재능(식상), 돈을 지킬 힘(신강·신약), 돈을 나눠 가져가는 사람(비겁), 문서와 집(인성)을 함께 봐요."]]].map(([h,ps])=>`<div class="cw-phone-txt"><h4>${h}</h4>${ps.map(x=>`<p>${x}</p>`).join('')}</div>`);
+const CW_REP_TXT_W=[['이 책을 읽는 방법',["이 책은 태어난 날과 시간으로 계산한 사주를 바탕으로, 타고난 재물 그릇부터 돈 버는 방식, 돈이 새는 곳, 투자 성향, 나이별·연도별·월별 재물운까지 순서대로 풀어 놓은 책이에요.","가장 궁금한 내용은 2장 '한눈에 보는 나의 재물운'에 먼저 모아 두었어요. 자세한 이유와 방법은 뒤의 장에서 하나씩 설명해요.","이 책은 특정 투자 상품이나 종목, 금액을 권하지 않아요. 내 사주에 맞는 돈의 흐름과 습관, 시기를 알려 드리는 책이에요.","사주 용어는 쉬운 말과 생활 장면으로 자세히 풀었고, 쪽 끝 '기억할 한 줄'에 그 쪽의 핵심을 한 문장으로 정리했어요."]],['사주와 재물 짧게 알기',["사주(四柱)는 태어난 해, 달, 날, 시간의 네 기둥이에요. 기둥마다 위 글자(천간)와 아래 글자(지지)가 있어 모두 여덟 글자가 돼요.","태어난 날의 위 글자(일간)가 '나 자신'이에요. 내가 누르는(극하는) 오행을 '재성(財星)'이라고 하고, 사주에서는 이 글자를 돈과 재물로 봐요.","재물운은 재성 하나로만 보지 않아요. 돈을 만들어 내는 재능(식상), 돈을 지킬 힘(신강·신약), 돈을 나눠 가져가는 사람(비겁), 문서와 집(인성)을 함께 봐요."]]].map(([h,ps])=>`<div class="cw-phone-txt"><h4>${h}</h4>${ps.map(x=>`<p>${x}</p>`).join('')}</div>`);
+// 연애사주(사장님 2026-12-06: 재물사주와 같은 틀, 소재만 연애). 목차 풀이·1장 글은 saju/report/romance.py 그대로(제1조항)
+const CW_TOC_PAGES_R={"1": ["이 책을 읽는 방법", "사주와 오행 짧게 알기", "나의 사주표", "연애에서 보는 글자"], "2": ["한눈에 보는 나의 인연"], "3": ["연애 성격 한 줄 요약", "내 첫인상과 상대에게 보이는 매력", "좋아하면 내가 어떻게 변할까", "연애할 때 나의 장점", "연애할 때 나의 단점과 보완법"], "4": ["반복되는 연애 패턴", "시작할 때와 사귈 때 반복되는 일", "다툴 때와 헤어질 때 반복되는 일", "사귀면 얼마나 갈까, 오래 가려면"], "5": ["배우자 자리(일지)란", "그 사람의 분위기와 성격", "그 사람이 하는 일", "그 사람과의 나이 차이", "어디서, 어떻게 만날까", "운명인 사람을 알아보는 방법", "우리의 첫 만남 장면"], "6": ["나와 잘 맞는 사람", "나와 자주 부딪히는 사람", "나에게 상처 줄 사람 알아보는 법"], "7": ["나이별 연애운 흐름", "지금 지나고 있는 10년의 연애운", "앞으로 12년 연애운", "앞으로 12개월 월별 연애운", "연락하기 좋은 시기, 조심할 때"], "8": ["지금 내 상황에 맞는 조언", "고백은 먼저 해도 될까, 기다려야 할까", "짝사랑할 때 내 쪽에서 가능성을 높이는 법", "전 애인이 다시 연락 올까", "질문에 대한 답"], "9": ["몇 살쯤 결혼할까", "결혼하면 행복할까, 부딪히는 지점은", "결혼 전에 꼭 확인할 것"], "10": ["내 연애 사주 핵심 정리", "인연을 부르는 색·장소·행동", "좋은 시기에 인연 늘리는 법", "조심할 시기에 상처 줄이는 법", "오늘부터 할 일 목록", "그 사람이 올 때까지 내가 할 일", "마지막 조언"]};
+const CW_REP_TXT_R=[["이 책을 읽는 방법", ["이 책은 태어난 날과 시간으로 계산한 사주를 바탕으로, 연애할 때의 내 모습부터 다음 인연이 오는 시기, 그 사람의 모습, 결혼운까지 순서대로 풀어 놓은 책이에요.", "가장 궁금한 내용은 7쪽 '한눈에 보는 나의 인연'에 먼저 모아 두었어요. 자세한 이유와 방법은 뒤의 장에서 하나씩 설명해요.", "사주 용어는 쉬운 말과 생활 장면으로 자세히 풀었고, 쪽 끝 '기억할 한 줄'에 그 쪽의 핵심을 한 문장으로 정리했어요.", "사주는 정해진 운명이 아니라 내가 타고난 기운과 흐름을 알려 주는 지도예요. 인연이 들어오는 때를 알고 준비하면, 같은 기회도 더 잘 잡을 수 있어요."]], ["사주와 오행 짧게 알기", ["사주(四柱)는 태어난 해, 달, 날, 시간의 네 기둥이에요. 기둥마다 위 글자(천간)와 아래 글자(지지)가 있어 모두 여덟 글자가 돼요.", "여덟 글자는 모두 오행(五行) 가운데 하나예요. 목(나무), 화(불), 토(흙), 금(쇠), 수(물)의 다섯 기운이 서로 돕고(상생) 누르며(상극) 균형을 이뤄요.", "태어난 날의 위 글자(일간)가 '나 자신'이에요. 연애사주에서는 나와 다른 글자의 관계로 좋아하는 사람을 대하는 모습을 보고, 운에서 들어오는 글자로 인연이 오는 때를 봐요."]]].map(([h,ps])=>`<div class="cw-phone-txt"><h4>${h}</h4>${ps.map(x=>`<p>${x}</p>`).join('')}</div>`);
 // 사장님이 보낸 그림(요청문 번호 그대로). 칸 크기는 청월 그림을 잰 크기. 조각 그림(7, 30)은 청월 컷 나눔대로 이어 붙인 한 장.
-var CW_IMG={7:'w07',8:'w08',13:'w13',14:'w14',16:'w16',17:'w17',18:'w18','19a':'w19',20:'w20',21:'w21',22:'w22',23:'w23',24:'w24',25:'w25',28:'w28',30:'w30',31:'w31',32:'w32',33:'w33'};
+var CW_IMG_W={7:'w07',8:'w08',13:'w13',14:'w14',16:'w16',17:'w17',18:'w18','19a':'w19',20:'w20',21:'w21',22:'w22',23:'w23',24:'w24',25:'w25',28:'w28',30:'w30',31:'w31',32:'w32',33:'w33'};
+var CW_IMGS={wealth:CW_IMG_W,romance:{}};var CW_TOC_PAGES={wealth:CW_TOC_PAGES_W,romance:CW_TOC_PAGES_R},CW_REP_TXT={wealth:CW_REP_TXT_W,romance:CW_REP_TXT_R};
+let cwPid='wealth';const CW_IMG=new Proxy({},{get:(o,k)=>(CW_IMGS[cwPid]||{})[k]});
 // 일주 카드(29번): 받은 것만 보여 줌. 없는 일주는 빈칸
 var CW_ILJU=['갑자','을축','병인','정묘','무진','기사','경오','신미','임신','계유','갑술','을해','병자','정축','무인','기묘','경진','신사','임오','계미','갑신','을유','병술','정해','무자','기축','경인','신묘','임진','계사','갑오','을미','병신','정유','무술','기해','경자','신축','임인','계묘','갑진','을사','병오','정미','무신','기유','경술','신해','임자','계축','갑인','을묘','병진','정사','무오','기미','경신','신유','임술','계해'];
 const cwSlot=(n,w,h,label,bubbles='',src)=>{const f=src||(CW_IMG[n]&&'assets/cw/res/'+CW_IMG[n]+'.webp');return f?`<div class="cw-slot cw-img" style="aspect-ratio:${w}/${h}" data-slot="${n}"><img src="${f}" alt="" loading="lazy" decoding="async">${bubbles}</div>`:cwSlot0(n,w,h,label,bubbles)};
@@ -7889,76 +7923,76 @@ function cwElements(v){const E=['목','화','토','금','수'],pos=[[50,10],[88,
  <p class="cw-label">신강신약</p><div class="cw-scale">${lab.map((l,k)=>`<span class="${k===at?'on':''}" style="--k:${k}"><i></i>${l}</span>`).join('')}</div>
  <p class="cw-st">일간 '<b>${'갑을병정무기경신임계'[v.fp.day.stem]}</b>', '<b>${esc(v.st.label)}</b>'한 사주예요.</p></section>`}
 function cwRisks(v){const R=v.R,bad=v.map.cells.filter(c=>c.bad.length).slice(0,3).map(c=>`${c.label}년, ${R.MARKS[cwMk(c.bad)].line}`);
- const rows=[...bad];const bi=v.groups['비겁'],jae=v.groups['재성'];
+ const rows=[...bad];const bi=v.groups['비겁'],jae=v.pid==='wealth'?v.groups['재성']:0;
  if(rows.length<3&&bi>=2&&jae>0)rows.push(`태어날 때 받은 여덟 글자 안에 비겁이 ${bi}개라, 사람 때문에 돈이 나가기 쉬워요`);
- if(rows.length<3&&jae>=3&&['신약','극신약'].includes(v.st.label))rows.push('재물 글자에 비해 나의 힘이 약해, 들어온 돈을 다 쥐기 어려워요');
+ if(rows.length<3&&v.pid==='wealth'&&jae>=3&&['신약','극신약'].includes(v.st.label))rows.push('재물 글자에 비해 나의 힘이 약해, 들어온 돈을 다 쥐기 어려워요');
  const locks=['더 큰 위기부터는 복채를 받고 풀어드릴게요.','복채를 받고 자세히 알려드릴 위기예요.'];
  const all=[...rows.slice(0,3).map(t=>[t,false]),...locks.map(t=>[t,true])];
- return `<section class="cw-card cw-risk"><h3>${esc(v.name)}님에게 다가오는 재물 위기</h3><ol>${all.map(([t,l],k)=>`<li class="${l?'locked':''}"><b>${String(k+1).padStart(2,'0')}.</b><span>${esc(t)}</span></li>`).join('')}</ol></section>`}
+ return `<section class="cw-card cw-risk"><h3>${esc(v.name)}님에게 다가오는 ${v.T.w} 위기</h3><ol>${all.map(([t,l],k)=>`<li class="${l?'locked':''}"><b>${String(k+1).padStart(2,'0')}.</b><span>${esc(t)}</span></li>`).join('')}</ol></section>`}
 function cwMapStrip(v,blurMonths=true){return `<div class="cw-map">${v.map.cells.map(c=>`<div class="${c.good.length?'g':c.bad.length?'b':''}"><small>${c.label}</small><i>${c.good.length?cwTag(v.R,c.good):c.bad.length?cwTag(v.R,c.bad):''}</i>${blurMonths?'<em class="cw-blur">○월</em>':''}</div>`).join('')}</div>`}
-function cwToc(v,full){return Object.entries(EXTRA_DATA.toc.wealth||[]).map(([k,t])=>{const pg=CW_TOC_PAGES[t[0]]||[];const show=pg,more=0; // 사장님 2026-12-06: '그 외 ○가지' 대신 풀이 전부, 맨 아래 전체 목차는 없앰
- const sd={'1':`'${esc(v.ilju)}'의 기운을 타고나셨네요!`,'2':`${esc(v.name)}님은<br>'${esc(v.money)}'이에요.`,'6':`투자는 '${esc(v.risk)}'이라<br>원칙부터 세워야 해요.`,'8':(c=>c?`${c.label}년, 돈의 별이 들어와요.<br>이 해를 꼭 잡으세요.`:'')(v.map.cells.find(c=>c.good.includes('money'))),'5':(c=>c?`${c.label}년엔<br>나가는 돈을 조심해야 해요.`:'')(v.map.cells.find(c=>c.bad.length))}[t[0]];
- return `<div class="cw-toc-ch"><h4><span>${t[0]}장.</span> ${esc(t[1])}</h4><ul>${show.map((x,n)=>`<li><b>풀이 ${n+1}.</b> ${esc(x)}</li>`).join('')}</ul>${!full&&more>0?`<p class="cw-more">+ 그 외 ${more}가지 풀이</p>`:''}${!full&&t[0]==='1'?`<div class="cw-ilju">${(()=>{const me=v.ilju.replace('일주',''),others=CW_ILJU.filter(x=>x!==me);const pick=[others[(me.charCodeAt(0)+1)%others.length],me,others[(me.charCodeAt(1)+3)%others.length]];return pick.map((x,k)=>cwSlot('29-'+(k+1),170,140,k===1?v.ilju:'일주 카드','',CW_ILJU.includes(x)?'assets/cw/res/ilju-'+x+'.webp':'')).join('')})()}</div>`:''}${!full&&sd?`<div class="cw-face cw-face-${Number(t[0])%2?'right':'left'}"><img src="assets/cw/res/${Number(t[0])%2?'sd4':'sd5'}.webp" alt=""><p>${sd}</p></div>`:''}</div>`}).join('')}
+function cwToc(v,full){return Object.entries(EXTRA_DATA.toc[v.pid]||[]).map(([k,t])=>{const pg=CW_TOC_PAGES[v.pid][t[0]]||[];const show=pg,more=0; // 사장님 2026-12-06: '그 외 ○가지' 대신 풀이 전부, 맨 아래 전체 목차는 없앰
+ const sd=v.T.faces(v)[t[0]];
+ return `<div class="cw-toc-ch"><h4><span>${t[0]}장.</span> ${esc(t[1])}</h4><ul>${show.map((x,n)=>`<li><b>풀이 ${n+1}.</b> ${esc(x)}</li>`).join('')}</ul>${!full&&more>0?`<p class="cw-more">+ 그 외 ${more}가지 풀이</p>`:''}${!full&&t[0]==='1'?`<div class="cw-ilju">${(()=>{const me=v.ilju.replace('일주',''),others=CW_ILJU.filter(x=>x!==me);const pick=[others[(me.charCodeAt(0)+1)%others.length],me,others[(me.charCodeAt(1)+3)%others.length]];return pick.map((x,k)=>cwSlot('29-'+(k+1),170,140,k===1?v.ilju:'일주 카드','',cwPid==='wealth'&&CW_ILJU.includes(x)?'assets/cw/res/ilju-'+x+'.webp':'')).join('')})()}</div>`:''}${!full&&sd?(k=>`<div class="cw-face cw-face-${k%2?'right':'left'}"><img src="assets/cw/res/${k%2?'sd4':'sd5'}.webp" alt=""><p>${sd}</p></div>`)(v.T.faceSide(t[0])):''}</div>`}).join('')}
 function cwPage(p,i){
  const d=draft(p.id),key=revealKey(p,d);
  app.innerHTML=`<div class="shell flow cw-result"><div class="flow-top cw-top">${'<a class="icon-btn" href="#/" aria-label="홈으로">'+icon('close')+'</a>'}<span>${esc(p.name)}</span><span class="icon-btn" aria-hidden="true"></span></div><main id="main"><div class="cw-loading">사주를 펼치는 중…</div></main></div>`;
- cwLoad().then(lib=>{if(!document.querySelector('.cw-result'))return;const v=cwCompute(p,d,lib),n=esc(v.name),days=typeof eventDays==='function'?eventDays():null;
- const price=`<div class="cw-price"><div><span>재물사주 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="cw-final"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div>`;
+ cwPid=p.id;cwLoad().then(lib=>{if(!document.querySelector('.cw-result'))return;cwPid=p.id;const v=cwCompute(p,d,lib),T=v.T,n=esc(v.name),days=typeof eventDays==='function'?eventDays():null;
+ const price=`<div class="cw-price"><div><span>${T.nm} 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="cw-final"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div>`;
  document.querySelector('#main').innerHTML=`
- ${cwSlot(7,375,1571,'붓 쓰는 손 → 붓 든 상반신',cwB(22.9,4,`${n}님,<br>만나서 반가워요,`)+cwB(69.5,24,`오늘 ${n}님의 재물사주를<br>풀어드릴 금월선녀라고 합니다.`))}
- ${cwSlot(8,375,1064,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3.2,5,`${n}님과 제가 운명적으로 만나`)+cwB(40.2,24,`${n}님의 돈의 흐름을<br>같이 풀어보게 되었네요.`)+cwB(53.5,3,`우선 ${n}님의 재물사주를<br>쉽게 설명해 드릴게요.`))}
+ ${cwSlot(7,375,1571,'붓 쓰는 손 → 붓 든 상반신',cwB(22.9,4,`${n}님,<br>만나서 반가워요,`)+cwB(69.5,24,`오늘 ${n}님의 ${T.nm}를<br>풀어드릴 금월선녀라고 합니다.`))}
+ ${cwSlot(8,375,1064,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3.2,5,`${n}님과 제가 운명적으로 만나`)+cwB(40.2,24,`${n}님의 ${T.flow}을<br>같이 풀어보게 되었네요.`)+cwB(53.5,3,`우선 ${n}님의 ${T.nm}를<br>쉽게 설명해 드릴게요.`))}
  <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:6%;top:24%;width:62%;height:68%">각 글자의 뜻은 하나하나<br>쉽고 자세하게 풀어드릴 거예요.</p><img class="cw-sdx-c" src="assets/cw/res/sd1.webp" alt="" style="left:40%;top:0;width:24%"></div>
  ${cwChart(v)}
- <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="11"><p class="cw-sdx-b" style="left:46%;top:30%;width:48%;height:62%">돈의 큰 흐름인<br>대운!</p><img class="cw-sdx-c" src="assets/cw/res/sd2.webp" alt="" style="left:44%;top:2%;width:22%"></div>
+ <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="11"><p class="cw-sdx-b" style="left:46%;top:30%;width:48%;height:62%">${T.dw}<br>대운!</p><img class="cw-sdx-c" src="assets/cw/res/sd2.webp" alt="" style="left:44%;top:2%;width:22%"></div>
  ${cwDaewoon(v)}
- <div class="cw-sdx" style="aspect-ratio:375/465" data-slot="12"><p class="cw-sdx-b" style="left:4%;top:5%;width:66%;height:46%">돈이 쏟아지는 시기를<br>놓치지 않고 모두 잡아가실 수 있도록<br>준비해 뒀어요</p><p class="cw-sdx-b" style="left:30%;top:57%;width:66%;height:38%">내 오행에 맞는<br>돈 버는 방법까지<br>전부 알려드릴게요!</p><img class="cw-sdx-c" src="assets/cw/res/sd3.webp" alt="" style="left:68%;top:33%;width:26%"></div>
+ <div class="cw-sdx" style="aspect-ratio:375/465" data-slot="12"><p class="cw-sdx-b" style="left:4%;top:5%;width:66%;height:46%">${T.sd12a}<br>놓치지 않고 모두 잡아가실 수 있도록<br>준비해 뒀어요</p><p class="cw-sdx-b" style="left:30%;top:57%;width:66%;height:38%">내 오행에 맞는<br>${T.sd12b}<br>전부 알려드릴게요!</p><img class="cw-sdx-c" src="assets/cw/res/sd3.webp" alt="" style="left:68%;top:33%;width:26%"></div>
  ${cwElements(v)}
- ${cwSlot(13,375,933,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:4.6%;left:8%">어디 보자…</span>`+cwB(42.0,5,'조금 특별한 내용들이<br>보이네요,')+cwB(51,30,`${n}님의 사주에는<br>이런 재물운이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">재물운에서는 ${n}님에게<br>돈을 가져다줄 일이 보이고..</p>`,'assets/cw/res/w13-3.webp')}
- <section class="cw-card cw-job"><h3>${n}님의 돈이 쏟아지는 일</h3>${cwSlot(14,281,425,'금화·장부 든 금월선녀(흐리게)')}
-  <dl><dt>돈 버는 방법</dt><dd><span>${esc(v.money)}</span></dd><dt>재능</dt><dd><span class="cw-blur">숨겨진 재능</span><span class="cw-blur">두 번째</span></dd><dt>특징</dt><dd><span>${esc(v.risk)} 투자 성향</span><span class="cw-blur">또 하나</span></dd><dt>주의할 점</dt><dd><span class="cw-blur">조심할 습관</span></dd></dl></section>
- <div class="cw-frame"><p>${n}님이 앞으로 얼마나 많은 재물을<br>모으고 잃게 될지도 보이고요,</p></div>
- <section class="cw-card cw-graph"><h3>${n}님의 나이별 재물 흐름</h3><div class="cw-graph-box"><svg viewBox="0 0 300 120" aria-hidden="true"><path d="M5 90 Q40 70 70 80 T140 45 T210 70 T295 30" fill="none" stroke="#6b8fc7" stroke-width="3"/></svg><div class="cw-lock">${icon('lock')}<p>전체 흐름은 리포트에 준비해 둘게요.</p></div></div><div class="cw-graph-x"><span>초년기</span><span>청년기</span><span>중년기</span><span>말년기</span></div></section>
- ${cwSlot(16,375,512,'걱정스러운 표정, 손을 가슴에',cwB(3.0,3,'가까운 몇 년 안에<br>돈이 빠져나갈 위기들도,<br>꽤 구체적으로 보이네요'))}
+ ${cwSlot(13,375,933,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:4.6%;left:8%">어디 보자…</span>`+cwB(42.0,5,'조금 특별한 내용들이<br>보이네요,')+cwB(51,30,`${n}님의 사주에는<br>이런 ${T.un}이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">${T.un}에서는 ${n}님에게<br>${T.frame}</p>`,'assets/cw/res/w13-3.webp')}
+ <section class="cw-card cw-job"><h3>${n}님${T.jobH}</h3>${cwSlot(14,281,425,'금화·장부 든 금월선녀(흐리게)')}
+  <dl><dt>${T.dl[0]}</dt><dd><span>${esc(v.money)}</span></dd><dt>${T.dl[1]}</dt><dd><span class="cw-blur">숨겨진 ${T.dl[1]}</span><span class="cw-blur">두 번째</span></dd><dt>특징</dt><dd><span>${esc(v.risk)} ${T.riskW}</span><span class="cw-blur">또 하나</span></dd><dt>주의할 점</dt><dd><span class="cw-blur">조심할 습관</span></dd></dl></section>
+ <div class="cw-frame"><p>${n}님이 앞으로 ${T.frame2}</p></div>
+ <section class="cw-card cw-graph"><h3>${n}님의 나이별 ${T.w} 흐름</h3><div class="cw-graph-box"><svg viewBox="0 0 300 120" aria-hidden="true"><path d="M5 90 Q40 70 70 80 T140 45 T210 70 T295 30" fill="none" stroke="#6b8fc7" stroke-width="3"/></svg><div class="cw-lock">${icon('lock')}<p>전체 흐름은 리포트에 준비해 둘게요.</p></div></div><div class="cw-graph-x"><span>초년기</span><span>청년기</span><span>중년기</span><span>말년기</span></div></section>
+ ${cwSlot(16,375,512,'걱정스러운 표정, 손을 가슴에',cwB(3.0,3,`가까운 몇 년 안에<br>${T.crisis}<br>꽤 구체적으로 보이네요`))}
  ${cwRisks(v)}
- ${cwSlot(17,375,630,'윙크하며 손가락',cwB(64,3,`아직 못다 한<br>${n}님의 재물 이야기가<br>정말 많으니,`)+cwB(81,48,'지금부터<br>기대하셔도 좋아요!'))}
- <section class="cw-dark cw-offer" id="cw-offer"><p class="cw-eye">사주 1만 개를 만세력과 대조해 검증한</p><h2 class="cw-brush"><small>금월선녀</small>재물사주</h2>
-  <div class="cw-offer-card"><span class="cw-badge">2027<br>최신</span><h3>재물사주 전체 풀이</h3><div class="cw-offer-body"><ul>${(EXTRA_DATA.toc.wealth||[]).map(t=>`<li>${esc(t[1])}</li>`).join('')}</ul>${cwSlot(18,150,300,'전신')}</div>${price}</div></section>
- ${cwSlot('19a',375,628,'볼에 손, 고민 묻기',cwB(0.8,52,'아직<br>고민되시죠?')+cwB(79.5,6,'왜 제 재물사주 풀이를 봐야 하는지,<br><b>딱 30초만</b> 설명드릴게요'))}
+ ${cwSlot(17,375,630,'윙크하며 손가락',cwB(64,3,`아직 못다 한<br>${n}님의 ${T.story} 이야기가<br>정말 많으니,`)+cwB(81,48,'지금부터<br>기대하셔도 좋아요!'))}
+ <section class="cw-dark cw-offer" id="cw-offer"><p class="cw-eye">사주 1만 개를 만세력과 대조해 검증한</p><h2 class="cw-brush"><small>금월선녀</small>${T.nm}</h2>
+  <div class="cw-offer-card"><span class="cw-badge">2027<br>최신</span><h3>${T.nm} 전체 풀이</h3><div class="cw-offer-body"><ul>${(EXTRA_DATA.toc[p.id]||[]).map(t=>`<li>${esc(t[1])}</li>`).join('')}</ul>${cwSlot(18,150,300,'전신')}</div>${price}</div></section>
+ ${cwSlot('19a',375,628,'볼에 손, 고민 묻기',cwB(0.8,52,'아직<br>고민되시죠?')+cwB(79.5,6,`왜 제 ${T.nm} 풀이를 봐야 하는지,<br><b>딱 30초만</b> 설명드릴게요`))}
  <section class="cw-dark cw-laurels">${[['만세력과 1만 번 대조해','한 번도 틀리지 않은 정확한 계산'],['절기 2,664개를 30초 오차 안으로 맞춘',`${n}님만의 유일한 풀이`],['공식 자료 4곳으로 계산한','확실한 설명 풀이']].map(([a,b])=>`<div class="cw-laurel"><small>${a}</small><b>${b}</b></div>`).join('')}</section>
  <section class="cw-dark cw-vague"><h2>지금까지 본 <em>사주풀이</em>,<br>만족하셨나요?</h2><p>큰맘 먹고 본 풀이의 결과는..</p>
-  <div class="cw-vague-cards"><span>올해 재물운은 무난한 편입니다</span><span>꾸준히 노력하면 결실이 있습니다</span><span>돈 관리에 신경 쓰면 좋아집니다</span></div>
+  <div class="cw-vague-cards">${T.vague.map(t=>`<span>${t}</span>`).join('')}</div>
   ${cwSlot(20,375,526,'턱에 손 대고 갸웃',cwB(8.4,3,'이런 걸 돈 받고<br>알려준다고..?')+cwB(55.3,50,'너무 뻔하잖아.<br>돈 아깝게..'))}
   <p class="cw-emph">누구에게나 해당되는<br><mark>두루뭉술한 풀이뿐</mark></p><p class="cw-but">그러나,</p>${cwSlot(21,375,250,'붓 든 손')}
   ${cwSlot(22,375,445,'큰 보름달',`<p class="cw-moon"><span>해와 달까지 선명하게 짚어내는<br><b>금월선녀</b>는<br>지금까지의 평범한 결과와는<br><strong>100% 다릅니다</strong></span></p>`)}</section>
- <section class="cw-dark cw-these"><h2>이런 재물사주,<br>아마 처음 보실 거예요</h2>
-  <div class="cw-box"><p>나에게 돈을 벌어다 줄 시기, 미리 알려드려요</p>${cwMapStrip(v)}</div>
-  <div class="cw-box"><p>곧 다가올 돈의 기회와 위기들, 놓치지 않게 미리 알려드려요</p><div class="cw-wcard"><h4>${n}님의 재물운</h4><ol>${v.map.cells.filter(c=>c.good.length||c.bad.length).slice(0,6).map((c,k)=>`<li class="${k>1?'cw-blur':''}">${c.label}년, ${esc(v.R.MARKS[cwMk(c.good.length?c.good:c.bad)].line)}</li>`).join('')}</ol></div></div>
-  <div class="cw-box"><p>내 돈이 빠져나가는 곳까지, 지금 확인해 보세요</p>${cwSlot(23,375,260,'경고 테이프 앞 금월선녀')}<p class="cw-scroll cw-scroll-out">${(c=>c?`${c.label}년, ${esc(v.R.MARKS[cwMk(c.bad)].line)}`:'나가는 돈을 막는 법은 리포트 5장에')(v.map.cells.find(c=>c.bad.length))}</p></div>
-  <div class="cw-box"><p>10년 뒤 나에게 들어오는 돈의 흐름까지<br>미리 볼 수 있어요</p>${cwSlot(24,375,552,'보름달 밤, 글자 원','<div class="cw-12"><i style="left:48.0%;top:18.4%">절</i><i style="left:68.5%;top:22.2%">태</i><i style="left:83.5%;top:32.4%">양</i><i style="left:89.0%;top:46.3%">장생</i><i style="left:83.5%;top:60.2%">목욕</i><i style="left:68.5%;top:70.3%">관대</i><i style="left:48.0%;top:74.1%">건록</i><i style="left:27.5%;top:70.3%">제왕</i><i style="left:12.5%;top:60.2%">쇠</i><i style="left:7.0%;top:46.3%">병</i><i style="left:12.5%;top:32.4%">사</i><i style="left:27.5%;top:22.2%">묘</i></div>')}</div></section>
- <section class="cw-dark cw-book"><p class="cw-lead">당신의 재물,<br>다가오는 거대한 운의 흐름을 놓치지 않도록</p>${cwSlot(25,375,400,'재물사주 표지 책')}
-  <div class="cw-circles"><div><b>12장</b><small>재물 풀이</small></div><i>+</i><div><b>약 50쪽</b><small>가득 채운 나만의 리포트</small></div></div><h2>책 한 권 분량의<br><mark>나만의 특별한 재물사주</mark>를<br>지금 드립니다!</h2></section>
- <section class="cw-light cw-point"><span class="cw-pt">POINT 1.</span><h2>한눈에 보이는<br><em>12년 재물 지도</em></h2><p>어려운 사주 용어 대신,<br>돈 들어오는 해를 지도로 한 번에 보세요</p>${cwMapStrip(v,false)}<div class="cw-map-legend"><span class="g">좋은 해</span><span class="b">조심할 해</span></div></section>
- <section class="cw-light cw-point"><span class="cw-pt">POINT 2.</span><h2>나만을 위한<br><em>1:1 맞춤 재물사주</em></h2><p>같은 생일이어도 태어난 시간까지 따져 특별해요</p><div class="cw-phones" data-slot="27" aria-hidden="true">${[['l',cwChart(v)+CW_REP_TXT[0]],['r',cwDaewoon(v)+cwMapStrip(v,false)+CW_REP_TXT[0]],['m',cwElements(v)+CW_REP_TXT[1]]].map(([k,h])=>`<div class="cw-phone cw-phone-${k}"><div class="cw-phone-in"><div class="cw-phone-pg">${h}</div></div></div>`).join('')}</div><p class="cw-lead2">유명한 철학관에 직접 찾아간 것처럼<br><b>당신만을 위한 답</b>을 알려드릴게요</p></section>
- <section class="cw-dark cw-point cw-p3"><span class="cw-pt">POINT 3</span><h2>한 번 보는 재물사주,<br><em>정확하게 봐야죠</em></h2><p class="cw-h5">다른 재물운 풀이는…</p>
-  ${['근거 없이 결론만 말하는 풀이','오행 개수만 세는 풀이','절기를 대충 계산한 만세력'].map(t=>`<div class="cw-bad">${t}</div>`).join('')}<p class="cw-scare">나에게 맞지 않는 결과로,<br><mark>돈 걱정만 더 커질 뿐</mark>입니다.</p>
-  <p class="cw-h5">반면, 금월선녀 재물사주는?</p>${['모든 풀이의 사주 근거를 구체적으로 설명','공식 자료로 계산한 정확한 명식','만세력 1만 개와 대조 시 100% 정확한 결과'].map(t=>`<div class="cw-good">| ${t} |</div>`).join('')}
-  <h2 class="cw-close">당신에게 들어오는 돈의 흐름,<br>절대 가볍게 듣지 마세요</h2>${cwSlot(28,375,628,'한옥 앞 금월선녀 전신')}</section>
- <section class="cw-light cw-point"><span class="cw-pt">POINT 4.</span><h2>'다른 곳 볼 필요 없는'<br><em>완벽한 재물사주</em></h2><p>재물운은 이 한 권으로 충분합니다.<br>차원이 다른 재물 풀이를 만나 보세요</p>
-  <div class="cw-tocbox"><div class="cw-tochead"><span class="cw-pill">금월선녀 재물사주</span><h3>전체 목차 살펴보기</h3></div>${cwToc(v,false)}</div></section>
- <section class="cw-dark cw-why"><h2>대부분 이런 고민으로<br>금월선녀를 찾아와요</h2>${['열심히 돈을 버는데 통장은 늘 그대로인 분','어떤 부업과 투자를 해야 할지 몇 년째 고민하는 분','사업을 벌였다가 돈이 묶인 분','집이나 자산을 언제 사야 할지 모르는 분'].map((t,k)=>`<p class="cw-chat ${k%2?'r':''}">${t}</p>`).join('')}
-  <p class="cw-gut">큰돈이 걸린 선택 앞에서<br><b>누군가는 감으로 정하지만</b></p><div class="cw-bulb">💡</div><p class="cw-band">누군가는 때를 알고 움직입니다.</p></section>
- ${cwSlot(30,375,590,'만년필 든 상반신',cwB(5,60,'당신이 가진<br>재물운을','cw-round')+cwB(78,6,'남김없이 사용할 수 있도록<br>도와드릴게요.','cw-round'))}
+ <section class="cw-dark cw-these"><h2>이런 ${T.nm},<br>아마 처음 보실 거예요</h2>
+  <div class="cw-box"><p>${T.box[0]}</p>${cwMapStrip(v)}</div>
+  <div class="cw-box"><p>${T.box[1]}</p><div class="cw-wcard"><h4>${n}님의 ${T.un}</h4><ol>${v.map.cells.filter(c=>c.good.length||c.bad.length).slice(0,6).map((c,k)=>`<li class="${k>1?'cw-blur':''}">${c.label}년, ${esc(v.R.MARKS[cwMk(c.good.length?c.good:c.bad)].line)}</li>`).join('')}</ol></div></div>
+  <div class="cw-box"><p>${T.box[2]}</p>${cwSlot(23,375,260,'경고 테이프 앞 금월선녀')}<p class="cw-scroll cw-scroll-out">${(c=>c?`${c.label}년, ${esc(v.R.MARKS[cwMk(c.bad)].line)}`:T.box3none)(v.map.cells.find(c=>c.bad.length))}</p></div>
+  <div class="cw-box"><p>${T.box[3]}</p>${cwSlot(24,375,552,'보름달 밤, 글자 원','<div class="cw-12"><i style="left:48.0%;top:18.4%">절</i><i style="left:68.5%;top:22.2%">태</i><i style="left:83.5%;top:32.4%">양</i><i style="left:89.0%;top:46.3%">장생</i><i style="left:83.5%;top:60.2%">목욕</i><i style="left:68.5%;top:70.3%">관대</i><i style="left:48.0%;top:74.1%">건록</i><i style="left:27.5%;top:70.3%">제왕</i><i style="left:12.5%;top:60.2%">쇠</i><i style="left:7.0%;top:46.3%">병</i><i style="left:12.5%;top:32.4%">사</i><i style="left:27.5%;top:22.2%">묘</i></div>')}</div></section>
+ <section class="cw-dark cw-book"><p class="cw-lead">${T.lead}<br>다가오는 거대한 운의 흐름을 놓치지 않도록</p>${cwSlot(25,375,400,'재물사주 표지 책')}
+  <div class="cw-circles"><div><b>${(EXTRA_DATA.toc[p.id]||[]).length}장</b><small>${T.w} 풀이</small></div><i>+</i><div><b>약 50쪽</b><small>가득 채운 나만의 리포트</small></div></div><h2>책 한 권 분량의<br><mark>나만의 특별한 ${T.nm}</mark>를<br>지금 드립니다!</h2></section>
+ <section class="cw-light cw-point"><span class="cw-pt">POINT 1.</span><h2>한눈에 보이는<br><em>12년 ${T.w} 지도</em></h2><p>어려운 사주 용어 대신,<br>${T.p1}를 지도로 한 번에 보세요</p>${cwMapStrip(v,false)}<div class="cw-map-legend"><span class="g">좋은 해</span><span class="b">조심할 해</span></div></section>
+ <section class="cw-light cw-point"><span class="cw-pt">POINT 2.</span><h2>나만을 위한<br><em>1:1 맞춤 ${T.nm}</em></h2><p>같은 생일이어도 태어난 시간까지 따져 특별해요</p><div class="cw-phones" data-slot="27" aria-hidden="true">${[['l',cwChart(v)+CW_REP_TXT[p.id][0]],['r',cwDaewoon(v)+cwMapStrip(v,false)+CW_REP_TXT[p.id][0]],['m',cwElements(v)+CW_REP_TXT[p.id][1]]].map(([k,h])=>`<div class="cw-phone cw-phone-${k}"><div class="cw-phone-in"><div class="cw-phone-pg">${h}</div></div></div>`).join('')}</div><p class="cw-lead2">유명한 철학관에 직접 찾아간 것처럼<br><b>당신만을 위한 답</b>을 알려드릴게요</p></section>
+ <section class="cw-dark cw-point cw-p3"><span class="cw-pt">POINT 3</span><h2>한 번 보는 ${T.nm},<br><em>정확하게 봐야죠</em></h2><p class="cw-h5">다른 ${T.un} 풀이는…</p>
+  ${['근거 없이 결론만 말하는 풀이','오행 개수만 세는 풀이','절기를 대충 계산한 만세력'].map(t=>`<div class="cw-bad">${t}</div>`).join('')}<p class="cw-scare">나에게 맞지 않는 결과로,<br><mark>${T.worry}만 더 커질 뿐</mark>입니다.</p>
+  <p class="cw-h5">반면, 금월선녀 ${T.nm}는?</p>${['모든 풀이의 사주 근거를 구체적으로 설명','공식 자료로 계산한 정확한 명식','만세력 1만 개와 대조 시 100% 정확한 결과'].map(t=>`<div class="cw-good">| ${t} |</div>`).join('')}
+  <h2 class="cw-close">${T.p3close}<br>절대 가볍게 듣지 마세요</h2>${cwSlot(28,375,628,'한옥 앞 금월선녀 전신')}</section>
+ <section class="cw-light cw-point"><span class="cw-pt">POINT 4.</span><h2>'다른 곳 볼 필요 없는'<br><em>완벽한 ${T.nm}</em></h2><p>${T.un}은 이 한 권으로 충분합니다.<br>차원이 다른 ${T.w} 풀이를 만나 보세요</p>
+  <div class="cw-tocbox"><div class="cw-tochead"><span class="cw-pill">금월선녀 ${T.nm}</span><h3>전체 목차 살펴보기</h3></div>${cwToc(v,false)}</div></section>
+ <section class="cw-dark cw-why"><h2>대부분 이런 고민으로<br>금월선녀를 찾아와요</h2>${T.why.map((t,k)=>`<p class="cw-chat ${k%2?'r':''}">${t}</p>`).join('')}
+  <p class="cw-gut">${T.gut}<br><b>누군가는 감으로 정하지만</b></p><div class="cw-bulb">💡</div><p class="cw-band">누군가는 때를 알고 움직입니다.</p></section>
+ ${cwSlot(30,375,590,'만년필 든 상반신',cwB(5,60,`당신이 가진<br>${T.un}을`,'cw-round')+cwB(78,6,'남김없이 사용할 수 있도록<br>도와드릴게요.','cw-round'))}
  <p class="cw-booktitle cw-booktitle-out">나만의 사주로 쓴<br><b>한 권의 책</b></p>${cwSlot(31,375,470,'머리에 손 얹고 웃는 상반신',cwB(40,4,'기대하셔도<br>좋아요!','cw-round'))}
- <section class="cw-light cw-rec"><h2>이런 분들에게 <b>추천합니다!</b></h2><ul>${['요즘 돈이 유독 안 모이는 분','이직·창업 전에 돈이 들어오는 때를 알고 싶은 분','어떤 투자나 부업을 해야 할지 고민되는 분','집 장만 시기를 정하고 싶은 분','내 인생 재물운을 한 번에 제대로 보고 싶은 분','볼 때마다 특별한 것 없는 재물운이 답답했던 분'].map(t=>`<li>${t}</li>`).join('')}</ul></section>
+ <section class="cw-light cw-rec"><h2>이런 분들에게 <b>추천합니다!</b></h2><ul>${T.rec.map(t=>`<li>${t}</li>`).join('')}</ul></section>
  ${cwSlot(32,335,490,'밤 호숫가 테라스, 손 모은 금월선녀')}
  <section class="cw-light cw-letter"><h2>“안녕하세요,<br>금월선녀입니다”</h2>
   <p>'사주는 왜 볼 때마다 다를까?'</p><p>많은 분이 같은 생일을 넣고도 곳마다 다른 사주를 받아요. 이유는 대부분 하나예요. 태어난 시각을 절기에 정확히 맞추지 않으면, 같은 생일도 다른 여덟 글자가 나와요.</p>
   <p>그래서 저는 계산부터 바로 세웠어요. 공식 자료 4곳으로 계산하고, 만세력과 1만 번을 하나씩 맞춰 보며 한 글자도 틀리지 않을 때까지 고쳤어요.</p>
-  <p>돈 이야기는 더 정확해야 해요. 돈이 들어오는 해가 한 해만 어긋나도 결정이 달라지니까요.</p>
-  <p>${n}님의 재물사주도 같은 계산으로 한 줄 한 줄 풀었어요. 이 한 권이 ${n}님의 돈 걱정을 덜어 드리길 바라요.</p><p class="cw-sign">금월선녀 드림</p></section>
+  <p>${T.letter}</p>
+  <p>${n}님의 ${T.nm}도 같은 계산으로 한 줄 한 줄 풀었어요. 이 한 권이 ${n}님의 ${T.worry}을 덜어 드리길 바라요.</p><p class="cw-sign">금월선녀 드림</p></section>
 
  <div class="cw-spacer"></div>`;
- const bar=document.createElement('div');bar.className='cw-bar-fixed';bar.innerHTML=`${days!==null?`<p>할인 혜택 마감까지 <b>D-${days}</b></p>`:''}<button type="button" data-cw-buy>내 재물사주 지금 받아보기</button>`;document.querySelector('.cw-result').appendChild(bar);
+ const bar=document.createElement('div');bar.className='cw-bar-fixed';bar.innerHTML=`${days!==null?`<p>할인 혜택 마감까지 <b>D-${days}</b></p>`:''}<button type="button" data-cw-buy>내 ${T.nm} 지금 받아보기</button>`;document.querySelector('.cw-result').appendChild(bar);
  const offer=document.querySelector('#cw-offer');const io=new IntersectionObserver(es=>{for(const e of es)bar.classList.toggle('show',e.boundingClientRect.top<innerHeight*.8)},{threshold:[0,.01,1]});io.observe(offer);
  const onScroll=()=>{if(!bar.isConnected){removeEventListener('scroll',onScroll);return}bar.classList.toggle('show',offer.getBoundingClientRect().top<innerHeight*.8)};addEventListener('scroll',onScroll,{passive:true});
  bar.querySelector('[data-cw-buy]').onclick=()=>{revealState.key=key;advance(p,i)};
@@ -7969,14 +8003,14 @@ function cwPage(p,i){
 
 // D. 결제 화면 (청월 96~100번): 맨 위 붓글씨 배너 칸, 세 칸 고르기(하나 더 고르면 전부 10%, 지금 묶음 규칙 그대로), 큰 버튼 문구.
 function cwCheckout(p,d){
- const hero=document.querySelector('.co2 .co-hero');if(hero)hero.outerHTML=cwSlot(33,335,100,'붓글씨 재물사주 + 금월선녀','<p class="cw-banner-t">재물사주</p>');
- const sets=[{ids:[],name:'재물사주'},{ids:['business'],name:'재물사주 + 사업운',rec:true},{ids:['business','career'],name:'재물사주 + 사업운 + 직장·이직운'}].filter(x=>x.ids.every(id=>document.querySelector(`.bundle-x input[name=extra][value="${id}"]`)));
+ const hero=document.querySelector('.co2 .co-hero');if(hero)hero.outerHTML=(cwPid=p.id,cwSlot(33,335,100,'붓글씨 '+CW_TX[p.id].nm+' + 금월선녀','<p class="cw-banner-t">'+CW_TX[p.id].nm+'</p>'));
+ const T=CW_TX[p.id],xs=[...new Set(T.sets.flatMap(x=>x.ids))],sets=T.sets.filter(x=>x.ids.every(id=>document.querySelector(`.bundle-x input[name=extra][value="${id}"]`)));
  const sum=x=>x.ids.reduce((a,id)=>a+(pById(id)?.price||0),p.price),cost=x=>x.ids.length?discounted(sum(x)):p.price;
  const box=document.createElement('section');box.className='cw-sets';
- box.innerHTML=`<h2 class="co-h">상품 고르기</h2>${sets.map((x,k)=>`<button type="button" class="cw-set" data-cw-set="${k}">${x.rec?'<em>추천</em>':''}<b>${esc(x.name)}</b><span>${x.ids.length?`<s>${money(sum(x))}</s>`:''}<strong>${money(cost(x))}</strong></span></button>`).join('')}<p class="co-bundle-note">하나 더 고르면 재물사주까지 전부 10% 더 할인돼요.</p>`;
+ box.innerHTML=`<h2 class="co-h">상품 고르기</h2>${sets.map((x,k)=>`<button type="button" class="cw-set" data-cw-set="${k}">${x.rec?'<em>추천</em>':''}<b>${esc(x.name)}</b><span>${x.ids.length?`<s>${money(sum(x))}</s>`:''}<strong>${money(cost(x))}</strong></span></button>`).join('')}<p class="co-bundle-note">하나 더 고르면 ${esc(T.nm)}까지 전부 10% 더 할인돼요.</p>`;
  const main=document.querySelector('.co2 .co-main');if(main)main.after(box);
- const mark=()=>{const on=new Set(d.extras||[]);box.querySelectorAll('[data-cw-set]').forEach(b=>{const x=sets[Number(b.dataset.cwSet)];b.classList.toggle('on',x.ids.length===[...on].filter(id=>['business','career'].includes(id)).length&&x.ids.every(id=>on.has(id)))})};
- box.querySelectorAll('[data-cw-set]').forEach(b=>b.onclick=()=>{const x=sets[Number(b.dataset.cwSet)];for(const id of ['business','career']){const c=document.querySelector(`.bundle-x input[name=extra][value="${id}"]`);if(!c)continue;const want=x.ids.includes(id);if(c.checked!==want){c.checked=want;c.onchange&&c.onchange()}}mark()});
+ const mark=()=>{const on=new Set(d.extras||[]);box.querySelectorAll('[data-cw-set]').forEach(b=>{const x=sets[Number(b.dataset.cwSet)];b.classList.toggle('on',x.ids.length===[...on].filter(id=>xs.includes(id)).length&&x.ids.every(id=>on.has(id)))})};
+ box.querySelectorAll('[data-cw-set]').forEach(b=>b.onclick=()=>{const x=sets[Number(b.dataset.cwSet)];for(const id of xs){const c=document.querySelector(`.bundle-x input[name=extra][value="${id}"]`);if(!c)continue;const want=x.ids.includes(id);if(c.checked!==want){c.checked=want;c.onchange&&c.onchange()}}mark()});
  document.querySelectorAll('.bundle-x input[name=extra]').forEach(c=>c.addEventListener('change',mark));mark();
  const pay=document.querySelector('#pay');if(pay){const amt=pay.querySelector('#pay-amount');pay.innerHTML='';if(amt){amt.classList.add('cw-sr');pay.appendChild(amt)}pay.dataset.cwLabel=`${discountPercent(p)}% 할인받고 바로 받아보기`;pay.append(pay.dataset.cwLabel)}
 }
