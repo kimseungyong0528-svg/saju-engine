@@ -1381,6 +1381,7 @@ html,body,#app,.shell,.flow,.sales,.light,.report-shell { background-color:#000;
 .cw-moon>span{display:block}
 .cw-slot.cw-img .cw-bubble{border-radius:50%/42%;padding:16px 22px;text-align:center;border:1.5px solid #222;box-shadow:none;font-size:15px}
 .cw-12 i{position:absolute;transform:translate(-50%,-50%);font:700 15px/1 'Gowun Batang',serif;font-style:normal;color:#fde7b0;text-shadow:0 0 8px #e9b46e,0 0 2px #000;z-index:2}
+.cw-frame-t{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:700 17px/1.6 'Gowun Batang',serif;color:#3a2a10;z-index:2}
 .cw-round{border-radius:50%/42%!important;padding:18px 22px!important;text-align:center;border:1.5px solid #222}
 /* 흰 바탕 (사장님 2026-12-05): 홈·목록·안내 화면. 사진이 깔리는 이야기 화면(.flow)은 그대로 */
 html,body,#app{background:#fff}
@@ -7840,7 +7841,7 @@ function cwPage(p,i){
  ${cwDaewoon(v)}
  <div class="cw-sd cw-sd-two">${cwSlot(12,375,465,'꼬마 금월선녀')}<p class="cw-bubble" style="top:6%;left:6%">돈이 쏟아지는 시기를 놓치지 않고<br>모두 잡아가실 수 있도록 준비해 뒀어요</p><p class="cw-bubble" style="top:58%;left:30%">내 오행에 맞는 돈 버는 방법까지<br>전부 알려드릴게요!</p></div>
  ${cwElements(v)}
- ${cwSlot(13,375,1969,'턱 괴고 생각 → 벚꽃 배경 웃음',`<span class="cw-fx" style="top:10%;left:8%">어디 보자…</span>`+cwB(36,8,'조금 특별한 내용들이<br>보이네요,')+cwB(48,36,`${n}님의 사주에는<br>이런 재물운이 보여요`)+cwB(86,10,`재물운에서는 ${n}님에게<br>돈을 가져다줄 일이 보이고..`))}
+ ${cwSlot(13,375,1599,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:12%;left:8%">어디 보자…</span>`+cwB(44,8,'조금 특별한 내용들이<br>보이네요,')+cwB(58,36,`${n}님의 사주에는<br>이런 재물운이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">재물운에서는 ${n}님에게<br>돈을 가져다줄 일이 보이고..</p>`,'assets/cw/res/w13-3.webp')}
  <section class="cw-card cw-job"><h3>${n}님의 돈이 쏟아지는 일</h3>${cwSlot(14,281,425,'금화·장부 든 금월선녀(흐리게)')}
   <dl><dt>돈 버는 방법</dt><dd><span>${esc(v.money)}</span></dd><dt>재능</dt><dd><span class="cw-blur">숨겨진 재능</span><span class="cw-blur">두 번째</span></dd><dt>특징</dt><dd><span>${esc(v.risk)} 투자 성향</span><span class="cw-blur">또 하나</span></dd><dt>주의할 점</dt><dd><span class="cw-blur">조심할 습관</span></dd></dl></section>
  <div class="cw-frame"><p>${n}님이 앞으로 얼마나 많은 재물을<br>모으고 잃게 될지도 보이고요,</p></div>
