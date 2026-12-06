@@ -1381,6 +1381,14 @@ html,body,#app,.shell,.flow,.sales,.light,.report-shell { background-color:#000;
 .cw-moon>span{display:block}
 .cw-slot.cw-img .cw-bubble{border-radius:50%/42%;padding:16px 22px;text-align:center;border:1.5px solid #222;box-shadow:none;font-size:15px}
 .cw-12 i{position:absolute;transform:translate(-50%,-50%);font:700 15px/1 'Gowun Batang',serif;font-style:normal;color:#fde7b0;text-shadow:0 0 8px #e9b46e,0 0 2px #000;z-index:2}
+.cw-frame-t{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:700 17px/1.6 'Gowun Batang',serif;color:#3a2a10;z-index:2}
+.cw-sdx{position:relative;width:100%;margin:8px 0}
+.cw-sdx-b{position:absolute;margin:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:1.5px solid #222;border-radius:50%;padding:0 6%;font-size:15px;line-height:1.55;font-weight:600;color:#222;word-break:keep-all}
+.cw-sdx-c{position:absolute;height:auto;z-index:2}
+.cw-face{display:flex;align-items:center;gap:8px;margin:10px 0 4px}
+.cw-face img{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;border:1px solid #e5d9c3;object-fit:cover}
+.cw-face p{margin:0;padding:10px 14px;border-radius:16px;background:#fff;border:1px solid #ddd;font-size:14px;line-height:1.5;color:#222}
+.cw-face-left{flex-direction:row-reverse}
 .cw-round{border-radius:50%/42%!important;padding:18px 22px!important;text-align:center;border:1.5px solid #222}
 /* 흰 바탕 (사장님 2026-12-05): 홈·목록·안내 화면. 사진이 깔리는 이야기 화면(.flow)은 그대로 */
 html,body,#app{background:#fff}
@@ -7777,9 +7785,9 @@ function cwCompute(p,d,lib){
   money:dt.moneyType(fp),risk:dt.riskType(fp),groups:an.groups,map,R:texts.REVEAL,ilju:fp.day.ko+'일주',occ:(d.answers||{}).occupation||''};
 }
 // 사장님이 보낸 그림(요청문 번호 그대로). 칸 크기는 청월 그림을 잰 크기. 조각 그림(7, 30)은 청월 컷 나눔대로 이어 붙인 한 장.
-var CW_IMG={7:'w07',14:'w14',16:'w16',17:'w17',18:'w18','19a':'w19',20:'w20',21:'w21',22:'w22',23:'w23',24:'w24',25:'w25',28:'w28',30:'w30',31:'w31',32:'w32',33:'w33'};
+var CW_IMG={7:'w07',8:'w08',13:'w13',14:'w14',16:'w16',17:'w17',18:'w18','19a':'w19',20:'w20',21:'w21',22:'w22',23:'w23',24:'w24',25:'w25',28:'w28',30:'w30',31:'w31',32:'w32',33:'w33'};
 // 일주 카드(29번): 받은 것만 보여 줌. 없는 일주는 빈칸
-var CW_ILJU=['갑자','을축','병인','정묘','무진','기사','경오','신미','임신','계유','갑술','을해','병자','정축','무인','기묘','경진','임오','갑신','정해','무자'];
+var CW_ILJU=['갑자','을축','병인','정묘','무진','기사','경오','신미','임신','계유','갑술','을해','병자','정축','무인','기묘','경진','신사','임오','계미','갑신','을유','병술','정해','무자','기축','경인','신묘','임진','계사','갑오','을미','병신','정유','무술','기해','경자','신축','임인','계묘','갑진','을사','병오','정미','무신','기유','경술','신해','임자','계축','갑인','을묘','병진','정사','무오','기미','경신','신유','임술','계해'];
 const cwSlot=(n,w,h,label,bubbles='',src)=>{const f=src||(CW_IMG[n]&&'assets/cw/res/'+CW_IMG[n]+'.webp');return f?`<div class="cw-slot cw-img" style="aspect-ratio:${w}/${h}" data-slot="${n}"><img src="${f}" alt="" loading="lazy" decoding="async">${bubbles}</div>`:cwSlot0(n,w,h,label,bubbles)};
 const cwSlot0=(n,w,h,label,bubbles='')=>`<div class="cw-slot" style="aspect-ratio:${w}/${h}" data-slot="${n}"><span class="cw-slot-tag">그림 ${n} · ${w}×${h}${label?' · '+esc(label):''}</span>${bubbles}</div>`;
 const cwB=(top,left,text,cls='')=>`<p class="cw-bubble ${cls}" style="top:${top}%;left:${left}%">${text}</p>`;
@@ -7825,7 +7833,7 @@ function cwRisks(v){const R=v.R,bad=v.map.cells.filter(c=>c.bad.length).slice(0,
 function cwMapStrip(v,blurMonths=true){return `<div class="cw-map">${v.map.cells.map(c=>`<div class="${c.good.length?'g':c.bad.length?'b':''}"><small>${c.label}</small><i>${c.good.length?cwTag(v.R,c.good):c.bad.length?cwTag(v.R,c.bad):''}</i>${blurMonths?'<em class="cw-blur">○월</em>':''}</div>`).join('')}</div>`}
 function cwToc(v,full){return Object.entries(EXTRA_DATA.toc.wealth||[]).map(([k,t])=>{const pg=CW_TOC_PAGES[t[0]]||[];const show=full?pg:pg.slice(0,2),more=pg.length-show.length;
  const sd={'1':`'${esc(v.ilju)}'의 기운을 타고나셨네요!`,'2':`${esc(v.name)}님은 '${esc(v.money)}'이에요.`,'6':`투자는 '${esc(v.risk)}'이라 원칙부터 세워야 해요.`,'8':(c=>c?`${c.label}년, 돈의 별이 들어와요. 이 해를 꼭 잡으세요.`:'')(v.map.cells.find(c=>c.good.includes('money'))),'5':(c=>c?`${c.label}년엔 나가는 돈을 조심해야 해요.`:'')(v.map.cells.find(c=>c.bad.length))}[t[0]];
- return `<div class="cw-toc-ch"><h4><span>${t[0]}장.</span> ${esc(t[1])}</h4><ul>${show.map((x,n)=>`<li><b>풀이 ${n+1}.</b> ${esc(x)}</li>`).join('')}</ul>${!full&&more>0?`<p class="cw-more">+ 그 외 ${more}가지 풀이</p>`:''}${!full&&t[0]==='1'?`<div class="cw-ilju">${(()=>{const me=v.ilju.replace('일주',''),others=CW_ILJU.filter(x=>x!==me);const pick=[others[(me.charCodeAt(0)+1)%others.length],me,others[(me.charCodeAt(1)+3)%others.length]];return pick.map((x,k)=>cwSlot('29-'+(k+1),170,140,k===1?v.ilju:'일주 카드','',CW_ILJU.includes(x)?'assets/cw/res/ilju-'+x+'.webp':'')).join('')})()}</div>`:''}${!full&&sd?cwSd(t[0]==='1'?'10b':'10c',150,sd,Number(t[0])%2?'right':'left'):''}</div>`}).join('')}
+ return `<div class="cw-toc-ch"><h4><span>${t[0]}장.</span> ${esc(t[1])}</h4><ul>${show.map((x,n)=>`<li><b>풀이 ${n+1}.</b> ${esc(x)}</li>`).join('')}</ul>${!full&&more>0?`<p class="cw-more">+ 그 외 ${more}가지 풀이</p>`:''}${!full&&t[0]==='1'?`<div class="cw-ilju">${(()=>{const me=v.ilju.replace('일주',''),others=CW_ILJU.filter(x=>x!==me);const pick=[others[(me.charCodeAt(0)+1)%others.length],me,others[(me.charCodeAt(1)+3)%others.length]];return pick.map((x,k)=>cwSlot('29-'+(k+1),170,140,k===1?v.ilju:'일주 카드','',CW_ILJU.includes(x)?'assets/cw/res/ilju-'+x+'.webp':'')).join('')})()}</div>`:''}${!full&&sd?`<div class="cw-face cw-face-${Number(t[0])%2?'right':'left'}"><img src="assets/cw/res/${Number(t[0])%2?'sd4':'sd5'}.webp" alt=""><p>${sd}</p></div>`:''}</div>`}).join('')}
 function cwPage(p,i){
  const d=draft(p.id),key=revealKey(p,d);
  app.innerHTML=`<div class="shell flow cw-result"><div class="flow-top cw-top">${'<a class="icon-btn" href="#/" aria-label="홈으로">'+icon('close')+'</a>'}<span>${esc(p.name)}</span><span class="icon-btn" aria-hidden="true"></span></div><main id="main"><div class="cw-loading">사주를 펼치는 중…</div></main></div>`;
@@ -7833,14 +7841,14 @@ function cwPage(p,i){
  const price=`<div class="cw-price"><div><span>재물사주 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="cw-final"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div>`;
  document.querySelector('#main').innerHTML=`
  ${cwSlot(7,375,2112,'붓 쓰는 손 → 붓 든 상반신',cwB(17,4,`${n}님,<br>만나서 반가워요,`)+cwB(60,24,`오늘 ${n}님의 재물사주를<br>풀어드릴 금월선녀라고 합니다.`))}
- ${cwSlot(8,375,1442,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3,6,`${n}님과 제가 운명적으로 만나`)+cwB(26,40,`${n}님의 돈의 흐름을<br>같이 풀어보게 되었네요.`)+cwB(40,6,`우선 ${n}님의 재물사주를<br>쉽게 설명해 드릴게요.`))}
- ${cwSd(10,258,'각 글자의 뜻은 하나하나<br>쉽고 자세하게 풀어드릴 거예요.')}
+ ${cwSlot(8,375,1125,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3,5,`${n}님과 제가 운명적으로 만나`)+cwB(38,42,`${n}님의 돈의 흐름을<br>같이 풀어보게 되었네요.`)+cwB(56,4,`우선 ${n}님의 재물사주를<br>쉽게 설명해 드릴게요.`))}
+ <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:6%;top:24%;width:62%;height:68%">각 글자의 뜻은 하나하나<br>쉽고 자세하게 풀어드릴 거예요.</p><img class="cw-sdx-c" src="assets/cw/res/sd1.webp" alt="" style="left:40%;top:0;width:24%"></div>
  ${cwChart(v)}
- ${cwSd(11,258,'돈의 큰 흐름인 대운!','right')}
+ <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="11"><p class="cw-sdx-b" style="left:46%;top:30%;width:48%;height:62%">돈의 큰 흐름인<br>대운!</p><img class="cw-sdx-c" src="assets/cw/res/sd2.webp" alt="" style="left:44%;top:2%;width:22%"></div>
  ${cwDaewoon(v)}
- <div class="cw-sd cw-sd-two">${cwSlot(12,375,465,'꼬마 금월선녀')}<p class="cw-bubble" style="top:6%;left:6%">돈이 쏟아지는 시기를 놓치지 않고<br>모두 잡아가실 수 있도록 준비해 뒀어요</p><p class="cw-bubble" style="top:58%;left:30%">내 오행에 맞는 돈 버는 방법까지<br>전부 알려드릴게요!</p></div>
+ <div class="cw-sdx" style="aspect-ratio:375/465" data-slot="12"><p class="cw-sdx-b" style="left:4%;top:5%;width:66%;height:46%">돈이 쏟아지는 시기를<br>놓치지 않고 모두 잡아가실 수 있도록<br>준비해 뒀어요</p><p class="cw-sdx-b" style="left:30%;top:57%;width:66%;height:38%">내 오행에 맞는<br>돈 버는 방법까지<br>전부 알려드릴게요!</p><img class="cw-sdx-c" src="assets/cw/res/sd3.webp" alt="" style="left:68%;top:33%;width:26%"></div>
  ${cwElements(v)}
- ${cwSlot(13,375,1969,'턱 괴고 생각 → 벚꽃 배경 웃음',`<span class="cw-fx" style="top:10%;left:8%">어디 보자…</span>`+cwB(36,8,'조금 특별한 내용들이<br>보이네요,')+cwB(48,36,`${n}님의 사주에는<br>이런 재물운이 보여요`)+cwB(86,10,`재물운에서는 ${n}님에게<br>돈을 가져다줄 일이 보이고..`))}
+ ${cwSlot(13,375,1001,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:7%;left:8%">어디 보자…</span>`+cwB(46,5,'조금 특별한 내용들이<br>보이네요,')+cwB(52,47,`${n}님의 사주에는<br>이런 재물운이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">재물운에서는 ${n}님에게<br>돈을 가져다줄 일이 보이고..</p>`,'assets/cw/res/w13-3.webp')}
  <section class="cw-card cw-job"><h3>${n}님의 돈이 쏟아지는 일</h3>${cwSlot(14,281,425,'금화·장부 든 금월선녀(흐리게)')}
   <dl><dt>돈 버는 방법</dt><dd><span>${esc(v.money)}</span></dd><dt>재능</dt><dd><span class="cw-blur">숨겨진 재능</span><span class="cw-blur">두 번째</span></dd><dt>특징</dt><dd><span>${esc(v.risk)} 투자 성향</span><span class="cw-blur">또 하나</span></dd><dt>주의할 점</dt><dd><span class="cw-blur">조심할 습관</span></dd></dl></section>
  <div class="cw-frame"><p>${n}님이 앞으로 얼마나 많은 재물을<br>모으고 잃게 될지도 보이고요,</p></div>
