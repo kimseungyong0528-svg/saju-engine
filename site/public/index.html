@@ -1364,6 +1364,16 @@ html,body,#app,.shell,.flow,.sales,.light,.report-shell { background-color:#000;
 .trust-box{scroll-margin-top:150px}
 .qb-note.qb-rebuy{color:#8a5a12;font-weight:700}
 </style><style id="light-theme">
+.cw-phones{position:relative;height:400px;margin:18px auto 6px;max-width:340px;pointer-events:none}
+.cw-phone{position:absolute;top:40px;width:146px;height:300px;padding:6px;border-radius:24px;background:#1a1a1a;box-shadow:0 10px 26px #0005}
+.cw-phone-l{left:0;transform:rotate(-8deg)}.cw-phone-r{right:0;transform:rotate(8deg)}
+.cw-phone-m{left:50%;top:0;width:172px;height:360px;margin-left:-86px;z-index:2;border-radius:28px}
+.cw-phone-in{position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px;background:#fff}
+.cw-phone-m .cw-phone-in{border-radius:22px}
+.cw-phone-pg{position:absolute;left:0;top:0;width:340px;padding:14px 0;transform:scale(.394);transform-origin:0 0}
+.cw-phone-m .cw-phone-pg{transform:scale(.471)}
+.cw-phone-pg .cw-card{margin:0 !important}
+
 /* 사장님 그림이 들어간 칸 (2026-12-06) */
 .cw-slot.cw-img{background:none;border:0}
 .cw-slot.cw-img>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
@@ -7873,7 +7883,7 @@ function cwPage(p,i){
  <section class="cw-dark cw-book"><p class="cw-lead">당신의 재물,<br>다가오는 거대한 운의 흐름을 놓치지 않도록</p>${cwSlot(25,375,400,'재물사주 표지 책')}
   <div class="cw-circles"><div><b>12장</b><small>재물 풀이</small></div><i>+</i><div><b>약 50쪽</b><small>가득 채운 나만의 리포트</small></div></div><h2>책 한 권 분량의<br><mark>나만의 특별한 재물사주</mark>를<br>지금 드립니다!</h2></section>
  <section class="cw-light cw-point"><span class="cw-pt">POINT 1.</span><h2>한눈에 보이는<br><em>12년 재물 지도</em></h2><p>어려운 사주 용어 대신, 돈 들어오는 해를 지도로 한 번에 보세요</p>${cwMapStrip(v,false)}</section>
- <section class="cw-light cw-point"><span class="cw-pt">POINT 2.</span><h2>나만을 위한<br><em>1:1 맞춤 재물사주</em></h2><p>같은 생일이어도 태어난 시간까지 따져 특별해요</p>${cwSlot(27,375,500,'휴대폰 화면 캡처 여러 장')}<p class="cw-lead2">유명한 철학관에 직접 찾아간 것처럼<br><b>당신만을 위한 답</b>을 알려드릴게요</p></section>
+ <section class="cw-light cw-point"><span class="cw-pt">POINT 2.</span><h2>나만을 위한<br><em>1:1 맞춤 재물사주</em></h2><p>같은 생일이어도 태어난 시간까지 따져 특별해요</p><div class="cw-phones" data-slot="27" aria-hidden="true">${[['l',cwChart(v)],['r',cwDaewoon(v)+cwMapStrip(v,false)],['m',cwElements(v)]].map(([k,h])=>`<div class="cw-phone cw-phone-${k}"><div class="cw-phone-in"><div class="cw-phone-pg">${h}</div></div></div>`).join('')}</div><p class="cw-lead2">유명한 철학관에 직접 찾아간 것처럼<br><b>당신만을 위한 답</b>을 알려드릴게요</p></section>
  <section class="cw-dark cw-point cw-p3"><span class="cw-pt">POINT 3</span><h2>한 번 보는 재물사주,<br><em>정확하게 봐야죠</em></h2><p class="cw-h5">다른 재물운 풀이는…</p>
   ${['근거 없이 결론만 말하는 풀이','오행 개수만 세는 풀이','절기를 대충 계산한 만세력'].map(t=>`<div class="cw-bad">${t}</div>`).join('')}<p class="cw-scare">나에게 맞지 않는 결과로,<br><mark>돈 걱정만 더 커질 뿐</mark>입니다.</p>
   <p class="cw-h5">반면, 금월선녀 재물사주는?</p>${['모든 풀이의 사주 근거를 구체적으로 설명','공식 자료로 계산한 정확한 명식','만세력 1만 개와 대조 시 100% 정확한 결과'].map(t=>`<div class="cw-good">| ${t} |</div>`).join('')}
