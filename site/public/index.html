@@ -7787,7 +7787,7 @@ function cwCompute(p,d,lib){
 // 사장님이 보낸 그림(요청문 번호 그대로). 칸 크기는 청월 그림을 잰 크기. 조각 그림(7, 30)은 청월 컷 나눔대로 이어 붙인 한 장.
 var CW_IMG={7:'w07',14:'w14',16:'w16',17:'w17',18:'w18','19a':'w19',20:'w20',21:'w21',22:'w22',23:'w23',24:'w24',25:'w25',28:'w28',30:'w30',31:'w31',32:'w32',33:'w33'};
 // 일주 카드(29번): 받은 것만 보여 줌. 없는 일주는 빈칸
-var CW_ILJU=['갑자','을축','병인','정묘','무진','기사','경오','신미','임신','계유','갑술','을해','병자','정축','무인','기묘','경진','임오','갑신','정해','무자'];
+var CW_ILJU=['갑자','을축','병인','정묘','무진','기사','경오','신미','임신','계유','갑술','을해','병자','정축','무인','기묘','경진','임오','갑신','정해','무자','기축','경인','신묘','임진','계사','갑오','을미','병신','정유','무술','기해','경자','신축','임인','계묘','갑진','을사','병오','정미','무신','기유','경술','신해','임자','계축','갑인','을묘','병진','정사','무오','기미','경신','신유','임술','계해'];
 const cwSlot=(n,w,h,label,bubbles='',src)=>{const f=src||(CW_IMG[n]&&'assets/cw/res/'+CW_IMG[n]+'.webp');return f?`<div class="cw-slot cw-img" style="aspect-ratio:${w}/${h}" data-slot="${n}"><img src="${f}" alt="" loading="lazy" decoding="async">${bubbles}</div>`:cwSlot0(n,w,h,label,bubbles)};
 const cwSlot0=(n,w,h,label,bubbles='')=>`<div class="cw-slot" style="aspect-ratio:${w}/${h}" data-slot="${n}"><span class="cw-slot-tag">그림 ${n} · ${w}×${h}${label?' · '+esc(label):''}</span>${bubbles}</div>`;
 const cwB=(top,left,text,cls='')=>`<p class="cw-bubble ${cls}" style="top:${top}%;left:${left}%">${text}</p>`;
