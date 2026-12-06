@@ -7785,7 +7785,7 @@ function cwCompute(p,d,lib){
   money:dt.moneyType(fp),risk:dt.riskType(fp),groups:an.groups,map,R:texts.REVEAL,ilju:fp.day.ko+'일주',occ:(d.answers||{}).occupation||''};
 }
 // 사장님이 보낸 그림(요청문 번호 그대로). 칸 크기는 청월 그림을 잰 크기. 조각 그림(7, 30)은 청월 컷 나눔대로 이어 붙인 한 장.
-var CW_IMG={7:'w07',14:'w14',16:'w16',17:'w17',18:'w18','19a':'w19',20:'w20',21:'w21',22:'w22',23:'w23',24:'w24',25:'w25',28:'w28',30:'w30',31:'w31',32:'w32',33:'w33'};
+var CW_IMG={7:'w07',8:'w08',13:'w13',14:'w14',16:'w16',17:'w17',18:'w18','19a':'w19',20:'w20',21:'w21',22:'w22',23:'w23',24:'w24',25:'w25',28:'w28',30:'w30',31:'w31',32:'w32',33:'w33'};
 // 일주 카드(29번): 받은 것만 보여 줌. 없는 일주는 빈칸
 var CW_ILJU=['갑자','을축','병인','정묘','무진','기사','경오','신미','임신','계유','갑술','을해','병자','정축','무인','기묘','경진','신사','임오','계미','갑신','을유','병술','정해','무자','기축','경인','신묘','임진','계사','갑오','을미','병신','정유','무술','기해','경자','신축','임인','계묘','갑진','을사','병오','정미','무신','기유','경술','신해','임자','계축','갑인','을묘','병진','정사','무오','기미','경신','신유','임술','계해'];
 const cwSlot=(n,w,h,label,bubbles='',src)=>{const f=src||(CW_IMG[n]&&'assets/cw/res/'+CW_IMG[n]+'.webp');return f?`<div class="cw-slot cw-img" style="aspect-ratio:${w}/${h}" data-slot="${n}"><img src="${f}" alt="" loading="lazy" decoding="async">${bubbles}</div>`:cwSlot0(n,w,h,label,bubbles)};
@@ -7841,14 +7841,14 @@ function cwPage(p,i){
  const price=`<div class="cw-price"><div><span>재물사주 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="cw-final"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div>`;
  document.querySelector('#main').innerHTML=`
  ${cwSlot(7,375,2112,'붓 쓰는 손 → 붓 든 상반신',cwB(17,4,`${n}님,<br>만나서 반가워요,`)+cwB(60,24,`오늘 ${n}님의 재물사주를<br>풀어드릴 금월선녀라고 합니다.`))}
- ${cwSlot(8,375,1442,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3,6,`${n}님과 제가 운명적으로 만나`)+cwB(26,40,`${n}님의 돈의 흐름을<br>같이 풀어보게 되었네요.`)+cwB(40,6,`우선 ${n}님의 재물사주를<br>쉽게 설명해 드릴게요.`))}
+ ${cwSlot(8,375,1125,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3,5,`${n}님과 제가 운명적으로 만나`)+cwB(38,42,`${n}님의 돈의 흐름을<br>같이 풀어보게 되었네요.`)+cwB(56,4,`우선 ${n}님의 재물사주를<br>쉽게 설명해 드릴게요.`))}
  <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:6%;top:24%;width:62%;height:68%">각 글자의 뜻은 하나하나<br>쉽고 자세하게 풀어드릴 거예요.</p><img class="cw-sdx-c" src="assets/cw/res/sd1.webp" alt="" style="left:40%;top:0;width:24%"></div>
  ${cwChart(v)}
  <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="11"><p class="cw-sdx-b" style="left:46%;top:30%;width:48%;height:62%">돈의 큰 흐름인<br>대운!</p><img class="cw-sdx-c" src="assets/cw/res/sd2.webp" alt="" style="left:44%;top:2%;width:22%"></div>
  ${cwDaewoon(v)}
  <div class="cw-sdx" style="aspect-ratio:375/465" data-slot="12"><p class="cw-sdx-b" style="left:4%;top:5%;width:66%;height:46%">돈이 쏟아지는 시기를<br>놓치지 않고 모두 잡아가실 수 있도록<br>준비해 뒀어요</p><p class="cw-sdx-b" style="left:30%;top:57%;width:66%;height:38%">내 오행에 맞는<br>돈 버는 방법까지<br>전부 알려드릴게요!</p><img class="cw-sdx-c" src="assets/cw/res/sd3.webp" alt="" style="left:68%;top:33%;width:26%"></div>
  ${cwElements(v)}
- ${cwSlot(13,375,1599,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:12%;left:8%">어디 보자…</span>`+cwB(44,8,'조금 특별한 내용들이<br>보이네요,')+cwB(58,36,`${n}님의 사주에는<br>이런 재물운이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">재물운에서는 ${n}님에게<br>돈을 가져다줄 일이 보이고..</p>`,'assets/cw/res/w13-3.webp')}
+ ${cwSlot(13,375,1001,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:7%;left:8%">어디 보자…</span>`+cwB(46,5,'조금 특별한 내용들이<br>보이네요,')+cwB(52,47,`${n}님의 사주에는<br>이런 재물운이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">재물운에서는 ${n}님에게<br>돈을 가져다줄 일이 보이고..</p>`,'assets/cw/res/w13-3.webp')}
  <section class="cw-card cw-job"><h3>${n}님의 돈이 쏟아지는 일</h3>${cwSlot(14,281,425,'금화·장부 든 금월선녀(흐리게)')}
   <dl><dt>돈 버는 방법</dt><dd><span>${esc(v.money)}</span></dd><dt>재능</dt><dd><span class="cw-blur">숨겨진 재능</span><span class="cw-blur">두 번째</span></dd><dt>특징</dt><dd><span>${esc(v.risk)} 투자 성향</span><span class="cw-blur">또 하나</span></dd><dt>주의할 점</dt><dd><span class="cw-blur">조심할 습관</span></dd></dl></section>
  <div class="cw-frame"><p>${n}님이 앞으로 얼마나 많은 재물을<br>모으고 잃게 될지도 보이고요,</p></div>
