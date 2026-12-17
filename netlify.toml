@@ -5,6 +5,10 @@
   functions = "netlify/functions"
   command = "npm test"   # 제1조항: 무료 분석·결제 전 화면이 리포트(파이썬)와 같은 답인지 검사하고, 틀리면 올리지 않는다
 
+# 인스타 댓글 → 디엠 웹훅(docs/ig-comment-dm.md): 문구 파일을 함수와 같이 올린다
+[functions."ig-dm"]
+  included_files = ["netlify/functions/lib/igdm-village01.json"]
+
 [[headers]]
   for = "/*"
   [headers.values]
