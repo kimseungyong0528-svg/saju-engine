@@ -264,7 +264,7 @@ test('#4 문구 파일: 메타 길이 제한 안, 링크는 재물사주', () =>
   for (const t of [joinLines(cfg4.first_dm.text), joinLines(cfg4.follow_gate.not_following.text), ...cfg4.follow_gate.content.map(joinLines), joinLines(cfg4.final.text_no_link)]) assert.ok(t.length > 0 && t.length <= 1000);
   assert.ok(joinLines(cfg4.final.text).length <= 640);
   assert.ok([...cfg4.final.button_title].length <= 20);
-  for (const r of cfg4.public_replies) assert.equal(hasKeyword(r, cfg4.keyword), false);
+  assert.equal(cfg4.keyword, '*');
   assert.equal(cfg4.final.url, LINK4);
   const all = JSON.stringify(cfg4);
   for (const w of ['할머니', '오행', '일간']) assert.ok(!all.includes(w), `손님 글에 '${w}'`);
@@ -335,4 +335,16 @@ test('실제 쓰는 캠페인 목록: 모든 게시물(*) 캠페인 없음, 태�
   assert.equal(new Set(tags).size, tags.length);
   const payloads = CAMPAIGNS.map(c => c.follow_gate?.payload).filter(Boolean);
   assert.equal(new Set(payloads).size, payloads.length);
+});
+
+test('#4 어떤 댓글이든 디엠: 이모지·글자 없는 댓글도, 같은 사람 같은 게시물은 한 번, 우리 계정 댓글은 무시', async () => {
+  const t = setup({ config: [cfg4] });
+  await t.post(comment('c1', '🔥'));
+  await t.post(comment('c2', '대박'));
+  await t.post(comment('c3', '🔥', { from: 'u2' }));
+  await t.post(comment('c4', undefined, { from: 'u3' }));
+  await t.post(comment('c5', '디엠 확인해주셈 💌', { from: OWNER }));
+  assert.deepEqual(t.calls.privateReply.map(c => c.id), ['c1', 'c3', 'c4']);
+  assert.equal(hasKeyword('아무 말', '*'), true);
+  assert.equal(hasKeyword('아무 말', '사주'), false);
 });

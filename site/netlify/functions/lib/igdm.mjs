@@ -23,7 +23,9 @@ export function verifySignature(raw, header, secret) {
 }
 
 // 댓글에 키워드가 있는지: 띄어 쓴 '사 주'·아이폰식 한글 조합(NFD)도 같은 글자로 본다.
+// keyword 가 '*' 이면 어떤 댓글이든(이모지·GIF 포함) 맞음 (사장님 2026-12-18: "그 어떤 댓글이 달려도 디엠 발송").
 export function hasKeyword(comment, keyword = '사주') {
+  if (keyword === '*') return true;
   if (typeof comment !== 'string' || !keyword) return false;
   const norm = s => s.normalize('NFC').replace(/\s+/g, '');
   return norm(comment).includes(norm(keyword));
