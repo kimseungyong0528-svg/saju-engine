@@ -108,7 +108,8 @@ export function makeIgDm({ env, store, graph, config: cfg, sleep = ms => new Pro
     const media = v.media?.id;
     if (!mediaAllowed(cfg, media)) return log('igdm 설정에 없는 게시물 댓글', { comment: id, media });
     if (!(await claim(store, `comment/${id}`))) return log('igdm 이미 답한 댓글', id);
-    const userKey = from ? `user/${cfg.campaign}/${from}` : null;
+    // 같은 사람은 게시물마다 한 번 (사장님 2026-12-18): 같은 게시물에 여러 번 달아도 한 번, 다른 게시물에 달면 또 보낸다.
+    const userKey = from ? `user/${cfg.campaign}/${media || 'no-media'}/${from}` : null;
     if (userKey && !(await claim(store, userKey))) return log('igdm 이미 디엠 받은 사람', { comment: id, media });
     try {
       await graph.privateReply(id, firstDm(cfg));

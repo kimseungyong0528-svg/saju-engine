@@ -123,11 +123,20 @@ test('같은 댓글 알림이 두 번 와도 디엠은 한 번', async () => {
   assert.equal(t.calls.publicReply.length, 1);
 });
 
-test('같은 사람이 댓글을 여러 번 달아도 디엠은 한 번, 다른 사람은 따로', async () => {
+test('같은 사람이 같은 게시물에 여러 번 달아도 디엠은 한 번, 다른 사람은 따로', async () => {
   const t = setup();
   await t.post(comment('c1', '사주'));
   await t.post(comment('c2', '사주 사주'));
   await t.post(comment('c3', '사주', { from: 'u2' }));
+  assert.deepEqual(t.calls.privateReply.map(c => c.id), ['c1', 'c3']);
+});
+
+test('같은 사람이라도 다른 게시물에 달면 또 보낸다 (게시물마다 한 번)', async () => {
+  const t = setup();
+  await t.post(comment('c1', '사주', { media: 'reelA' }));
+  await t.post(comment('c2', '사주', { media: 'reelA' }));
+  await t.post(comment('c3', '사주', { media: 'reelB' }));
+  await t.post(comment('c4', '사주', { media: 'reelB' }));
   assert.deepEqual(t.calls.privateReply.map(c => c.id), ['c1', 'c3']);
 });
 
