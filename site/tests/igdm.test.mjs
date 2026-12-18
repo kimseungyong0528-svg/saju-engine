@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { verifySignature, hasKeyword, mediaAllowed, makeIgDm, firstDm, finalMessage, joinLines, graphClient } from '../netlify/functions/lib/igdm.mjs';
+import { verifySignature, hasKeyword, mediaAllowed, captionHas, makeIgDm, firstDm, finalMessage, joinLines, graphClient } from '../netlify/functions/lib/igdm.mjs';
 
 const cfg = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village01.json', import.meta.url), 'utf8'));
 const cfg4 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village04.json', import.meta.url), 'utf8'));
@@ -16,13 +16,14 @@ function memStore() {
   return { data, get: async k => data.get(k) ?? null, set: async (k, v) => { data.set(k, v); }, delete: async k => { data.delete(k); } };
 }
 
-function setup({ env = {}, config = cfg, fail = {}, follows = true } = {}) {
+function setup({ env = {}, config = cfg, fail = {}, follows = true, captions = { reel1: '이 마을에서는 사주가 100% 정확함 #이마을04' } } = {}) {
   const store = memStore();
   const calls = { privateReply: [], send: [], publicReply: [] };
   const graph = {
     privateReply: async (id, m) => { if (fail.privateReply) throw Error('boom'); calls.privateReply.push({ id, m }); },
     send: async (id, m) => { calls.send.push({ id, m }); },
     publicReply: async (id, m) => { calls.publicReply.push({ id, m }); },
+    caption: async media => { calls.caption = (calls.caption || 0) + 1; return captions[media] ?? ''; },
     follows: async () => { if (follows instanceof Error) throw follows; return typeof follows === 'function' ? follows() : follows; },
   };
   const logs = [];
@@ -277,4 +278,61 @@ test('그래프 API: 팔로우 확인은 is_user_follow_business 를 읽는다',
   assert.equal(seen[0].method, undefined);
   const odd = graphClient({ IG_DM_TOKEN: 'tok' }, async () => new Response('{"id":"u1"}'));
   await assert.rejects(odd.follows('u1'), /is_user_follow_business/);
+});
+
+// ── 릴스마다 다른 문구 (사장님 2026-12-18) ──
+const other = {
+  ...cfg4, campaign: 'love05', caption_tag: '#이마을05', media_ids: [],
+  first_dm: { ...cfg4.first_dm, text: ['연애 버튼 눌러주세요'], quick_replies: [{ title: '팔로우 확인', payload: 'FOLLOW_CHECK_love05' }] },
+  follow_gate: { ...cfg4.follow_gate, payload: 'FOLLOW_CHECK_love05', content: [['연애 본 글']] },
+};
+const both = [cfg4, other];
+const captions = { reelA: '할머니편 #이마을04', reelB: '단아선녀편 #이마을05', old: '예전 릴스' };
+
+test('릴스마다: 캡션 태그에 맞는 문구가 나가고, 맞는 게 없는 게시물엔 안 보낸다', async () => {
+  const t = setup({ config: both, captions });
+  await t.post(comment('c1', '사주', { media: 'reelA' }));
+  await t.post(comment('c2', '사주', { media: 'reelB' }));
+  await t.post(comment('c3', '사주', { media: 'old' }));
+  assert.deepEqual(t.calls.privateReply.map(c => c.id), ['c1', 'c2']);
+  assert.equal(t.calls.privateReply[0].m.quick_replies[0].payload, 'FOLLOW_CHECK');
+  assert.equal(t.calls.privateReply[1].m.text, '연애 버튼 눌러주세요');
+  assert.ok(t.logs.some(l => l.includes('맞는 문구가 없어 안 보냄')));
+  assert.equal(t.store.data.has('comment/c3'), false);   // 나중에 태그를 붙이면 다시 될 수 있게 표시하지 않는다
+});
+
+test('릴스마다: media_ids 에 적힌 게시물은 캡션을 읽지 않고 그 문구', async () => {
+  const t = setup({ config: [{ ...cfg4, media_ids: ['reelX'] }], captions: {} });
+  await t.post(comment('c1', '사주', { media: 'reelX' }));
+  assert.equal(t.calls.privateReply.length, 1);
+  assert.equal(t.calls.caption, undefined);
+});
+
+test('릴스마다: 버튼은 누른 버튼의 캠페인 글로 답한다', async () => {
+  const t = setup({ config: both, captions, env: { SNS_SITE_LINK: 'on' } });
+  await t.post(tap('FOLLOW_CHECK_love05', { mid: 'm1' }));
+  assert.equal(t.calls.send[0].m.text, '연애 본 글');
+  await t.post(tap('FOLLOW_CHECK', { mid: 'm2' }));
+  assert.ok(t.calls.send[2].m.text.includes('금월선녀'));
+});
+
+test('캡션 태그는 띄어쓰기·대소문자 무시, 없으면 아님', () => {
+  assert.equal(captionHas('어쩌구 #이마을04', '#이마을04'), true);
+  assert.equal(captionHas('어쩌구 # 이마을04', '#이마을04'), true);
+  assert.equal(captionHas('어쩌구 #이마을05', '#이마을04'), false);
+  assert.equal(captionHas(undefined, '#이마을04'), false);
+});
+
+test('실제 쓰는 캠페인 목록: 모든 게시물(*) 캠페인 없음, 태그·버튼 값 겹침 없음, 마지막 글 간격 0.5초', async () => {
+  const { CAMPAIGNS } = await import('../netlify/functions/ig-dm.mjs');
+  assert.ok(CAMPAIGNS.length >= 1);
+  for (const c of CAMPAIGNS) {
+    assert.ok(!(c.media_ids || []).includes('*'), c.campaign);
+    assert.ok(c.caption_tag || (c.media_ids || []).length, c.campaign);
+    assert.equal(c.final_delay_ms, 500, c.campaign);
+  }
+  const tags = CAMPAIGNS.map(c => c.caption_tag).filter(Boolean);
+  assert.equal(new Set(tags).size, tags.length);
+  const payloads = CAMPAIGNS.map(c => c.follow_gate?.payload).filter(Boolean);
+  assert.equal(new Set(payloads).size, payloads.length);
 });
