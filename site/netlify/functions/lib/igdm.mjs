@@ -144,7 +144,11 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
     if (!(await claim(store, `comment/${id}`))) return log('igdm 이미 답한 댓글', id);
     // 같은 사람은 게시물마다 한 번 (사장님 2026-12-18): 같은 게시물에 여러 번 달아도 한 번, 다른 게시물에 달면 또 보낸다.
     const userKey = from ? `user/${cfg.campaign}/${media || 'no-media'}/${from}` : null;
-    if (userKey && !(await claim(store, userKey))) return log('igdm 이미 디엠 받은 사람', { comment: id, media });
+    if (userKey && !(await claim(store, userKey))) {
+      // 디엠은 한 번만, 공개 답글은 댓글마다 (사장님 2026-12-18: "답글도 자동으로 달게 해")
+      log('igdm 이미 디엠 받은 사람: 답글만 단다', { comment: id, media });
+      return publicReply(cfg, id);
+    }
     try {
       await graph.privateReply(id, firstDm(cfg));
       log('igdm 첫 디엠 보냄', { comment: id, media, campaign: cfg.campaign });
@@ -154,11 +158,17 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
       if (userKey) await store.delete(userKey);
       throw e;
     }
+    await publicReply(cfg, id);
+  }
+
+  // 댓글에 공개 답글: 문구 파일 public_replies 중 하나를 돌아가며. 실패해도 디엠 흐름은 그대로.
+  async function publicReply(cfg, id) {
     const replies = cfg.public_replies || [];
-    if (replies.length && env.IG_DM_PUBLIC_REPLY !== 'off') {
-      try { await graph.publicReply(id, replies[Math.floor(random() * replies.length)]); }
-      catch (e) { log('igdm 공개 답글 실패(디엠은 보냄)', String(e.message || e)); }
-    }
+    if (!replies.length || env.IG_DM_PUBLIC_REPLY === 'off') return;
+    try {
+      await graph.publicReply(id, replies[Math.floor(random() * replies.length)]);
+      log('igdm 공개 답글 담', { comment: id, campaign: cfg.campaign });
+    } catch (e) { log('igdm 공개 답글 실패', String(e.message || e)); }
   }
 
   async function onMessaging(ev, ownerId) {

@@ -130,6 +130,8 @@ test('같은 사람이 같은 게시물에 여러 번 달아도 디엠은 한 �
   await t.post(comment('c2', '사주 사주'));
   await t.post(comment('c3', '사주', { from: 'u2' }));
   assert.deepEqual(t.calls.privateReply.map(c => c.id), ['c1', 'c3']);
+  // 공개 답글은 댓글마다 (두 번째 댓글 c2 에도)
+  assert.deepEqual(t.calls.publicReply.map(c => c.id), ['c1', 'c2', 'c3']);
 });
 
 test('같은 사람이라도 다른 게시물에 달면 또 보낸다 (게시물마다 한 번)', async () => {
