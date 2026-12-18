@@ -2,7 +2,9 @@
 // 댓글에 '사주' → 비공개 답장 1개(띠 버튼 4개) + 공개 답글 1개(3개 중 아무거나)
 // → 손님이 띠 버튼을 누르면 그 띠 글 → 잠깐 뒤 마지막 글(SNS_SITE_LINK=on 일 때만 사이트 링크 버튼).
 // 메타 규칙: 댓글 하나에 비공개 답장은 한 번, 댓글 단 지 7일 안. 다음 글은 손님이 버튼을 누르거나 답장한 뒤 24시간 안에만.
-// 문구는 igdm-village01.json 에 있다(사장님 파일 '마을릴스-01-DM문구.md').
+// 팔로우 확인(follow_gate, 사장님 2026-12-18 마을릴스 #4): 첫 디엠 버튼 [팔로우 확인] → 메타 프로필 API 의 is_user_follow_business 로
+// 우리 계정 팔로워인지 보고, 맞으면 본 글 → 마지막 글(링크), 아니면 '아직 안 보여요' + 같은 버튼을 다시 보낸다.
+// 문구는 igdm-<캠페인>.json 에 있고, 지금 쓰는 파일은 ig-dm.mjs 가 고른다.
 import crypto from 'node:crypto';
 
 // 문구 파일은 한 줄씩 배열로 적는다. 배열이면 줄바꿈으로 잇는다.
@@ -38,12 +40,15 @@ export async function claim(store, key) {
   return true;
 }
 
-export function firstDm(cfg) {
+// 글 + 빠른 답장 버튼(첫 디엠, '팔로우가 안 보여요' 글).
+export function withButtons(m) {
   return {
-    text: joinLines(cfg.first_dm.text),
-    quick_replies: cfg.first_dm.quick_replies.map(q => ({ content_type: 'text', title: q.title, payload: q.payload })),
+    text: joinLines(m.text),
+    quick_replies: m.quick_replies.map(q => ({ content_type: 'text', title: q.title, payload: q.payload })),
   };
 }
+
+export const firstDm = cfg => withButtons(cfg.first_dm);
 
 // 마지막 글: 사이트 링크는 SNS_SITE_LINK=on(토스 정식 결제)일 때만 (CLAUDE.md SNS 게시 규칙, meta.with_link 와 같은 조건).
 export function finalMessage(cfg, linkOn) {
@@ -62,6 +67,12 @@ export function finalMessage(cfg, linkOn) {
 export function graphClient(env, fetchImpl = fetch) {
   const host = (env.IG_DM_GRAPH || 'https://graph.facebook.com/v23.0').replace(/\/$/, '');
   const sender = env.IG_DM_SENDER || 'me';
+  const get = async path => {
+    const r = await fetchImpl(`${host}/${path}`, { headers: { Authorization: `Bearer ${env.IG_DM_TOKEN}` } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Error(`graph ${path.split('?')[0]} ${r.status} ${JSON.stringify(j.error || j).slice(0, 300)}`);
+    return j;
+  };
   const post = async (path, body) => {
     const r = await fetchImpl(`${host}/${path}`, {
       method: 'POST',
@@ -76,6 +87,12 @@ export function graphClient(env, fetchImpl = fetch) {
     privateReply: (commentId, message) => post(`${sender}/messages`, { recipient: { comment_id: commentId }, message }),
     send: (igsid, message) => post(`${sender}/messages`, { recipient: { id: igsid }, message }),
     publicReply: (commentId, message) => post(`${commentId}/replies`, { message }),
+    // 손님이 우리 계정을 팔로우하는지 (인스타 사용자 프로필 API, 손님이 먼저 디엠·버튼을 누른 뒤에만 볼 수 있다).
+    follows: async igsid => {
+      const j = await get(`${igsid}?fields=is_user_follow_business`);
+      if (typeof j.is_user_follow_business !== 'boolean') throw Error('graph profile: is_user_follow_business 없음');
+      return j.is_user_follow_business;
+    },
   };
 }
 
@@ -113,15 +130,32 @@ export function makeIgDm({ env, store, graph, config: cfg, sleep = ms => new Pro
     if (ev.message?.is_echo) return;                                      // 우리가 보낸 글이 되돌아온 것
     const who = ev.sender?.id;
     const payload = ev.message?.quick_reply?.payload || ev.postback?.payload;
-    if (!who || self.has(who) || who === ownerId || !payload || !cfg.tti[payload]) return;
+    const gate = cfg.follow_gate;
+    const isGate = !!gate && payload === gate.payload;
+    if (!who || self.has(who) || who === ownerId || !payload || !(isGate || cfg.tti?.[payload])) return;
     const mid = ev.message?.mid || ev.postback?.mid;
     if (mid && !(await claim(store, `tap/${mid}`))) return log('igdm 이미 답한 버튼', mid);
-    await graph.send(who, { text: joinLines(cfg.tti[payload]) });
+    if (isGate) {
+      let ok;
+      try { ok = await graph.follows(who); }
+      catch (e) {
+        // 확인이 안 되면(권한·토큰 문제) 손님을 막지 않고 보낸다. 기록을 보고 고친다.
+        log('igdm 팔로우 확인 실패, 확인 없이 보냄', String(e.message || e));
+        ok = true;
+      }
+      if (!ok) {
+        await graph.send(who, withButtons(gate.not_following));
+        return log('igdm 팔로우 안 함, 다시 안내');
+      }
+      for (const m of gate.content) await graph.send(who, { text: joinLines(m) });
+    } else {
+      await graph.send(who, { text: joinLines(cfg.tti[payload]) });
+    }
     await sleep(cfg.final_delay_ms ?? 2500);
     const linkOn = env.SNS_SITE_LINK === 'on';
     if (!linkOn) log('igdm SNS_SITE_LINK 가 on 이 아니라 마지막 글을 사이트 링크 없이 보냄');
     await graph.send(who, finalMessage(cfg, linkOn));
-    log('igdm 띠 글·마지막 글 보냄', { payload, link: linkOn });
+    log('igdm 본 글·마지막 글 보냄', { payload, link: linkOn });
   }
 
   return async req => {

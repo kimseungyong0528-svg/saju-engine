@@ -4,13 +4,20 @@
 
 ## 어떻게 돌아가나
 
+지금 쓰는 문구: 마을릴스 #4 (`igdm-village04.json`, 팔로우 확인 → 재물사주). 릴스마다 새 파일을 만들고 `ig-dm.mjs` 의 import 한 줄만 바꾼다.
+
 1. 손님이 댓글에 '사주' (띄어 써도, `사주팔자` 처럼 붙어 있어도 됨)
-2. 바로 **비공개 답장 1개**: '금월선녀가 왔어요 🌙 …' + 버튼 [🐮 소띠] [🐲 용띠] [🐶 개띠] [🐾 다른 띠]
+2. 바로 **비공개 답장 1개**: '아래 버튼 눌러서 팔로우 확인해 주세요 🙏 …' + 버튼 [팔로우 확인 🙌🏻]
    - 그 댓글에 **공개 답글 1개**도 단다 (3개 중 아무거나). 끄려면 넷리파이 변수 `IG_DM_PUBLIC_REPLY=off`
-3. 손님이 띠 버튼을 누르면 → 그 띠 글 → 2.5초 뒤 마지막 글
-   - `SNS_SITE_LINK=on` (토스 정식 결제)일 때만 마지막 글에 **[🔮 운명서재에서 내 사주 보기]** 링크 버튼
-     (`https://unmyeong-saju.com/?utm_source=instagram&utm_medium=dm&utm_campaign=village01`)
-   - 아니면 링크 없이 '나의 돈복을 더 자세히 알고 싶다면 팔로우!' 로 끝나고, 함수 기록에 그 사실을 남긴다
+3. 손님이 버튼을 누르면 메타 프로필 API(`is_user_follow_business`)로 우리 계정 팔로워인지 본다
+   - 팔로워 → 본 글(돈 들어오는 5가지 타입) → 2.5초 뒤 마지막 글
+   - 아직 아님 → '앗, 아직 팔로우가 안 보여요 🥲 …' + [팔로우 완료했어요 🙌🏻] (누를 때마다 다시 확인)
+   - 확인 자체가 실패하면(토큰·권한 문제) 손님을 막지 않고 보내고, 함수 기록에 `igdm 팔로우 확인 실패` 를 남긴다
+4. 마지막 글: `SNS_SITE_LINK=on` (토스 정식 결제)일 때만 **[🔮 내 재물사주 보기]** 링크 버튼
+   (`https://unmyeong-saju.com/p/wealth/?utm_source=instagram&utm_medium=dm&utm_campaign=village04`)
+   - 아니면 링크 없이 '프로필 링크에서 재물사주로…' 로 끝나고, 함수 기록에 그 사실을 남긴다
+
+(마을릴스 #1 띠 버튼 방식 `igdm-village01.json` 도 그대로 쓸 수 있다: 문구 파일에 `follow_gate` 가 없으면 `tti` 띠 글 흐름.)
 
 메타 규칙: 댓글 하나에 비공개 답장은 **한 번**, 댓글 단 지 **7일 안**. 그다음 글은 손님이 버튼을 누르거나 답장한 뒤 **24시간 안**에만 보낼 수 있다.
 그래서 첫 디엠에서 띠 버튼을 누르게 만든다.
@@ -23,7 +30,8 @@
 |---|---|
 | `site/netlify/functions/ig-dm.mjs` | 웹훅 주소 `https://unmyeong-saju.com/hooks/instagram` |
 | `site/netlify/functions/lib/igdm.mjs` | 서명 확인·키워드·겹침 막기·디엠 보내기 |
-| `site/netlify/functions/lib/igdm-village01.json` | **문구** (사장님 파일 `마을릴스-01-DM문구.md` 그대로). 한 줄씩 배열, 빈 줄은 `""` |
+| `site/netlify/functions/lib/igdm-village04.json` | **지금 문구** (사장님 파일 `마을릴스-04-DM문구.md` 그대로, 팔로우 확인) |
+| `site/netlify/functions/lib/igdm-village01.json` | 마을릴스 #1 문구 (사장님 파일 `마을릴스-01-DM문구.md` 그대로). 한 줄씩 배열, 빈 줄은 `""` |
 | `site/tests/igdm.test.mjs` | 시험 (`cd site && npm test`) |
 
 문구를 고친 뒤에는 `cd site && npm test` 로 버튼 수·글 길이(디엠 1000자, 링크 버튼 글 640자, 버튼 이름 20자)를 확인한다.

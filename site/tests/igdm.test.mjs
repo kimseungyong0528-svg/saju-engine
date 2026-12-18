@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { verifySignature, hasKeyword, mediaAllowed, makeIgDm, firstDm, finalMessage, joinLines, graphClient } from '../netlify/functions/lib/igdm.mjs';
 
 const cfg = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village01.json', import.meta.url), 'utf8'));
+const cfg4 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village04.json', import.meta.url), 'utf8'));
 const SECRET = 'app-secret';
 const OWNER = '17841476113870391';
 const sign = raw => 'sha256=' + crypto.createHmac('sha256', SECRET).update(raw).digest('hex');
@@ -15,13 +16,14 @@ function memStore() {
   return { data, get: async k => data.get(k) ?? null, set: async (k, v) => { data.set(k, v); }, delete: async k => { data.delete(k); } };
 }
 
-function setup({ env = {}, config = cfg, fail = {} } = {}) {
+function setup({ env = {}, config = cfg, fail = {}, follows = true } = {}) {
   const store = memStore();
   const calls = { privateReply: [], send: [], publicReply: [] };
   const graph = {
     privateReply: async (id, m) => { if (fail.privateReply) throw Error('boom'); calls.privateReply.push({ id, m }); },
     send: async (id, m) => { calls.send.push({ id, m }); },
     publicReply: async (id, m) => { calls.publicReply.push({ id, m }); },
+    follows: async () => { if (follows instanceof Error) throw follows; return typeof follows === 'function' ? follows() : follows; },
   };
   const logs = [];
   const handler = makeIgDm({ env: { META_APP_SECRET: SECRET, IG_VERIFY_TOKEN: 'verify-me', IG_USER_ID: OWNER, ...env }, store, graph, config, sleep: async () => {}, random: () => 0, log: (...a) => logs.push(a.join(' ')) });
@@ -199,4 +201,71 @@ test('그래프 API: 비공개 답장은 recipient.comment_id, 실패는 오류�
   assert.deepEqual(seen[1].url, 'https://graph.facebook.com/v23.0/c1/replies');
   const bad = graphClient({ IG_DM_TOKEN: 'tok' }, async () => new Response('{"error":{"message":"no"}}', { status: 400 }));
   await assert.rejects(bad.send('u1', { text: 'x' }), /400/);
+});
+
+// ── 팔로우 확인 (마을릴스 #4) ──
+const LINK4 = 'https://unmyeong-saju.com/p/wealth/?utm_source=instagram&utm_medium=dm&utm_campaign=village04';
+
+test('#4 댓글 → 첫 디엠은 [팔로우 확인] 버튼 하나', async () => {
+  const t = setup({ config: cfg4 });
+  await t.post(comment('c1', '사주요'));
+  const m = t.calls.privateReply[0].m;
+  assert.match(m.text, /팔로우 확인해 주세요/);
+  assert.deepEqual(m.quick_replies, [{ content_type: 'text', title: '팔로우 확인 🙌🏻', payload: 'FOLLOW_CHECK' }]);
+});
+
+test('#4 팔로워면 본 글 → 마지막 글(재물사주 링크 버튼)', async () => {
+  const t = setup({ config: cfg4, env: { SNS_SITE_LINK: 'on' } });
+  await t.post(tap('FOLLOW_CHECK'));
+  assert.equal(t.calls.send.length, 2);
+  assert.match(t.calls.send[0].m.text, /^와줘서 고마워요/);
+  assert.match(t.calls.send[0].m.text, /차곡차곡형/);
+  const p = t.calls.send[1].m.attachment.payload;
+  assert.equal(p.buttons[0].url, LINK4);
+  assert.equal(p.buttons[0].title, '🔮 내 재물사주 보기');
+});
+
+test('#4 팔로우 안 했으면 다시 안내 + 같은 버튼, 팔로우하고 누르면 본 글', async () => {
+  let f = false;
+  const t = setup({ config: cfg4, env: { SNS_SITE_LINK: 'on' }, follows: () => f });
+  await t.post(tap('FOLLOW_CHECK', { mid: 'a1' }));
+  assert.equal(t.calls.send.length, 1);
+  assert.match(t.calls.send[0].m.text, /아직 팔로우가 안 보여요/);
+  assert.equal(t.calls.send[0].m.quick_replies[0].payload, 'FOLLOW_CHECK');
+  assert.ok(!JSON.stringify(t.calls.send).includes('unmyeong-saju.com'));
+  f = true;
+  await t.post(tap('FOLLOW_CHECK', { mid: 'a2' }));
+  assert.equal(t.calls.send.length, 3);
+  assert.equal(t.calls.send[2].m.attachment.payload.buttons[0].url, LINK4);
+});
+
+test('#4 팔로우 확인이 실패하면(권한 문제) 막지 않고 보내고 기록에 남긴다', async () => {
+  const t = setup({ config: cfg4, env: { SNS_SITE_LINK: 'on' }, follows: Error('graph 403') });
+  await t.post(tap('FOLLOW_CHECK'));
+  assert.equal(t.calls.send.length, 2);
+  assert.ok(t.logs.some(l => l.includes('팔로우 확인 실패')));
+});
+
+test('#4 문구 파일: 메타 길이 제한 안, 링크는 재물사주', () => {
+  for (const q of [...cfg4.first_dm.quick_replies, ...cfg4.follow_gate.not_following.quick_replies]) {
+    assert.ok([...q.title].length <= 20, q.title);
+    assert.equal(q.payload, cfg4.follow_gate.payload);
+  }
+  for (const t of [joinLines(cfg4.first_dm.text), joinLines(cfg4.follow_gate.not_following.text), ...cfg4.follow_gate.content.map(joinLines), joinLines(cfg4.final.text_no_link)]) assert.ok(t.length > 0 && t.length <= 1000);
+  assert.ok(joinLines(cfg4.final.text).length <= 640);
+  assert.ok([...cfg4.final.button_title].length <= 20);
+  for (const r of cfg4.public_replies) assert.equal(hasKeyword(r, cfg4.keyword), false);
+  assert.equal(cfg4.final.url, LINK4);
+  const all = JSON.stringify(cfg4);
+  for (const w of ['할머니', '오행', '일간']) assert.ok(!all.includes(w), `손님 글에 '${w}'`);
+});
+
+test('그래프 API: 팔로우 확인은 is_user_follow_business 를 읽는다', async () => {
+  const seen = [];
+  const g = graphClient({ IG_DM_TOKEN: 'tok' }, async (url, o) => { seen.push({ url, method: o.method }); return new Response('{"is_user_follow_business":false,"id":"u1"}'); });
+  assert.equal(await g.follows('u1'), false);
+  assert.equal(seen[0].url, 'https://graph.facebook.com/v23.0/u1?fields=is_user_follow_business');
+  assert.equal(seen[0].method, undefined);
+  const odd = graphClient({ IG_DM_TOKEN: 'tok' }, async () => new Response('{"id":"u1"}'));
+  await assert.rejects(odd.follows('u1'), /is_user_follow_business/);
 });
