@@ -32,4 +32,6 @@ jobs:
         run: python -m pytest -q
       - name: 사이트 검사(무료 분석·결제 전 화면 = 파이썬)
         working-directory: site
-        run: npm test
+        run: |
+          npm ci --no-audit --no-fund
+          npm test

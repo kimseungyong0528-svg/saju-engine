@@ -2787,48 +2787,6 @@ const PRODUCTS=[
     "steps": 8
   },
   {
-    "id": "career",
-    "name": "금월선녀의 직장·이직운",
-    "short": "직장·이직운",
-    "guide": "금월선녀",
-    "category": "재물",
-    "color": "#d8bb78",
-    "tone": "gold",
-    "symbol": "業",
-    "line": "나에게 맞는 일\n움직여야 할 순간",
-    "price": 29800,
-    "original": 55000,
-    "steps": 10
-  },
-  {
-    "id": "business",
-    "name": "금월선녀의 사업운",
-    "short": "사업운",
-    "guide": "금월선녀",
-    "category": "재물",
-    "color": "#d8bb78",
-    "tone": "gold",
-    "symbol": "商",
-    "line": "내가 키우는 일\n사업의 다음 장을 읽다",
-    "price": 29800,
-    "original": 55000,
-    "steps": 10
-  },
-  {
-    "id": "health",
-    "name": "금월선녀의 건강운",
-    "short": "건강운",
-    "guide": "금월선녀",
-    "category": "건강",
-    "color": "#9dc4b1",
-    "tone": "teal",
-    "symbol": "安",
-    "line": "나의 몸과 마음\n돌봄의 리듬을 찾다",
-    "price": 29800,
-    "original": 55000,
-    "steps": 10
-  },
-  {
     "id": "newyear",
     "name": "금월선녀의 2027 신년운세",
     "short": "2027 신년운세",

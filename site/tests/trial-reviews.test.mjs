@@ -63,7 +63,7 @@ test('체험단 코드로 두 주문을 만들어도 승인은 하나만', async
 test('체험단 코드 + 함께 고른 상품: 체험 한 권만 무료, 나머지는 정가로 토스 결제', async () => {
   const t = setup();
   const { codes } = await issueTrialCodes(t.store, 1, ENV.SITE_URL);
-  const q = await (await t.call('POST', '/api/quote', { productId: 'newyear', email: 'trial@example.com', coupon: codes[0].code, extras: ['health'] })).json();
+  const q = await (await t.call('POST', '/api/quote', { productId: 'newyear', email: 'trial@example.com', coupon: codes[0].code, extras: ['wealth'] })).json();
   assert.equal(q.base, 59600); assert.equal(q.amount, 29800);
 });
 

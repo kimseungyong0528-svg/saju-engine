@@ -1415,6 +1415,8 @@ html,body,#app{background:#fff}
 .shell:not(.flow) .section-head h2{color:#111!important}
 .shell:not(.flow) .section-head p{color:#666!important}
 .shell:not(.flow) .product-meta strong{color:#111!important}
+.shell:not(.flow) .rail .product-card{flex:0 0 calc((min(100vw,448px) - 32px) * .595)}/* 사장님 2026-12-22: 처음 화면에서 두 번째 카드는 그림 제목 "재회사주"의 "사"까지만 보이게, 화면 폭에 비례 */
+.rail .product-meta strong{white-space:nowrap;letter-spacing:-.3px}/* '금월선녀의 2027 신년운세'가 한 글자만 넘어가지 않게(2026-12-22) */
 .shell:not(.flow) .product-meta .card-hook{color:#555!important}
 .shell:not(.flow) .product-meta .card-free{color:#9a7420!important;border-color:#d9c48f!important}
 .shell:not(.flow) .product-meta .card-price{color:#111!important}
@@ -5480,7 +5482,7 @@ const MEDIA={
 // Resolve embedded preview images while preserving hosted asset paths.
 for(const media of Object.values(MEDIA)){media.image=globalThis.__UNMYEONG_EMBEDDED_ASSETS__?.[media.image]||media.image;}
 
-const CATEGORIES=["전체","연애/재회","재물","건강","운세/평생운"];const CAT_ORDER=['newyear','lifetime','romance','reunion','intimate'];const catRank=id=>{const i=CAT_ORDER.indexOf(id);return i<0?99:i};
+const CATEGORIES=["전체","연애/재회","재물","운세/평생운"];const CAT_ORDER=['newyear','lifetime','romance','reunion','intimate'];const catRank=id=>{const i=CAT_ORDER.indexOf(id);return i<0?99:i};
 const PRODUCTS=[
   {
     "id": "lifetime",
@@ -5553,48 +5555,6 @@ const PRODUCTS=[
     "steps": 8
   },
   {
-    "id": "career",
-    "name": "금월선녀의 직장·이직운",
-    "short": "직장·이직운",
-    "guide": "금월선녀",
-    "category": "재물",
-    "color": "#d8bb78",
-    "tone": "gold",
-    "symbol": "業",
-    "line": "나에게 맞는 일\n움직여야 할 순간",
-    "price": 29800,
-    "original": 55000,
-    "steps": 10
-  },
-  {
-    "id": "business",
-    "name": "금월선녀의 사업운",
-    "short": "사업운",
-    "guide": "금월선녀",
-    "category": "재물",
-    "color": "#d8bb78",
-    "tone": "gold",
-    "symbol": "商",
-    "line": "내 사업,\n키울 해와 지킬 해",
-    "price": 29800,
-    "original": 55000,
-    "steps": 10
-  },
-  {
-    "id": "health",
-    "name": "금월선녀의 건강운",
-    "short": "건강운",
-    "guide": "금월선녀",
-    "category": "건강",
-    "color": "#9dc4b1",
-    "tone": "teal",
-    "symbol": "安",
-    "line": "나의 몸과 마음\n돌봄의 리듬을 찾다",
-    "price": 29800,
-    "original": 55000,
-    "steps": 10
-  },
-  {
     "id": "newyear",
     "name": "금월선녀의 2027 신년운세",
     "short": "2027 신년운세",
@@ -5610,8 +5570,10 @@ const PRODUCTS=[
   }
 ];
 // Kept only so previously saved demo orders still open.
-const ARCHIVED_PRODUCTS=[{"id":"compatibility","name":"금월선녀의 인연궁합","short":"인연궁합","guide":"금월선녀","category":"연애","color":"#c7d1b2","tone":"blue","symbol":"合","line":"서로를 향하는 마음\n두 사람의 다음 장","price":29800,"original":55000,"steps":12}];
+const ARCHIVED_PRODUCTS=[{"id":"compatibility","name":"금월선녀의 인연궁합","short":"인연궁합","guide":"금월선녀","category":"연애","color":"#c7d1b2","tone":"blue","symbol":"合","line":"서로를 향하는 마음\n두 사람의 다음 장","price":29800,"original":55000,"steps":12},{"id":"career","name":"금월선녀의 직장·이직운","short":"직장·이직운","guide":"금월선녀","category":"재물","color":"#d8bb78","tone":"gold","symbol":"業","line":"나에게 맞는 일\n움직여야 할 순간","price":29800,"original":55000,"steps":10},{"id":"business","name":"금월선녀의 사업운","short":"사업운","guide":"금월선녀","category":"재물","color":"#d8bb78","tone":"gold","symbol":"商","line":"내 사업,\n키울 해와 지킬 해","price":29800,"original":55000,"steps":10},{"id":"health","name":"금월선녀의 건강운","short":"건강운","guide":"금월선녀","category":"건강","color":"#9dc4b1","tone":"teal","symbol":"安","line":"나의 몸과 마음\n돌봄의 리듬을 찾다","price":29800,"original":55000,"steps":10}];
 const pById=id=>PRODUCTS.find(p=>p.id===id)||ARCHIVED_PRODUCTS.find(p=>p.id===id);
+// 사장님 2026-12-22: 건강운·직장·이직운·사업운은 사이트에서 뺀다(새로 팔지 않음). 리포트 프로그램과 이미 산 손님의 주문 처리는 그대로 둔다.
+const RETIRED_IDS=['career','business','health'],isLive=id=>PRODUCTS.some(p=>p.id===id);
 
 const scene=(id,title,text,cta='계속 이야기 듣기')=>({id,type:'scene',title,text,cta});
 const intro=(title,text,cta='이야기 시작하기')=>({...scene('intro',title,text,cta),intro:true});
@@ -7002,7 +6964,7 @@ function surveyPage(p,i,s,d){
  next.disabled=!ok();next.onclick=()=>{if(ok())advance(p,i)};
  if(typeof cwOn==='function'&&cwOn(p.id)){const q=document.querySelector('.sv-quote');cwWave(q,String(s.quote))}
 }
-function home(){const requested=new URLSearchParams(location.hash.split('?')[1]).get('category')||'전체';const normalized=({'궁합':'연애/재회','연애':'연애/재회','재회':'연애/재회','인생 총운':'운세/평생운','인생총운':'운세/평생운','직업·재물':'재물','직업':'재물','이직':'재물','금전':'재물','일·직업':'재물'})[requested]||requested;const cat=CATEGORIES.includes(normalized)?normalized:'전체';app.innerHTML=`<div class="shell">${header(cat)}<main id="main"${cat==='전체'?' class="home-catalog"':''}>${cat!=='전체'?`<h1 class="sr-only">${esc(cat)}</h1><div class="cat-gap"></div>${PRODUCTS.some(p=>p.category===cat)?cards(PRODUCTS.filter(p=>p.category===cat).map(p=>p.id).sort((a,b)=>catRank(a)-catRank(b)),'grid'):'<div class="empty"><p>건강 사주를 준비하고 있어요.</p><a class="text-button" href="#/">다른 사주 둘러보기</a></div>'}`:`<div class="hero-wrap"><div class="hero-track">${HERO_IDS.map(id=>{const p=pById(id);const ny=id==='newyear';return `<a class="hero-card" href="${link(p)}">${art(p,p.id+'.hero','hero-card',`<div class="hero-copy">${ny?`<span class="hero-tags"><span class="event-tag">한정 풀이</span>${eventBadge()}</span>`:''}<h1>${p.line.replace('\n','<br>')}</h1><p class="ny-name">${p.name}</p><span class="hero-link">${ny?'내 2027년 좋은 달 보기':`내 ${p.short} 보기`}</span></div>`)}</a>`}).join('')}</div><div class="dots">${HERO_IDS.map((id,n)=>`<button type="button" class="dot${n?'':' active'}" data-slide="${n}" aria-label="${n+1}번째 그림"></button>`).join('')}</div></div><section class="section"><a class="banner taster-banner" href="#/taster"><span class="eyebrow">무료 사주 분석</span><h3>좋은 운 3개, 조심할 운 3개<br>무료로 먼저 보세요</h3><p>여덟 가지 운 가운데 골라 바로 보여 드려요.<br>결제도 가입도 필요 없어요.</p><span class="taster-cta">무료로 나의 운 확인하기</span></a></section><section class="section trust-strip" aria-label="운명서재를 믿을 수 있는 이유"><div class="ts-card"><span class="ts-eye">계산 정확도</span><p class="ts-big"><b>10,000개</b> 모두 일치</p><p class="ts-desc">서로 다른 생년월일시 10,000개로 사주 여덟 글자를 계산해, 천문 전문 만세력(수성만년력)과 하나씩 맞춰 봤어요. 한 글자도 틀리지 않았어요.</p><ul class="ts-facts"><li><b>2,664개</b><span>1940~2050년 24절기 시각을 하나씩 맞춰 오차 30초 이내</span></li><li><b>분 단위</b><span>절기 날 몇 분 차이로 태어난 분도 정확히 나눠요</span></li><li><b>그 시절 시계</b><span>서머타임이 있던 1948~1961년, 1987~1988년생도 그대로</span></li></ul><a class="ts-more" href="#/" data-goto-trust>계산 근거 자세히 보기 →</a></div><div class="ts-refund"><i aria-hidden="true">✓</i><span><b>내 생일과 다르게 쓰였다면 받은 뒤에도 다시 써 드리거나 전액 환불</b><small>리포트를 보내기 전(보통 10분)에는 마음이 바뀌어도 전액 환불해요</small></span></div><p class="home-count" data-delivered hidden></p></section><section class="section"><div class="section-head"><h2>연애 · 재회 · 궁합</h2><p>다음 인연, 헤어진 그 사람, 지금 곁의 사람까지</p></div>${cards(['romance','reunion','intimate'])}</section><section class="section"><div class="section-head"><h2>돈 · 일 · 사업</h2><p>나에게 큰 돈이 쏟아지는 시기와 방법</p></div>${cards(['wealth','career','business'])}</section><section class="section"><div class="section-head"><h2>몸과 평생의 흐름</h2><p>쉬어야 할 때와 평생의 큰 흐름</p></div>${cards(['health','lifetime'])}</section><section class="section"><a class="banner gift-banner" href="#/" data-action="gift"><span class="eyebrow">선물하기</span><h3>생일 선물로,<br>그 사람만의 한 권</h3><p>받는 분 생일로 새로 쓰는 PDF 리포트예요.<br>표지 바로 다음 쪽에 내 메시지가 실려요.</p><span class="taster-cta gift-cta">선물할 리포트 고르기</span></a></section><section class="trust-box" aria-labelledby="trust-title"><span class="eyebrow">운명서재의 계산 근거</span><h2 id="trust-title"><em>생년월일 10,000개</em>를<br>전문 만세력과 대조해<br>모두 일치했습니다</h2><p class="trust-lead">풀이가 아무리 좋아도 사주 여덟 글자 계산이 틀리면 리포트 전체가 틀립니다. 그래서 운명서재는 계산의 기준을 감으로 정하지 않고, 누구나 확인할 수 있는 공개 자료에 맞췄습니다.</p><h3>계산에 쓰는 4가지 공개 자료</h3><ul class="trust-sources"><li><b>한국천문연구원 음력 기준</b><span>음력 생일과 윤달을 국가 천문 기관 기준으로 바꿉니다.</span></li><li><b>대한민국 대표 경도</b><span>한국 표준시와 실제 해의 시각 차이를 대한민국 대표 경도로 맞춥니다.</span></li><li><b>국제 표준 시간대 자료</b><span>한국 표준시가 바뀐 기록과 서머타임 기간을 그대로 반영합니다.</span></li><li><b>국제 천문 계산법(VSOP87)</b><span>태양의 실제 위치로 24절기 시각을 분 단위까지 계산합니다.</span></li></ul><h3>계산이 자주 어긋나는 4가지 경우도<br>정확하게 맞춥니다</h3><ul class="trust-cases"><li><b>밤 11시 이후에 태어난 분</b><span>밤 11시(자시)부터는 다음 날로 넘겨 계산합니다. 시각은 한국 표준시가 아니라 대한민국 대표 경도의 실제 해 시각으로 맞춘 뒤 나눕니다. 무료 분석·결제 전 화면·리포트가 모두 같은 기준이에요.</span></li><li><b>절기 날 태어난 분</b><span>몇 분 차이로 태어난 달이 바뀌는데, 절기 시각을 분 단위로 계산해 정확히 나눕니다.</span></li><li><b>1948~1961년, 1987~1988년에 태어난 분</b><span>표준시와 서머타임이 지금과 달랐던 시기라 그 시절 시계 기준으로 다시 계산합니다.</span></li><li><b>태어난 시간을 모르는 분</b><span>시간을 지어내지 않고 태어난 해·달·날 여섯 글자로 풀어, 화면과 리포트가 같은 답을 냅니다.</span></li></ul><h3>직접 검증한 결과</h3><div class="trust-stats"><div><strong>2,664개</strong><span>1940~2050년 24절기 시각 2,664개를 천문 전문 만세력(수성만년력)과 하나씩 대조했고, 차이는 모두 30초 이내였습니다.</span></div><div><strong>10,000개</strong><span>서로 다른 생년월일시 10,000개로 사주팔자를 계산해 수성만년력 결과와 대조했고, 10,000개 모두 일치했습니다.</span></div></div><div class="trust-close"><strong>내 사주가 제대로 계산됐는지,<br>이제 확인할 수 있습니다.</strong><p>어떤 자료로 어떻게 계산했는지 모두 공개합니다.<br>확인할 수 있는 정확함, 그것이 운명서재의 기준입니다.</p></div></section><section class="section taster-after"><a class="banner taster-banner" href="#/taster"><span class="eyebrow">무료 사주 분석</span><h3>정확한 기준으로 계산한 내 사주,<br>지금 무료로 확인해 보세요.</h3><p>내 사주에서 좋은 운 3개, 조심할 운 3개를<br>바로 알려드려요.</p><span class="taster-cta">무료로 나의 운 확인하기</span></a></section>`}</main>${footer()}</div>`;bindHome();entryPopup();}
+function home(){const requested=new URLSearchParams(location.hash.split('?')[1]).get('category')||'전체';const normalized=({'궁합':'연애/재회','연애':'연애/재회','재회':'연애/재회','인생 총운':'운세/평생운','인생총운':'운세/평생운','직업·재물':'재물','직업':'재물','이직':'재물','금전':'재물','일·직업':'재물'})[requested]||requested;const cat=CATEGORIES.includes(normalized)?normalized:'전체';app.innerHTML=`<div class="shell">${header(cat)}<main id="main"${cat==='전체'?' class="home-catalog"':''}>${cat!=='전체'?`<h1 class="sr-only">${esc(cat)}</h1><div class="cat-gap"></div>${PRODUCTS.some(p=>p.category===cat)?cards(PRODUCTS.filter(p=>p.category===cat).map(p=>p.id).sort((a,b)=>catRank(a)-catRank(b)),'grid'):'<div class="empty"><p>건강 사주를 준비하고 있어요.</p><a class="text-button" href="#/">다른 사주 둘러보기</a></div>'}`:`<div class="hero-wrap"><div class="hero-track">${HERO_IDS.map(id=>{const p=pById(id);const ny=id==='newyear';return `<a class="hero-card" href="${link(p)}">${art(p,p.id+'.hero','hero-card',`<div class="hero-copy">${ny?`<span class="hero-tags"><span class="event-tag">한정 풀이</span>${eventBadge()}</span>`:''}<h1>${p.line.replace('\n','<br>')}</h1><p class="ny-name">${p.name}</p><span class="hero-link">${ny?'내 2027년 좋은 달 보기':`내 ${p.short} 보기`}</span></div>`)}</a>`}).join('')}</div><div class="dots">${HERO_IDS.map((id,n)=>`<button type="button" class="dot${n?'':' active'}" data-slide="${n}" aria-label="${n+1}번째 그림"></button>`).join('')}</div></div><section class="section"><a class="banner taster-banner" href="#/taster"><span class="eyebrow">무료 사주 분석</span><h3>좋은 운 3개, 조심할 운 3개<br>무료로 먼저 보세요</h3><p>여덟 가지 운 가운데 골라 바로 보여 드려요.<br>결제도 가입도 필요 없어요.</p><span class="taster-cta">무료로 나의 운 확인하기</span></a></section><section class="section trust-strip" aria-label="운명서재를 믿을 수 있는 이유"><div class="ts-card"><span class="ts-eye">계산 정확도</span><p class="ts-big"><b>10,000개</b> 모두 일치</p><p class="ts-desc">서로 다른 생년월일시 10,000개로 사주 여덟 글자를 계산해, 천문 전문 만세력(수성만년력)과 하나씩 맞춰 봤어요. 한 글자도 틀리지 않았어요.</p><ul class="ts-facts"><li><b>2,664개</b><span>1940~2050년 24절기 시각을 하나씩 맞춰 오차 30초 이내</span></li><li><b>분 단위</b><span>절기 날 몇 분 차이로 태어난 분도 정확히 나눠요</span></li><li><b>그 시절 시계</b><span>서머타임이 있던 1948~1961년, 1987~1988년생도 그대로</span></li></ul><a class="ts-more" href="#/" data-goto-trust>계산 근거 자세히 보기 →</a></div><div class="ts-refund"><i aria-hidden="true">✓</i><span><b>내 생일과 다르게 쓰였다면 받은 뒤에도 다시 써 드리거나 전액 환불</b><small>리포트를 보내기 전(보통 10분)에는 마음이 바뀌어도 전액 환불해요</small></span></div><p class="home-count" data-delivered hidden></p></section><section class="section"><div class="section-head"><h2>연애 · 재회 · 궁합</h2><p>다음 인연, 헤어진 그 사람, 지금 곁의 사람까지</p></div>${cards(['romance','reunion','intimate'])}</section><section class="section"><div class="section-head"><h2>돈 · 신년 · 평생</h2><p>돈 들어오는 때, 2027년 열두 달, 평생 흐름</p></div>${cards(['wealth','newyear','lifetime'])}</section><section class="section"><a class="banner gift-banner" href="#/" data-action="gift"><span class="eyebrow">선물하기</span><h3>생일 선물로,<br>그 사람만의 한 권</h3><p>받는 분 생일로 새로 쓰는 PDF 리포트예요.<br>표지 바로 다음 쪽에 내 메시지가 실려요.</p><span class="taster-cta gift-cta">선물할 리포트 고르기</span></a></section><section class="trust-box" aria-labelledby="trust-title"><span class="eyebrow">운명서재의 계산 근거</span><h2 id="trust-title"><em>생년월일 10,000개</em>를<br>전문 만세력과 대조해<br>모두 일치했습니다</h2><p class="trust-lead">풀이가 아무리 좋아도 사주 여덟 글자 계산이 틀리면 리포트 전체가 틀립니다. 그래서 운명서재는 계산의 기준을 감으로 정하지 않고, 누구나 확인할 수 있는 공개 자료에 맞췄습니다.</p><h3>계산에 쓰는 4가지 공개 자료</h3><ul class="trust-sources"><li><b>한국천문연구원 음력 기준</b><span>음력 생일과 윤달을 국가 천문 기관 기준으로 바꿉니다.</span></li><li><b>대한민국 대표 경도</b><span>한국 표준시와 실제 해의 시각 차이를 대한민국 대표 경도로 맞춥니다.</span></li><li><b>국제 표준 시간대 자료</b><span>한국 표준시가 바뀐 기록과 서머타임 기간을 그대로 반영합니다.</span></li><li><b>국제 천문 계산법(VSOP87)</b><span>태양의 실제 위치로 24절기 시각을 분 단위까지 계산합니다.</span></li></ul><h3>계산이 자주 어긋나는 4가지 경우도<br>정확하게 맞춥니다</h3><ul class="trust-cases"><li><b>밤 11시 이후에 태어난 분</b><span>밤 11시(자시)부터는 다음 날로 넘겨 계산합니다. 시각은 한국 표준시가 아니라 대한민국 대표 경도의 실제 해 시각으로 맞춘 뒤 나눕니다. 무료 분석·결제 전 화면·리포트가 모두 같은 기준이에요.</span></li><li><b>절기 날 태어난 분</b><span>몇 분 차이로 태어난 달이 바뀌는데, 절기 시각을 분 단위로 계산해 정확히 나눕니다.</span></li><li><b>1948~1961년, 1987~1988년에 태어난 분</b><span>표준시와 서머타임이 지금과 달랐던 시기라 그 시절 시계 기준으로 다시 계산합니다.</span></li><li><b>태어난 시간을 모르는 분</b><span>시간을 지어내지 않고 태어난 해·달·날 여섯 글자로 풀어, 화면과 리포트가 같은 답을 냅니다.</span></li></ul><h3>직접 검증한 결과</h3><div class="trust-stats"><div><strong>2,664개</strong><span>1940~2050년 24절기 시각 2,664개를 천문 전문 만세력(수성만년력)과 하나씩 대조했고, 차이는 모두 30초 이내였습니다.</span></div><div><strong>10,000개</strong><span>서로 다른 생년월일시 10,000개로 사주팔자를 계산해 수성만년력 결과와 대조했고, 10,000개 모두 일치했습니다.</span></div></div><div class="trust-close"><strong>내 사주가 제대로 계산됐는지,<br>이제 확인할 수 있습니다.</strong><p>어떤 자료로 어떻게 계산했는지 모두 공개합니다.<br>확인할 수 있는 정확함, 그것이 운명서재의 기준입니다.</p></div></section><section class="section taster-after"><a class="banner taster-banner" href="#/taster"><span class="eyebrow">무료 사주 분석</span><h3>정확한 기준으로 계산한 내 사주,<br>지금 무료로 확인해 보세요.</h3><p>내 사주에서 좋은 운 3개, 조심할 운 3개를<br>바로 알려드려요.</p><span class="taster-cta">무료로 나의 운 확인하기</span></a></section>`}</main>${footer()}</div>`;bindHome();entryPopup();}
 let carouselTimer,sceneTimer,toastTimer,overlayReturn,storyController,storyResume;
 function bindHome(){const track=document.querySelector('.hero-track');if(!track)return;const advance=i=>track.scrollTo({left:track.children[i].offsetLeft-track.offsetLeft-20,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/(track.children[0].offsetWidth+10));document.querySelectorAll('.dot').forEach((d,n)=>d.classList.toggle('active',i===n))});document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>advance(Number(b.dataset.slide)));if(!matchMedia('(prefers-reduced-motion: reduce)').matches)carouselTimer=setInterval(()=>{if(document.hidden||document.querySelector('dialog[open]')||Date.now()-(track._touch||0)<3000)return;let i=Math.round(track.scrollLeft/(track.children[0].offsetWidth+10));advance((i+1)%track.children.length)},3000);['pointerdown','touchstart','wheel'].forEach(ev=>track.addEventListener(ev,()=>{track._touch=Date.now()},{passive:true}));track.addEventListener('scroll',()=>{track._touch=Math.max(track._touch||0,Date.now()-2000)},{passive:true})}
 function load(key,fallback){try{return JSON.parse(sessionStorage.getItem('unmyeong.'+key))||fallback}catch{return fallback}}
@@ -7031,7 +6993,7 @@ function bottom(p,index,label,disabled=false){return `<div class="flow-bottom"><
 // 첫 화면 '선물로 보내기' (2026-11-05): 정보 입력 화면 오른쪽 위 작은 칸만으로는 잘 안 보였다.
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-gift-entry]');if(!a)return;const pid=a.dataset.giftEntry;setGift(pid,true);const d=draft(pid),me=savedMe();if(me&&meKey(d.self)===meKey(me))d.self={};save();window.uTrack&&uTrack('gift_entry',{product:pid})});
 function progress(p,index,right){if(FLOWS[p.id][index]?.type==='scene')return `<div class="flow-top"><a class="icon-btn" href="#/" aria-label="홈으로">${icon('close')}</a><span>${p.name}</span><button class="icon-btn" data-story-motion aria-label="움직임 멈추기" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>`;return `<div class="flow-top"><a class="icon-btn" href="#/" aria-label="홈으로">${icon('close')}</a><span>${p.name}</span>${right||'<span class="icon-btn" aria-hidden="true"></span>'}</div>`}
-function flow(id,stepId){if(id==='compatibility'){go('/f/intimate/intro');return}const p=pById(id);if(!p)return notFound();const flow=FLOWS[id];let i=flow.findIndex(s=>s.id===stepId);if(i<0){go(pathFor(p,0));return}const s=flow[i],d=draft(id);document.title=p.name+' · '+BRAND.name;
+function flow(id,stepId){if(id==='compatibility'){go('/f/intimate/intro');return}if(RETIRED_IDS.includes(id)){go('/');return}const p=pById(id);if(!p)return notFound();const flow=FLOWS[id];let i=flow.findIndex(s=>s.id===stepId);if(i<0){go(pathFor(p,0));return}const s=flow[i],d=draft(id);document.title=p.name+' · '+BRAND.name;
 if(s.type==='sales')return salesPage(p,i);if(s.type==='reveal')return s.cw?cwPage(p,i):revealPage(p,i);if(s.type==='cwtalk')return cwTalk(p,i,s);if(s.type==='cwq')return cwQuestion(p,i,s,d);if(s.type==='checkout')return checkoutPage(p,i);
 if(s.type==='scene'&&storyController?.isConnected&&storyController.productId===p.id){
  const next=document.querySelector('[data-next]'),back=document.querySelector('.back-square');
@@ -7098,7 +7060,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-acti
 let tasterState={person:{},result:null};
 let tasterLib=null;
 async function tasterLoad(){if(!tasterLib){const json=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});const [eng,tst,data,texts]=await Promise.all([import('./assets/free/engine.mjs'),import('./assets/free/taster.mjs'),json('assets/free/saju-data.json?v=20261205a'),json('assets/free/texts.json?v=20261106e')]);tasterLib={eng,tst,data,texts}}return tasterLib}
-function tasterItem(a,kind,i){const p=pById(a.product);return `<article class="taster-item ${kind}"><div class="taster-rank"><span>${kind==='good'?'좋은 운':'조심할 운'} ${i+1}위</span><h3>${esc(a.title)}</h3></div><p>${esc(a.text)}</p><p class="taster-hook">${esc(a.hook)}</p><a class="taster-more" href="#/f/${p.id}/info" data-taster-product="${p.id}">나의 ${esc(p.short)} 무료로 미리보기 →</a></article>`}
+function tasterItem(a,kind,i){const p=isLive(a.product)?pById(a.product):pById('lifetime');/* 사장님 2026-12-22: 팔지 않는 상품(건강·직장·사업)의 운은 평생총운으로 잇는다(평생총운 리포트가 6가지를 모두 다시 짚는다) */return `<article class="taster-item ${kind}"><div class="taster-rank"><span>${kind==='good'?'좋은 운':'조심할 운'} ${i+1}위</span><h3>${esc(a.title)}</h3></div><p>${esc(a.text)}</p><p class="taster-hook">${esc(a.hook)}</p><a class="taster-more" href="#/f/${p.id}/info" data-taster-product="${p.id}">나의 ${esc(p.short)} 무료로 미리보기 →</a></article>`}
 function tasterChart(r){const c=r.chart;
  return `<div class="taster-chart">${c.columns.map(x=>`<div class="tc-col${x.me?' me':''}"><small>${x.label}</small><b>${x.hanja?esc(x.hanja[0]):'?'}</b><b>${x.hanja?esc(x.hanja[1]):'?'}</b><span>${x.ko?esc(x.ko):'모름'}</span>${x.me?'<em>나</em>':''}</div>`).join('')}</div><p class="taster-note">${esc(r.name)} 님이 태어난 해·달·날·시를 여덟 글자로 바꾼 것이 사주팔자입니다. ${esc(r.name)} 님은 ${esc(c.zodiac)}띠입니다.${c.columns[0].hanja?'':' 태어난 시간을 몰라서 시 자리는 비워 두었습니다.'}</p>
  <section class="taster-box"><h3>${esc(r.name)} 님 사주 한눈에 보기</h3>${c.items.map(it=>`<div class="tb-item"><strong>${esc(it.head)}</strong><p>${esc(it.text)}</p></div>`).join('')}<div class="tb-bars">${c.elements.map(e=>`<div class="tb-bar ${e.status}"><span>${esc(e.word)}</span><i><b style="width:${Math.min(100,e.pct*2)}%"></b></i><em>${e.pct}%</em></div>`).join('')}</div></section>`}
@@ -7116,7 +7078,7 @@ wealth:{good:'{n} 님 사주에는 돈이 붙는 구조가 있어요. 재물사�
 career:{good:'{n} 님 사주에는 일에서 인정받는 기운이 있어요. 직장·이직운은 앞으로 12년 가운데 옮기기 좋은 해와, 나에게 맞는 일을 짚어 드려요.',bad:'{n} 님 사주에는 일에서 부딪히기 쉬운 기운이 있어요. 직장·이직운은 버텨야 할 해와 옮겨도 되는 해를 나눠 짚어 드려요.',free:'내 직업운 점수와 옮기기 좋은 가장 가까운 해',row:{good:'옮기기 좋은 해와 나에게 맞는 일',bad:'버틸 해와 옮겨도 되는 해'}},
 business:{good:'{n} 님 사주에는 혼자 결정하고 버티는 힘이 있어요. 사업운은 크게 키워도 되는 해와 지켜야 할 해를 12년 지도로 짚어 드려요.',bad:'{n} 님 사주에는 사업에서 돈이 새기 쉬운 기운이 있어요. 사업운은 동업·투자를 조심할 해와 키워도 되는 해를 나눠 짚어 드려요.',free:'내 사업운 점수와 키워도 되는 가장 가까운 해',row:{good:'크게 키워도 되는 해와 지킬 해',bad:'동업·투자를 조심할 해'}},
 health:{good:'{n} 님 사주에는 몸을 받쳐 주는 기운이 있어요. 건강운은 몸이 힘을 받는 해와, 오래 지키는 생활 리듬을 짚어 드려요.',bad:'{n} 님 사주에는 한 기운이 모자라 먼저 지치기 쉬운 자리가 있어요. 건강운은 무리하면 안 되는 해와, 내 몸에 맞는 생활 리듬을 짚어 드려요.',free:'내 건강운 점수와 가장 가까운 좋은 해',row:{good:'몸이 힘을 받는 해와 생활 리듬',bad:'무리하면 안 되는 해와 생활 리듬'}}};
-function tasterPickHtml(r){const all=[...r.good.map((a,i)=>[a,'good',i+1]),...r.bad.map((a,i)=>[a,'bad',i+1])].filter(([a])=>pById(a.product)&&TP_COPY[a.product]);const c=all;/* 사장님 2026-11-06: 좋은 운 1위부터 크게 보여 준다(순위 그대로) */const n=esc(r.name),K={good:'좋은 운',bad:'조심할 운'};let html='';
+function tasterPickHtml(r){const all=[...r.good.map((a,i)=>[a,'good',i+1]),...r.bad.map((a,i)=>[a,'bad',i+1])].filter(([a])=>isLive(a.product)&&TP_COPY[a.product]);const c=all;/* 사장님 2026-11-06: 좋은 운 1위부터 크게 보여 준다(순위 그대로) */const n=esc(r.name),K={good:'좋은 운',bad:'조심할 운'};let html='';
 // 광고로 특정 상품에 들어온 손님만 그 상품을 큰 카드로(사장님 2026-11-06 2-5). 무료 사주 광고(/df, /t, /i …)로 온 손님은 좋은 운 1위 그대로.
 const adP=AD_PRODUCT[typeof savedFrom==='function'?savedFrom():''],pick=(adP&&c.find(x=>x[0].product===adP))||c[0];if(pick){const [a,k,rank]=pick,pp=pById(a.product),C=TP_COPY[pp.id];html+=`<a class="taster-pick" href="#/f/${pp.id}/info" data-taster-product="${pp.id}"><span class="eyebrow">금월선녀가 고른 다음 한 권</span><strong>${n} 님은<br>${esc(pp.short)}부터 보세요</strong><p class="tp-why"><em class="${k}">${K[k]} ${rank}위</em>'${esc(a.title)}' 운은 ${esc(pp.short)}에서 자세히 봐요.</p><p>${esc(C[k].replace('{n}',r.name))}</p><ul><li>무료로 공개: ${esc(C.free)}</li><li>방금 넣은 생일 그대로, 다시 입력 없이</li></ul><p class="tp-price">전체 리포트 ${money(pp.price)} · 미리보기는 무료</p><span class="taster-pick-cta">내 ${esc(pp.short)} 무료 미리보기 →</span></a>`}const rest=all.filter(x=>x!==pick);if(rest.length)html+=`<section class="taster-others"><h3>${n} 님 결과에 맞춘<br>다른 리포트 ${rest.length}개</h3><p class="tos-sub">무료 결과에 나온 운마다, 이어서 볼 리포트를 골라 뒀어요.</p>${rest.map(([a,k,rank])=>{const pp=pById(a.product);return `<a class="tos-row" href="#/f/${pp.id}/info" data-taster-product="${pp.id}"><span class="tos-tag ${k}">${K[k]} ${rank}위 · ${esc(a.title)}</span><b>${esc(pp.short)}</b><span class="tos-line">${esc(TP_COPY[pp.id].row[k])}</span><span class="tos-go">무료 미리보기 →</span></a>`}).join('')}</section>`;return html}
 function tasterShareBox(r){const a=r.good[0];if(!a)return '';return `<section class="taster-share"><h3>내 좋은 운, 카드로 남기기</h3><p>'${esc(a.title)}' 운을 인스타 스토리 크기 카드로 저장하거나 친구에게 보내 보세요.</p><button type="button" class="tm-send" id="taster-share-btn">좋은 운 카드 저장·공유</button></section>`}
@@ -7168,7 +7130,7 @@ function tasterPage(){
    try{const {eng,tst,data,texts}=await tasterLoad();const date=validateBirthDate(v);const fp=eng.chartFromPerson(data,v,v.calendar==='lunar'?date.solarDate:v.birth);rememberMe(v);tasterState={person:v,solar:v.calendar==='lunar'?date.solarDate:v.birth,result:tst.reading(fp,v,texts)};try{const rr=tasterState.result;localStorage.setItem('unmyeong.tasterPicks',JSON.stringify({good:rr.good.map(a=>a.product),bad:rr.bad.map(a=>a.product),at:Date.now()}))}catch{}window.uTrack&&uTrack('taster_result',{});tasterPage();window.scrollTo({top:0,behavior:'instant'})}
    catch(err){console.error(err);btn.disabled=false;btn.textContent='무료로 내 운 보기';toast('계산하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}};
   return}
- layout('금월선녀 무료 사주 분석',`<div class="page-pad taster-result">${revealSpeech(pById('lifetime'),`${r.name} 님의 좋은 운과 조심할 운을\n자세하게 알려드릴게요\n지금부터 집중해주세요!`)}${tasterChart(r)}<h2 class="taster-head good">좋은 운 TOP 3</h2>${r.good.map((a,i)=>tasterItem(a,'good',i)).join('')}<h2 class="taster-head bad">조심할 운 TOP 3</h2>${r.bad.map((a,i)=>tasterItem(a,'bad',i)).join('')}${tasterPickHtml(r)}${tasterMailBox(r)}<a class="taster-lifetime" href="#/f/lifetime/info" data-taster-product="lifetime"><span class="eyebrow">내 사주 전체</span><strong>내 사주 전체를<br>한 권으로 보고 싶다면</strong><span>${esc(pById('lifetime').name)} 자세히 알아보기 →</span></a><div class="taster-all"><p>다른 운도 자세히 보기</p>${['newyear','romance','reunion','intimate','wealth','career','business','health'].map(id=>`<a href="#/f/${id}/info" data-taster-product="${id}">${esc(pById(id).short)}</a>`).join('')}</div><button type="button" class="taster-redo" id="taster-redo">입력한 정보 고쳐서 다시 보기</button></div>`);
+ layout('금월선녀 무료 사주 분석',`<div class="page-pad taster-result">${revealSpeech(pById('lifetime'),`${r.name} 님의 좋은 운과 조심할 운을\n자세하게 알려드릴게요\n지금부터 집중해주세요!`)}${tasterChart(r)}<h2 class="taster-head good">좋은 운 TOP 3</h2>${r.good.map((a,i)=>tasterItem(a,'good',i)).join('')}<h2 class="taster-head bad">조심할 운 TOP 3</h2>${r.bad.map((a,i)=>tasterItem(a,'bad',i)).join('')}${tasterPickHtml(r)}${tasterMailBox(r)}<a class="taster-lifetime" href="#/f/lifetime/info" data-taster-product="lifetime"><span class="eyebrow">내 사주 전체</span><strong>내 사주 전체를<br>한 권으로 보고 싶다면</strong><span>${esc(pById('lifetime').name)} 자세히 알아보기 →</span></a><div class="taster-all"><p>다른 운도 자세히 보기</p>${['newyear','romance','reunion','intimate','wealth'].map(id=>`<a href="#/f/${id}/info" data-taster-product="${id}">${esc(pById(id).short)}</a>`).join('')}</div><button type="button" class="taster-redo" id="taster-redo">입력한 정보 고쳐서 다시 보기</button></div>`);
  // 잘못 넣었을 수 있으니, 넣었던 정보를 그대로 채운 입력 화면으로 돌아간다.
  bindTasterMail();
  {const sb=document.querySelector('#taster-share-btn');if(sb)sb.onclick=()=>tasterShareCard(tasterState.result)}
@@ -7316,7 +7278,7 @@ function entryPopup(){
 // 12. 재구매 할인: 리포트 끝의 링크(?coupon=)로 들어왔을 때만 된다. 할인 코드 칸은 없다(2026-10-27 사장님).
 const discounted=v=>Math.round(v*0.9);
 // 묶음 목록과 금액 안내의 상품 순서(2026-10-27 사장님). 재회·연인궁합은 상대방 정보가 필요하다(아래 bundleBlock).
-const BUNDLE_IDS=['newyear','romance','intimate','reunion','wealth','career','business','health','lifetime'];
+const BUNDLE_IDS=['newyear','romance','intimate','reunion','wealth','lifetime'];
 const PAIR_IDS=['intimate','reunion'];
 const byOrder=(a,b)=>(BUNDLE_IDS.indexOf(a.id)+1||99)-(BUNDLE_IDS.indexOf(b.id)+1||99);
 (()=>{try{const cp=new URLSearchParams(location.search).get('coupon');
@@ -7347,7 +7309,7 @@ function couponCheck(){const c=savedCoupon();if(!c){couponValid=false;return Pro
 // 꼬리표는 주소창에서 바로 지우고, ?go=상품이 있으면 그 상품 첫 화면으로 연다. 개인정보가 아니라 채널 이름만 남긴다.
 (()=>{try{const u=new URL(location.href),f=(u.searchParams.get('from')||'').toLowerCase(),g=u.searchParams.get('go')||'';if(!u.searchParams.has('from')&&!u.searchParams.has('go'))return;if(/^[a-z0-9-]{1,24}$/.test(f))localStorage.setItem('unmyeong.from',JSON.stringify({f,at:Date.now()}));u.searchParams.delete('from');u.searchParams.delete('go');const hash=(!u.hash||u.hash==='#'||u.hash==='#/')&&g==='taster'?'#/taster':PRODUCTS.some(x=>x.id===g)?'#/f/'+g+'/intro':u.hash;history.replaceState(history.state,'',u.pathname+u.search+hash)}catch{}})();
 function savedFrom(){try{const v=JSON.parse(localStorage.getItem('unmyeong.from')||'null');return v&&typeof v.f==='string'&&Date.now()-v.at<30*864e5?v.f:''}catch{return ''}}
-const CO_TOP=['newyear','romance','reunion','intimate','wealth','career','business','health','lifetime'];   // 사장님 2026-11-03 순서
+const CO_TOP=['newyear','romance','reunion','intimate','wealth','lifetime'];   // 사장님 2026-11-03 순서
 const CO_SUB={newyear:'2027년 열두 달의 흐름',romance:'다음 인연은 언제, 어떤 사람',reunion:'그 사람과 다시 만날 수 있을까',intimate:'우리의 인연과 궁합',wealth:'돈이 들어오는 때와 나가는 때',career:'잘 맞는 일과 이직/승진할 때',business:'잘 맞는 사업과 돈이 오는 시기',health:'타고난 체질과 지치기 쉬운 때',lifetime:'돈·일·연애·건강 평생의 흐름'};   // 사장님 2026-11-03 고름
 const CO_ASK={newyear:{focus:'궁금한 분야'},lifetime:{occupation:'요즘 하는 일',relationship:'연애·결혼 상태'},romance:{status:'지금 연애 상태',experience:'연애 횟수'},reunion:{breakup:'헤어진 기간'},intimate:{status:'지금 우리 사이',duration:'사귄 기간'},wealth:{occupation:'요즘 하는 일'},career:{concern:'직장 고민'},business:{stage:'현재 사업 단계',priority:'가장 궁금한 것'},health:{rhythm:'요즘 생활 리듬',focus:'가장 궁금한 습관'}};   // 결제 페이지 질문 이름만 바꾼다(사장님 2026-11-03). 객관식 화면 문장은 그대로.
 // 함께 받아 보기 순서 (2026-11-05): 같은 순서를 모두에게 보이지 않고, 이 손님에게 맞는 상품을 위로. 점수가 같으면 사장님 순서(CO_TOP).
@@ -7355,7 +7317,7 @@ const CO_ASK={newyear:{focus:'궁금한 분야'},lifetime:{occupation:'요즘 �
 const CO_HINT={'일과 직장':'career','돈과 재물':'wealth','연애와 결혼':'romance','건강':'health','한 해 전체':'lifetime','사업을 하고 있어요':'business','사업을 운영하고 있어요':'business','창업을 생각해요':'business','이직을 고민해요':'career','첫 취업을 준비해요':'career','헤어진 사이예요':'reunion','최근에 헤어졌어요':'reunion','아직 헤어지지 않았어요':'intimate','연애 중이에요':'intimate','결혼했어요':'intimate','결혼한 사이예요':'newyear'};
 function tasterPicks(){try{const v=JSON.parse(localStorage.getItem('unmyeong.tasterPicks')||'null');if(v&&Date.now()-(v.at||0)<30*864e5)return {good:v.good||[],bad:v.bad||[]}}catch{}return {good:[],bad:[]}}
 // 방금 고른 상품의 '다음 질문'(2026-11-05 자청 점검 N-11): 가치 사다리. 손님이 고른 답(CO_HINT)과 상대 정보보다는 아래 점수.
-const CO_NEXT={career:['wealth','business','newyear'],business:['wealth','newyear','career'],wealth:['business','newyear','career'],health:['newyear','lifetime','wealth'],lifetime:['newyear','romance','wealth'],romance:['intimate','newyear','reunion'],reunion:['intimate','romance','newyear'],intimate:['reunion','newyear','romance'],newyear:['romance','wealth','career']};
+const CO_NEXT={wealth:['newyear','lifetime','romance'],lifetime:['newyear','romance','wealth'],romance:['intimate','newyear','reunion'],reunion:['intimate','romance','newyear'],intimate:['reunion','newyear','romance'],newyear:['romance','wealth','lifetime']};
 const CO_WHY={'career>wealth':'옮길 해와 돈 들어오는 해 같이','business>wealth':'키울 해와 돈 들어오는 해 같이','wealth>business':'돈 들어오는 해에 벌일 일도','health>newyear':'쉬어야 할 때를 2027년 달마다','lifetime>newyear':'평생 흐름 중 2027년을 달마다','romance>intimate':'만나는 사람과 궁합도','reunion>intimate':'넣은 생일 그대로, 두 사람 궁합','intimate>reunion':'다시 가까워지는 달도 같이','newyear>romance':'2027년 연애운 자세히','reunion-solo>romance':'그 사람 정보 없이 내 연애 패턴'};
 function coSolo(p,d){return p.id==='reunion'&&Boolean(d.partner&&d.partner.birthUnknown)}
 function coOrder(p,d,others){
@@ -7970,13 +7932,13 @@ function cwPage(p,i){
 // D. 결제 화면 (청월 96~100번): 맨 위 붓글씨 배너 칸, 세 칸 고르기(하나 더 고르면 전부 10%, 지금 묶음 규칙 그대로), 큰 버튼 문구.
 function cwCheckout(p,d){
  const hero=document.querySelector('.co2 .co-hero');if(hero)hero.outerHTML=cwSlot(33,335,100,'붓글씨 재물사주 + 금월선녀','<p class="cw-banner-t">재물사주</p>');
- const sets=[{ids:[],name:'재물사주'},{ids:['business'],name:'재물사주 + 사업운',rec:true},{ids:['business','career'],name:'재물사주 + 사업운 + 직장·이직운'}].filter(x=>x.ids.every(id=>document.querySelector(`.bundle-x input[name=extra][value="${id}"]`)));
+ const xs=['newyear','lifetime'],sets=[{ids:[],name:'재물사주'},{ids:['newyear'],name:'재물사주 + 신년운세',rec:true},{ids:['newyear','lifetime'],name:'재물사주 + 신년운세 + 평생총운'}].filter(x=>x.ids.every(id=>document.querySelector(`.bundle-x input[name=extra][value="${id}"]`)));
  const sum=x=>x.ids.reduce((a,id)=>a+(pById(id)?.price||0),p.price),cost=x=>x.ids.length?discounted(sum(x)):p.price;
  const box=document.createElement('section');box.className='cw-sets';
  box.innerHTML=`<h2 class="co-h">상품 고르기</h2>${sets.map((x,k)=>`<button type="button" class="cw-set" data-cw-set="${k}">${x.rec?'<em>추천</em>':''}<b>${esc(x.name)}</b><span>${x.ids.length?`<s>${money(sum(x))}</s>`:''}<strong>${money(cost(x))}</strong></span></button>`).join('')}<p class="co-bundle-note">하나 더 고르면 재물사주까지 전부 10% 더 할인돼요.</p>`;
  const main=document.querySelector('.co2 .co-main');if(main)main.after(box);
- const mark=()=>{const on=new Set(d.extras||[]);box.querySelectorAll('[data-cw-set]').forEach(b=>{const x=sets[Number(b.dataset.cwSet)];b.classList.toggle('on',x.ids.length===[...on].filter(id=>['business','career'].includes(id)).length&&x.ids.every(id=>on.has(id)))})};
- box.querySelectorAll('[data-cw-set]').forEach(b=>b.onclick=()=>{const x=sets[Number(b.dataset.cwSet)];for(const id of ['business','career']){const c=document.querySelector(`.bundle-x input[name=extra][value="${id}"]`);if(!c)continue;const want=x.ids.includes(id);if(c.checked!==want){c.checked=want;c.onchange&&c.onchange()}}mark()});
+ const mark=()=>{const on=new Set(d.extras||[]);box.querySelectorAll('[data-cw-set]').forEach(b=>{const x=sets[Number(b.dataset.cwSet)];b.classList.toggle('on',x.ids.length===[...on].filter(id=>xs.includes(id)).length&&x.ids.every(id=>on.has(id)))})};
+ box.querySelectorAll('[data-cw-set]').forEach(b=>b.onclick=()=>{const x=sets[Number(b.dataset.cwSet)];for(const id of xs){const c=document.querySelector(`.bundle-x input[name=extra][value="${id}"]`);if(!c)continue;const want=x.ids.includes(id);if(c.checked!==want){c.checked=want;c.onchange&&c.onchange()}}mark()});
  document.querySelectorAll('.bundle-x input[name=extra]').forEach(c=>c.addEventListener('change',mark));mark();
  const pay=document.querySelector('#pay');if(pay){const amt=pay.querySelector('#pay-amount');pay.innerHTML='';if(amt){amt.classList.add('cw-sr');pay.appendChild(amt)}pay.dataset.cwLabel=`${discountPercent(p)}% 할인받고 바로 받아보기`;pay.append(pay.dataset.cwLabel)}
 }
