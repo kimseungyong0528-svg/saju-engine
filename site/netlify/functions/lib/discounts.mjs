@@ -8,7 +8,7 @@ import { PRODUCTS, intakePayload, evaluateIntake } from './intake.mjs';
 
 export const PERCENT = 10;
 // 묶음에 함께 담을 수 있는 상품. 재회·연인궁합은 상대방 정보가 필요해서, 주 주문에 상대방 정보가 있을 때만 접수 검사를 통과한다.
-export const BUNDLE_PRODUCTS = ['newyear', 'romance', 'intimate', 'reunion', 'wealth', 'career', 'business', 'health', 'lifetime'];
+export const BUNDLE_PRODUCTS = ['newyear', 'romance', 'intimate', 'reunion', 'wealth', 'lifetime'];   // 사장님 2026-12-22: 건강운·직장운·사업운은 팔지 않음
 const LABELS = { bundle: '첫 구매 묶음 할인', rebuy: '재구매 할인', trial: '체험단 무료 제공' };
 // 체험단 초대 코드(2026-11-05 사장님 선택 "체험단 후기 30명"): 사장님이 관리 사이트에서 만든 코드 하나로 리포트 한 권(주 상품)을 무료로. 한 번만 쓴다.
 // 함께 고른 다른 상품은 정가로 따로 결제한다. 이 코드로 받은 리포트의 후기에는 '체험단 무료 제공'을 꼭 붙인다(표시광고법 추천·보증 심사지침).

@@ -33,7 +33,7 @@ test('결제 페이지: 이메일이 함께 받아 보기보다 위에 있고, �
 });
 test('함께 받아 보기: 손님에게 맞는 순서, 사장님 순서는 같은 점수일 때 그대로', () => {
   assert.ok(html.includes('function coOrder(') && html.includes('const order=coOrder(p,d,others)'));
-  assert.ok(html.includes("CO_TOP=['newyear','romance','reunion','intimate','wealth','career','business','health','lifetime']"));
+  assert.ok(html.includes("CO_TOP=['newyear','romance','reunion','intimate','wealth','lifetime']"));
   assert.ok(html.includes('상대 정보 그대로'));
 });
 test('미리 보기 A/B 와 손님 답 반영', () => {
@@ -56,7 +56,9 @@ test('상품별 공유 페이지와 짧은 주소', () => {
   for (const id of ['newyear','romance','reunion','intimate','wealth','career','business','health','lifetime','taster']) {
     const p = fs.readFileSync(new URL('../public/p/' + id + '/index.html', import.meta.url), 'utf8');
     assert.ok(p.includes('og:image" content="https://unmyeong-saju.com/assets/og/' + id + '.jpg'));
-    assert.ok(p.includes("&go=" + id));
+    // 사장님 2026-12-22: 건강운·직장운·사업운은 팔지 않는다 → 예전 공유 링크는 첫 화면으로
+    if (['career','business','health'].includes(id)) assert.ok(!p.includes("&go=") && p.includes("location.replace('/?from='"));
+    else assert.ok(p.includes("&go=" + id));
     assert.ok(fs.existsSync(new URL('../public/assets/og/' + id + '.jpg', import.meta.url)));
   }
   assert.ok(toml.includes('to = "/p/newyear/?from=dn"') && !/&go=/.test(toml));

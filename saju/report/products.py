@@ -33,6 +33,15 @@ PRODUCTS = [
 ]
 
 
+# 사장님 2026-12-22: 사이트에서 뺀 상품(새로 팔지 않음). 리포트 프로그램은 남겨 두고, 책 끝 추천·링크에서만 뺀다.
+# 무료 분석에서 이 상품들의 운이 나오면 평생총운(6가지 운을 모두 다시 짚는 책)으로 잇는다(사이트 taster 링크와 같다).
+RETIRED = ("career", "business", "health")
+
+
+def live_product(pid: str) -> str:
+    return "lifetime" if pid in RETIRED else pid
+
+
 def discount_percent(p: dict) -> int:
     """화면과 같은 계산: (정가 - 판매가) / 정가, 반올림."""
     return round((p["original"] - p["price"]) / p["original"] * 100)
@@ -159,7 +168,7 @@ def cross_sell(f: dict, current: str = "lifetime", site: str | None = None, firs
               "discount": discount_percent(p),
               # 재구매 링크로 들어가면 서버(discounts.mjs)가 10%를 더 깎는다. 같은 계산(반올림)으로 보여 준다.
               "rebuy_text": f"{round(p['price'] * 0.9):,}원" if coupon else None} for p in PRODUCTS
-             if p["id"] != current and p["id"] not in (f.get("owned") or [])   # 같은 주문에서 함께 산 상품은 다시 권하지 않는다
+             if p["id"] != current and p["id"] not in RETIRED and p["id"] not in (f.get("owned") or [])   # 같은 주문에서 함께 산 상품은 다시 권하지 않는다
              and not (coupled and p["id"] in ("romance", "reunion"))]
     items.sort(key=lambda p: SITE_ORDER.index(p["id"]))
     return items
@@ -170,7 +179,7 @@ def taster_recap(view: dict, current: str, site: str | None = None, coupon: str 
     무료 분석과 같은 계산(saju/taster.py)의 6가지를 다시 짚고, 운마다 그 운을 깊게 다룬 리포트로 잇는다."""
     names = {p["id"]: p["name"].replace("금월선녀의 ", "") for p in PRODUCTS}
     def item(kind: str, n: int, a: dict) -> dict:
-        pid = a["product"]
+        pid = live_product(a["product"])
         from ..taster import situation_note
         note = situation_note(a["id"], answers)   # 결제 전 화면 카드와 같은 '지금 상황' 한 줄
         return {"kind": kind, "rank": n, "title": a["title"], "score": a["score"], "text": a["text"] + (" " + note if note else ""), "hook": a["hook"], "product": pid,
