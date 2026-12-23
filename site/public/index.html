@@ -1367,6 +1367,7 @@ html,body,#app,.shell,.flow,.sales,.light,.report-shell { background-color:#000;
 .cw-phones{position:relative;height:400px;margin:18px auto 6px;max-width:340px;pointer-events:none}
 .cw-phone{position:absolute;top:40px;width:146px;height:300px;padding:6px;border-radius:24px;background:#1a1a1a;box-shadow:0 10px 26px #0005}
 .cw-phone-l{left:0;transform:rotate(-8deg)}.cw-phone-r{right:0;transform:rotate(8deg)}
+.cw-result .cw-point{overflow-x:clip}
 .cw-phone-m{left:50%;top:0;width:172px;height:360px;margin-left:-86px;z-index:2;border-radius:28px}
 .cw-phone-in{position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px;background:#fff}
 .cw-phone-m .cw-phone-in{border-radius:22px}
@@ -2067,6 +2068,7 @@ html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body 
 @media (max-height:700px){.cw-cover-bg{object-position:50% 78%}.cw-cover-title{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 63px)}}
 /* 2026-12-24 사장님: POINT 3 그림 밑 검은 띠 없앰 */
 .cw-result .cw-p3{padding-bottom:0!important}
+.cw-slot .cw-fade{position:absolute;left:0;right:0;bottom:-1px;pointer-events:none}
 </style>
 
 </head><body><a class="skip" href="#main">본문으로 이동</a><div id="app"></div><div id="overlay"></div><div id="toast" role="status" aria-live="polite"></div><script type="module">
@@ -8249,16 +8251,21 @@ var CW_ILJU=['갑자','을축','병인','정묘','무진','기사','경오','신
 var cwNm='';const cwWhen=c=>/월$/.test(c.label)?c.label:c.label+'년',cwYrLine=(c,l)=>{const t=String(l).replace(c.label+'년 ','').replace('{name} 님을 도와주는','나를 도와주는').replace(/\{name\}/g,cwNm);return ['reunion','intimate'].includes(cwPid)?t.replace(/ (\S+)$/,'\u00a0$1').replace(/\)(?=\S)/g,')\u2060').replace(/(\S)\(/g,'$1\u2060('):t},CW_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',cwRes=n=>{const m=cwPid==='wealth'?n:(CW_IMGS[cwPid]||{})[n];return m?'assets/cw/res/'+m+'.webp?v=1225':CW_BLANK};
 // 상품별 말풍선 자리(그림마다 얼굴 위치가 달라서, 눈·코·입을 가리지 않게)
 // 2026-12-24 사장님: 빈 여백 줄이기. 그림 파일은 그대로 두고 위·아래 빈 부분만 화면에서 잘라 보인다([위 비율, 아래 비율]). 말풍선 자리는 cwSlot이 잘린 만큼 다시 계산
-var CW_TRIM={wealth:{13:[.0546,0],24:[0,.100],28:[.063,0]},romance:{13:[.0546,0],20:[0,.228],24:[0,.219],28:[.014,0]},reunion:{13:[.0546,0],20:[0,.141],24:[0,.216],28:[.044,0]},intimate:{13:[.0546,0],24:[0,.05],28:[.184,0]},newyear:{13:[.0546,0],15:[0,.086],24:[0,.112]},lifetime:{13:[.0546,0],28:[.216,0]}};
+var CW_TRIM={wealth:{13:[.0546,0],24:[0,.011],28:[.064,0]},romance:{13:[.0546,0],20:[0,.226],24:[0,.223],28:[.003,0]},reunion:{13:[.0546,0],20:[0,.175],24:[0,.22],28:[.038,0]},intimate:{13:[.0546,0],24:[0,.07],28:[.172,0]},newyear:{13:[.0546,0],15:[0,.086],24:[0,.149],28:[.041,0]},lifetime:{13:[.0546,0],20:[0,.215],28:[.21,0]}};
+/* 사장님 2026-12-24: 그림 아래 빈 곳이 상품마다 같도록, 빈 바닥이 없는 그림은 그림을 그대로 두고 아래를 바탕색으로 띄운다(px, 폭 390 기준 실제 px). */
+var CW_GAP={wealth:{20:42},newyear:{20:31},lifetime:{24:34}};
+/* 잘라 낸 그림 끝이 칼로 자른 듯 보이지 않게 아래를 바탕색으로 부드럽게 잇는다: [색, 높이%] */
+var CW_FADE={wealth:{24:['#1b1816',12]},romance:{20:['#14040a',12],24:['#14040a',12]},reunion:{20:['#100512',12],24:['#100512',12]},intimate:{24:['#13060a',12]},newyear:{15:['#ffffff',22],24:['#160505',12]},lifetime:{20:['#0c0a1a',12]}};
 // 07번 그림을 다시 묶어(첫 칸 폭 꽉 채움, 둘째·셋째 칸 사이 흰 띠 줄임) 상품마다 높이가 다르다
-var CW_SLOTH={wealth:{7:1525.3},romance:{7:1551.0},reunion:{7:1556.7},intimate:{7:1498.0},newyear:{7:1568.3},lifetime:{7:1568.3}};
+var CW_SLOTH={wealth:{7:1582.3},romance:{7:1608.0},reunion:{7:1613.7},intimate:{7:1555.0},newyear:{7:1625.3},lifetime:{7:1625.3}};
 var CW_MOON={wealth:[49.6,39.6,94],romance:[49,35,80],reunion:[49.4,40.5,95],intimate:[49.6,42,98],newyear:[50,39,96],lifetime:[49.5,41.6,92]};/* 22번 보름달: 달 중심(가로%,세로%)·지름(가로%) — 글 묶음을 달 정중앙에 */
-var CW_BPOS={wealth:{7:[[23.43,4],[68.59,24]],30:[[1,46],[78,6]]},romance:{7:[[23.04,4],[69.11,24]],13:[[6.87,8],[41,1],[70,37]]},reunion:{13:[[6.87,8],[38,2],[64,1]],7:[[22.96,4],[66.5,24]],17:[[5,3],[18,46]]},newyear:{13:[[6.87,8],[66,2],[78,26]],7:[[22.79,4],[66.75,24]]},intimate:{13:[[6.87,8],[41,2],[70,40]],30:[[4,30],[80.5,6]],7:[[23.86,4],[65.19,24]],17:[[5,3],[18,46]]},lifetime:{13:[[6.87,8],[38,2],[69,3]],7:[[22.79,4],[66.75,24]]}};
+var CW_BPOS={wealth:{7:[[26.19,4],[69.72,24]],30:[[1,46],[78,6]]},romance:{7:[[25.77,4],[70.20,24]],13:[[6.87,8],[41,1],[70,37]]},reunion:{13:[[6.87,8],[38,2],[64,1]],7:[[25.68,4],[67.68,24]],17:[[5,3],[18,46]]},newyear:{13:[[6.87,8],[66,2],[78,26]],7:[[25.50,4],[67.92,24]]},intimate:{13:[[6.87,8],[41,2],[70,40]],30:[[4,30],[80.5,6]],7:[[26.65,4],[66.47,24]],17:[[5,3],[18,46]]},lifetime:{13:[[6.87,8],[38,2],[69,3]],7:[[25.50,4],[67.92,24]]}};
 /* 24번 고리 글자: 그림마다 고리 자리가 달라서 상품별 중심·반지름(%)으로 놓는다(재물사주는 처음 자리 그대로) */const CW_RING={romance:[49.1,36.7,40.3,27.4],reunion:[49.2,30.5,40.4,27.4],newyear:[49.6,31.4,42,27.6],intimate:[49.0,36.0,39.1,26.0],lifetime:[49,43,44,17]},CW_12N=['절','태','양','장생','목욕','관대','건록','제왕','쇠','병','사','묘'];const cwRing=v=>{const g=CW_RING[cwPid];if(cwPid==='newyear'&&g&&v)return '<div class="cw-12">'+v.map.cells.map((c,k)=>{const r=k*Math.PI/6;return `<i class="${c.good.length?'g':c.bad.length?'b':''}" style="left:${(g[0]+g[2]*Math.sin(r)).toFixed(1)}%;top:${(g[1]-g[3]*Math.cos(r)).toFixed(1)}%">${esc(c.label)}</i>`}).join('')+'</div>';   /* 신년운세: 고리 글자 = 2027년 1월~12월(좋은 달 초록, 조심할 달 빨강, 지도와 같은 표시) */if(!g)return '<div class="cw-12"><i style="left:48.0%;top:18.4%">절</i><i style="left:68.5%;top:22.2%">태</i><i style="left:83.5%;top:32.4%">양</i><i style="left:89.0%;top:46.3%">장생</i><i style="left:83.5%;top:60.2%">목욕</i><i style="left:68.5%;top:70.3%">관대</i><i style="left:48.0%;top:74.1%">건록</i><i style="left:27.5%;top:70.3%">제왕</i><i style="left:12.5%;top:60.2%">쇠</i><i style="left:7.0%;top:46.3%">병</i><i style="left:12.5%;top:32.4%">사</i><i style="left:27.5%;top:22.2%">묘</i></div>';return '<div class="cw-12">'+CW_12N.map((t,k)=>{const r=k*Math.PI/6;return `<i style="left:${(g[0]+g[2]*Math.sin(r)).toFixed(1)}%;top:${(g[1]-g[3]*Math.cos(r)).toFixed(1)}%">${t}</i>`}).join('')+'</div>'};
 const cwSlot=(n,w,h,label,bubbles='',src)=>{const bp=(CW_BPOS[cwPid]||{})[n];if(bp){let k=0;bubbles=bubbles.replace(/top:[\d.]+%;left:[\d.]+%/g,m=>bp[k]?`top:${bp[k][0]}%;left:${bp[k++][1]}%`:(k++,m))}const f=src||(CW_IMG[n]&&'assets/cw/res/'+CW_IMG[n]+'.webp?v=1225');
  h=((CW_SLOTH[cwPid]||{})[n])||h;const tr=(CW_TRIM[cwPid]||{})[n];let ist='';
  if(tr&&f){const[t,b]=tr,k=1-t-b;h=+(h*k).toFixed(1);ist=` style="top:${(-t/k*100).toFixed(3)}%;bottom:auto;height:${(100/k).toFixed(3)}%"`;bubbles=bubbles.replace(/top:([\d.]+)%/g,(m,v)=>`top:${((v/100-t)/k*100).toFixed(2)}%`)}
- return f?`<div class="cw-slot cw-img" style="aspect-ratio:${w}/${h}" data-slot="${n}"><img src="${f}" alt="" loading="lazy" decoding="async"${ist}>${bubbles}</div>`:cwSlot0(n,w,h,label,bubbles)};
+ const gp=(CW_GAP[cwPid]||{})[n],fd=(CW_FADE[cwPid]||{})[n];
+ return f?`<div class="cw-slot cw-img" style="aspect-ratio:${w}/${h}${gp?`;margin-bottom:${gp}px`:''}" data-slot="${n}"><img src="${f}" alt="" loading="lazy" decoding="async"${ist}>${fd?`<i class="cw-fade" style="height:${fd[1]}%;background:linear-gradient(to bottom,${fd[0]}00,${fd[0]})"></i>`:''}${bubbles}</div>`:cwSlot0(n,w,h,label,bubbles)};
 const cwSlot0=(n,w,h,label,bubbles='')=>`<div class="cw-slot" style="aspect-ratio:${w}/${h}" data-slot="${n}"><span class="cw-slot-tag">그림 ${n} · ${w}×${h}${label?' · '+esc(label):''}</span>${bubbles}</div>`;
 const cwB=(top,left,text,cls='')=>`<p class="cw-bubble ${cls}" style="top:${top}%;left:${left}%">${text}</p>`;
 const cwSd=(n,h,text,side='left')=>`<div class="cw-sd cw-sd-${side}">${cwSlot(n,375,h,'꼬마 금월선녀')}<p class="cw-bubble cw-sd-bubble">${text}</p></div>`;
