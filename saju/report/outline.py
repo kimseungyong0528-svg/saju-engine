@@ -296,10 +296,12 @@ def build_outline(f: dict) -> list[dict]:
 
     # 13. 질문 (99~102쪽)
     q = f["order"]["question"]
+    fo = f["order"].get("focus") or ""   # 청월식 화면(2026-12-23): 가장 궁금한 것
+    fo_txt = f" 고객이 가장 궁금하다고 고른 것은 '{fo}'예요. 이 부분을 가장 자세히 다뤄 주세요." if fo else ""
     section("13", [
         page("s13_answer", "지금 내게 가장 필요한 답", span=2, opener=True, figure="question",
              slot=_slot("s13_answer", (f"고객 질문: \"{q}\". 사주 근거를 들어 솔직하고 구체적으로 답해 주세요." if q else
-                                       f"고객이 고른 요즘 일상({f['order']['daily'] or '알 수 없음'})과 연애·결혼 상태({f['order'].get('relationship') or '알 수 없음'})에 맞춰, 지금 이 사람에게 가장 필요한 답을 사주 근거와 함께 솔직하고 구체적으로 써 주세요."), FULL * 2 - 200)),
+                                       f"고객이 고른 요즘 일상({f['order']['daily'] or '알 수 없음'})과 연애·결혼 상태({f['order'].get('relationship') or '알 수 없음'})에 맞춰, 지금 이 사람에게 가장 필요한 답을 사주 근거와 함께 솔직하고 구체적으로 써 주세요.") + fo_txt, FULL * 2 - 200)),
         page("s13_decide", "중요한 결정(이사·이직·결혼·창업)하기 좋은 시기",
              slot=_slot("s13_decide", "이사, 이직, 결혼, 창업 각각에 좋은 시기(연도)를 근거와 함께 써 주세요.")),
         page("s13_careful", "조심해야 할 시기", slot=_slot("s13_careful", "조심해야 할 시기와 그때 할 일을 써 주세요.")),
