@@ -314,7 +314,7 @@ def build_facts(result: dict, order: OrderInfo | None = None) -> dict:
         },
         "order": {"date": order.order_date.isoformat(), "reveal_start": order.reveal_start, "year": order.order_date.year,
                   "question": order.question.strip(), "daily": order.daily,
-                  "relationship": order.relationship, "gift": order.gift},
+                  "relationship": order.relationship, "focus": order.focus, "gift": order.gift},
         "uncertainties": [u["message"] for u in result["uncertainties"]] + result["warnings"],
         "variant_count": result["variant_count"],
         "variants": [v["key"] for v in result["variants"]],
