@@ -2046,8 +2046,8 @@ img[src^="data:image/gif"].cw-sdx-c,.cw-face img[src^="data:image/gif"]{backgrou
 .cw-slot.cw-img .cw-bubble{font-size:4.62cqw;padding:1.11em 1.44em}
 .cw-sdx-b{width:auto;height:auto;transform:translate(-50%,-50%);white-space:nowrap;font-size:4.8cqw;line-height:1.4;padding:1.15em 2.1em;z-index:1}
 .cw-frame-t{font-size:6.1cqw;line-height:1.55}
-.cw-moon{font-size:5.5cqw}.cw-moon b{font-size:5.8cqw}.cw-moon strong{font-size:6.8cqw}
-html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body .cw-result .cw-card.cw-chart tbody th,html body .cw-result .cw-card.cw-chart tbody th small,html body .cw-result .cw-card.cw-chart td b{white-space:nowrap;letter-spacing:-.05em}@media (max-width:400px){html body .cw-result .cw-card.cw-chart{padding-left:6px;padding-right:6px}}
+.cw-slot .cw-moon{inset:auto;bottom:auto;transform:translate(-50%,-50%)}.cw-moon b{font-size:1.05em}.cw-moon strong{font-size:1.24em}
+html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body .cw-result .cw-card.cw-chart tbody th,html body .cw-result .cw-card.cw-chart tbody th small,html body .cw-result .cw-card.cw-chart td b{white-space:nowrap;letter-spacing:-.05em}@media (max-width:400px){html body .cw-result .cw-card.cw-chart{padding-left:4px;padding-right:4px}html body .cw-result .cw-card.cw-chart thead th:first-child{width:23%}html body .cw-result .cw-card.cw-chart td b{letter-spacing:-.1em}}
 .cw-result .cw-face p{font-size:min(16px,4.2vw);padding-left:min(16px,3.6vw);padding-right:min(16px,3.6vw)}.cw-circles div:first-child b{font-size:28px}.cw-circles div:first-child small{font-size:15px}.cw-result[data-product="lifetime"] .cw-circles div:first-child b{font-size:26px!important}
 </style>
 
@@ -8227,7 +8227,8 @@ var CW_ILJU=['갑자','을축','병인','정묘','무진','기사','경오','신
 // 해마다 붙는 한 줄에 해가 두 번 나오지 않게: '2027년, 사주로 본 2027년 전체 운이…' → '2027년, 사주로 본 전체 운이…' (리포트 글은 그대로)
 var cwNm='';const cwWhen=c=>/월$/.test(c.label)?c.label:c.label+'년',cwYrLine=(c,l)=>{const t=String(l).replace(c.label+'년 ','').replace('{name} 님을 도와주는','나를 도와주는').replace(/\{name\}/g,cwNm);return ['reunion','intimate'].includes(cwPid)?t.replace(/ (\S+)$/,'\u00a0$1').replace(/\)(?=\S)/g,')\u2060').replace(/(\S)\(/g,'$1\u2060('):t},CW_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',cwRes=n=>{const m=cwPid==='wealth'?n:(CW_IMGS[cwPid]||{})[n];return m?'assets/cw/res/'+m+'.webp':CW_BLANK};
 // 상품별 말풍선 자리(그림마다 얼굴 위치가 달라서, 눈·코·입을 가리지 않게)
-var CW_BPOS={romance:{13:[[4.6,8],[33,4],[40.5,36]]},reunion:{13:[[4.6,8],[38,2],[64,1]],7:[[22.9,4],[66.8,24]],17:[[5,3],[18,46]]},newyear:{13:[[4.6,8],[66,2],[78,26]],7:[[22.9,4],[66.8,24]]},intimate:{13:[[4.6,8],[41,2],[70,40]],7:[[22.9,4],[66.8,24]],17:[[5,3],[18,46]]},lifetime:{13:[[4.6,8],[38,2],[60,4]],7:[[22.9,4],[66.8,24]]}};
+var CW_MOON={wealth:[49.6,39.6,94],romance:[49,35,80],reunion:[49.4,40.5,95],intimate:[49.6,42,98],newyear:[50,39,96],lifetime:[49.5,41.6,92]};/* 22번 보름달: 달 중심(가로%,세로%)·지름(가로%) — 글 묶음을 달 정중앙에 */
+var CW_BPOS={romance:{13:[[4.6,8],[33,4],[40.5,36]]},reunion:{13:[[4.6,8],[38,2],[64,1]],7:[[22.9,4],[66.8,24]],17:[[5,3],[18,46]]},newyear:{13:[[4.6,8],[66,2],[78,26]],7:[[22.9,4],[66.8,24]]},intimate:{13:[[4.6,8],[41,2],[70,40]],7:[[22.9,4],[66.8,24]],17:[[5,3],[18,46]]},lifetime:{13:[[4.6,8],[38,2],[69,3]],7:[[22.9,4],[66.8,24]]}};
 /* 24번 고리 글자: 그림마다 고리 자리가 달라서 상품별 중심·반지름(%)으로 놓는다(재물사주는 처음 자리 그대로) */const CW_RING={romance:[49.1,36.7,40.3,27.4],reunion:[49.2,30.5,40.4,27.4],newyear:[49.6,31.4,42,27.6],intimate:[49.0,36.0,39.1,26.0],lifetime:[49,43,44,17]},CW_12N=['절','태','양','장생','목욕','관대','건록','제왕','쇠','병','사','묘'];const cwRing=v=>{const g=CW_RING[cwPid];if(cwPid==='newyear'&&g&&v)return '<div class="cw-12">'+v.map.cells.map((c,k)=>{const r=k*Math.PI/6;return `<i class="${c.good.length?'g':c.bad.length?'b':''}" style="left:${(g[0]+g[2]*Math.sin(r)).toFixed(1)}%;top:${(g[1]-g[3]*Math.cos(r)).toFixed(1)}%">${esc(c.label)}</i>`}).join('')+'</div>';   /* 신년운세: 고리 글자 = 2027년 1월~12월(좋은 달 초록, 조심할 달 빨강, 지도와 같은 표시) */if(!g)return '<div class="cw-12"><i style="left:48.0%;top:18.4%">절</i><i style="left:68.5%;top:22.2%">태</i><i style="left:83.5%;top:32.4%">양</i><i style="left:89.0%;top:46.3%">장생</i><i style="left:83.5%;top:60.2%">목욕</i><i style="left:68.5%;top:70.3%">관대</i><i style="left:48.0%;top:74.1%">건록</i><i style="left:27.5%;top:70.3%">제왕</i><i style="left:12.5%;top:60.2%">쇠</i><i style="left:7.0%;top:46.3%">병</i><i style="left:12.5%;top:32.4%">사</i><i style="left:27.5%;top:22.2%">묘</i></div>';return '<div class="cw-12">'+CW_12N.map((t,k)=>{const r=k*Math.PI/6;return `<i style="left:${(g[0]+g[2]*Math.sin(r)).toFixed(1)}%;top:${(g[1]-g[3]*Math.cos(r)).toFixed(1)}%">${t}</i>`}).join('')+'</div>'};
 const cwSlot=(n,w,h,label,bubbles='',src)=>{const bp=(CW_BPOS[cwPid]||{})[n];if(bp){let k=0;bubbles=bubbles.replace(/top:[\d.]+%;left:[\d.]+%/g,m=>bp[k]?`top:${bp[k][0]}%;left:${bp[k++][1]}%`:(k++,m))}const f=src||(CW_IMG[n]&&'assets/cw/res/'+CW_IMG[n]+'.webp');return f?`<div class="cw-slot cw-img" style="aspect-ratio:${w}/${h}" data-slot="${n}"><img src="${f}" alt="" loading="lazy" decoding="async">${bubbles}</div>`:cwSlot0(n,w,h,label,bubbles)};
 const cwSlot0=(n,w,h,label,bubbles='')=>`<div class="cw-slot" style="aspect-ratio:${w}/${h}" data-slot="${n}"><span class="cw-slot-tag">그림 ${n} · ${w}×${h}${label?' · '+esc(label):''}</span>${bubbles}</div>`;
@@ -8312,12 +8313,12 @@ function cwPage(p,i){
  ${cwSlot(8,375,1064,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3.2,5,`${n}님과 제가 운명적으로 만나`)+cwB(40.2,24,`${n}님의 ${T.flow}을<br>같이 풀어보게 되었네요.`)+cwB(53.5,3,`우선 ${n}님의 ${cwJ(T.nm,'을','를')}<br>쉽게 설명해 드릴게요.`))}
  <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:39%;top:58%">각 글자의 뜻은 하나하나<br>쉽고 자세하게<br>풀어드릴 거예요.</p><img class="cw-sdx-c" src="${cwRes('sd1')}" alt="" style="left:40%;top:0;width:24%"></div>
  ${cwChart(v)}
- <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="11"><p class="cw-sdx-b" style="left:68%;top:61%">${T.dw}<br>대운!</p><img class="cw-sdx-c" src="${cwRes('sd2')}" alt="" style="left:44%;top:2%;width:22%"></div>
+ <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="11"><p class="cw-sdx-b" style="left:66%;top:52%">${T.dw.replace(/^(\S+) /,'$1<br>')} 대운!</p><img class="cw-sdx-c" src="${cwRes('sd2')}" alt="" style="left:44%;top:2%;width:22%"></div>
  ${cwDaewoon(v)}
  <div class="cw-sdx" style="aspect-ratio:375/465" data-slot="12"><p class="cw-sdx-b" style="left:40%;top:25%;padding-top:1.45em;padding-bottom:1.45em">${T.sd12a}<br>놓치지 않고 모두<br>잡아가실 수 있도록<br>준비해 뒀어요</p><p class="cw-sdx-b" style="left:63%;top:76%">내 오행에 맞는<br>${T.sd12b}<br>전부 알려드릴게요!</p><img class="cw-sdx-c" src="${cwRes('sd3')}" alt="" style="left:68%;top:33%;width:26%"></div>
  ${cwElements(v)}
  ${['reunion','intimate'].includes(v.pid)?cwRePartner(v,n):''}
- ${cwSlot(13,375,933,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:4.6%;left:8%">어디 보자…</span>`+cwB(42.0,5,'조금 특별한 내용들이<br>보이네요,')+cwB(51,30,`${n}님의 사주에는<br>이런 ${T.un}이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">${T.un}에서는<br>${n}님에게<br>${T.frame.replace(/ (\S+ \S+)$/,'<br>$1')}</p>`,cwPid==='wealth'?'assets/cw/res/w13-3.webp':null)}
+ ${cwSlot(13,375,933,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:4.6%;left:8%">어디 보자…</span>`+cwB(42.0,5,'조금 특별한<br>내용들이 보이네요,')+cwB(51,30,`${n}님의 사주에는<br>이런 ${T.un}이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">${T.un}에서는<br>${n}님에게<br>${T.frame.replace(/ (\S+ \S+)$/,'<br>$1')}</p>`,cwPid==='wealth'?'assets/cw/res/w13-3.webp':null)}
  ${v.pid==='reunion'?cwReJob(v,n):v.pid==='intimate'?cwImJob(v,n):v.pid==='newyear'?cwNyJob(v,n):v.pid==='lifetime'?cwLtJob(v,n):`<section class="cw-card cw-job"><h3>${n}님${T.jobH}</h3>${cwSlot(14,281,425,'금화·장부 든 금월선녀(흐리게)')}
   <dl><dt>${T.dl[0]}</dt><dd><span>${esc(v.money)}</span></dd><dt>${T.dl[1]}</dt><dd><span class="cw-blur">숨겨진 ${T.dl[1]}</span><span class="cw-blur">두 번째</span></dd><dt>특징</dt><dd><span>${esc(v.risk)} ${T.riskW}</span><span class="cw-blur">또 하나</span></dd><dt>주의할 점</dt><dd><span class="cw-blur">조심할 습관</span></dd></dl></section>`}
  <div class="cw-frame"><p>${n}님이 앞으로<br>${T.frame2}</p></div>
@@ -8327,13 +8328,13 @@ function cwPage(p,i){
  ${cwSlot(17,375,630,'윙크하며 손가락',cwB(64,3,`아직 못다 한<br>${n}님의 ${T.story} 이야기가<br>정말 많으니,`)+cwB(81,48,'지금부터<br>기대하셔도 좋아요!'))}
  <section class="cw-dark cw-offer" id="cw-offer"><p class="cw-eye">사주 1만 개를 만세력과 대조해 검증한</p><h2 class="cw-brush"><small>금월선녀</small>${T.nm}</h2>
   <div class="cw-offer-card"><span class="cw-badge">2027<br>최신</span><h3>${T.nm} 전체 풀이</h3><div class="cw-offer-body"><ul>${(EXTRA_DATA.toc[p.id]||[]).map(t=>`<li>${T.keepEnd?esc(t[1]).replace(/ (\S+)$/,'\u00a0$1'):esc(t[1])}</li>`).join('')}</ul>${cwSlot(18,150,300,'전신')}</div>${price}</div></section>
- ${cwSlot('19a',375,628,'볼에 손, 고민 묻기',cwB(0.8,52,'아직<br>고민되시죠?')+cwB(79.5,6,`왜 제 ${T.nm} 풀이를 봐야 하는지,<br><b>딱 30초만</b> 설명드릴게요`))}
+ ${cwSlot('19a',375,628,'볼에 손, 고민 묻기',cwB(0.8,44,'아직 고민되시죠?')+cwB(79.5,6,`왜 제 ${T.nm} 풀이를 봐야 하는지,<br><b>딱 30초만</b> 설명드릴게요`))}
  <section class="cw-dark cw-laurels">${[['만세력과 1만 번 대조해','한 번도 틀리지 않은 정확한 계산'],['절기 2,664개를 30초 오차 안으로 맞춘',`${n}님만의 유일한 풀이`],['공식 자료 4곳으로 계산한','확실한 설명 풀이']].map(([a,b])=>`<div class="cw-laurel"><small>${a}</small><b>${b}</b></div>`).join('')}</section>
- <section class="cw-dark cw-vague"><h2>지금까지 본 <em>사주풀이</em>,<br>만족하셨나요?</h2><p>큰맘 먹고 본 풀이의 결과는..</p>
+ <section class="cw-dark cw-vague"><h2>지금까지<br>본 <em>사주풀이</em>, 만족하셨나요?</h2><p>큰맘 먹고 본 풀이의 결과는..</p>
   <div class="cw-vague-cards">${T.vague.map(t=>`<span>${t}</span>`).join('')}</div>
-  ${cwSlot(20,375,526,'턱에 손 대고 갸웃',cwB(8.4,3,'이런 걸 돈 받고<br>알려준다고..?')+cwB(55.3,50,'너무 뻔하잖아.<br>돈 아깝게..'))}
+  ${cwSlot(20,375,526,'턱에 손 대고 갸웃',cwB(8.4,3,'이런 걸<br>돈 받고 알려준다고..?')+cwB(55.3,50,'너무 뻔하잖아.<br>돈 아깝게..'))}
   <p class="cw-emph">누구에게나 해당되는<br><mark>두루뭉술한 풀이뿐</mark></p><p class="cw-but">그러나,</p>${cwSlot(21,375,250,'붓 든 손')}
-  ${cwSlot(22,375,445,'큰 보름달',`<p class="cw-moon"><span>해와 달까지<br>선명하게 짚어내는<br><b>금월선녀</b>는<br>지금까지의 평범한 결과와는<br><strong>100% 다릅니다</strong></span></p>`)}</section>
+  ${cwSlot(22,375,445,'큰 보름달',`<p class="cw-moon" style="${(m=>`left:${m[0]}%;top:${m[1]}%;width:${m[2]*.9}%;font-size:${(5.5*m[2]/95).toFixed(2)}cqw`)(CW_MOON[cwPid]||[50,40,95])}"><span>해와 달까지<br>선명하게 짚어내는<br><b>금월선녀</b>는<br>지금까지의 평범한 결과와는<br><strong>100% 다릅니다</strong></span></p>`)}</section>
  <section class="cw-dark cw-these"><h2>이런 ${T.nm},<br>아마 처음 보실 거예요</h2>
   <div class="cw-box"><p>${T.box[0]}</p>${cwMapStrip(v)}</div>
   <div class="cw-box"><p>${T.box[1]}</p><div class="cw-wcard"><h4>${n}님의 ${T.un}</h4><ol>${v.map.cells.filter(c=>c.good.length||c.bad.length).slice(0,6).map((c,k)=>`<li class="${k>1?'cw-blur':''}">${cwWhen(c)}, ${esc(cwYrLine(c,v.R.MARKS[cwMk(c.good.length?c.good:c.bad)].line))}</li>`).join('')}</ol></div></div>
@@ -8352,11 +8353,11 @@ function cwPage(p,i){
   <div class="cw-tocbox"><div class="cw-tochead"><span class="cw-pill">금월선녀 ${T.nm}</span><h3>전체 목차 살펴보기</h3></div>${cwToc(v,false)}</div></section>
  <section class="cw-dark cw-why"><h2>대부분 이런 고민으로<br>금월선녀를 찾아와요</h2>${T.why.map((t,k)=>`<p class="cw-chat ${k%2?'r':''}">${t}</p>`).join('')}
   <p class="cw-gut">${T.gut}<br><b>누군가는 감으로 정하지만</b></p><div class="cw-bulb">💡</div><p class="cw-band">누군가는 때를 알고 움직입니다.</p></section>
- ${cwSlot(30,375,590,'만년필 든 상반신',cwB(5,60,`당신이 가진<br>${T.un}을`,'cw-round')+cwB(78,6,'남김없이 사용할 수 있도록<br>도와드릴게요.','cw-round'))}
- <p class="cw-booktitle cw-booktitle-out">나만의 사주로 쓴<br><b>한 권의 책</b></p>${cwSlot(31,375,470,'머리에 손 얹고 웃는 상반신',cwB(40,4,'기대하셔도<br>좋아요!','cw-round'))}
+ ${cwSlot(30,375,590,'만년필 든 상반신',cwB(4,30,`당신이 가진 ${T.un}을`,'cw-round')+cwB(78,6,'남김없이<br>사용할 수 있도록 도와드릴게요.','cw-round'))}
+ <p class="cw-booktitle cw-booktitle-out">나만의 사주로 쓴<br><b>한 권의 책</b></p>${cwSlot(31,375,470,'머리에 손 얹고 웃는 상반신',cwB(40,4,'기대하셔도 좋아요!','cw-round'))}
  <section class="cw-light cw-rec"><h2>이런 분들에게 <b>추천합니다!</b></h2><ul>${T.rec.map(t=>`<li>${t}</li>`).join('')}</ul></section>
  ${cwSlot(32,335,490,'밤 호숫가 테라스, 손 모은 금월선녀')}
- <section class="cw-light cw-letter"><h2>“안녕하세요,<br>금월선녀입니다”</h2>
+ <section class="cw-light cw-letter"><h2>“안녕하세요, 금월선녀입니다”</h2>
   <p>'사주는 왜 볼 때마다 다를까?'</p><p>많은 분이 같은 생일을 넣고도 곳마다 다른 사주를 받아요. 이유는 대부분 하나예요. 태어난 시각을 절기에 정확히 맞추지 않으면, 같은 생일도 다른 여덟 글자가 나와요.</p>
   <p>그래서 저는 계산부터 바로 세웠어요. 공식 자료 4곳으로 계산하고, 만세력과 1만 번을 하나씩 맞춰 보며 한 글자도 틀리지 않을 때까지 고쳤어요.</p>
   <p>${T.letter}</p>
