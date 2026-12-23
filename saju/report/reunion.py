@@ -1,7 +1,7 @@
 """재회사주 리포트(50쪽 이상): 두 사람 사주 비교, 재회 신호, 연락 시기.
 
 목차 원본: /mnt/project-files/plan/reunion-report-toc.md (2026-10-11, 인터뷰 주제 20가지 반영)
-사이트 입력: 내 정보, 그 사람 정보(필수), 헤어진 기간(breakup), 있었던 일(question).
+사이트 입력: 내 정보, 그 사람 정보(필수), 헤어진 기간(breakup), 가장 궁금한 것(focus, 2026-12-23 청월식 화면), 있었던 일(question).
 """
 
 from __future__ import annotations
@@ -133,6 +133,7 @@ def build(f: dict, result: dict, answers: dict, partner: dict | None) -> dict:
     data = {
         "screen_score": screen,
         "breakup": _STATUS.get(answers.get("breakup", ""), answers.get("breakup", "")),
+        "focus": answers.get("focus", "") or "",   # 청월식 화면(2026-12-23): 가장 궁금한 것
         "solo": solo, "partner_name": (f.get("partner_name") or "그 사람") if solo else (o["person"]["name"] or "그 사람"),
         "compare": cmp, "pair_score": None if solo else pair_score(T.fourpillars(result), T.fourpillars(partner)),   # 결제 전 화면의 '두 사람 궁합 점수'와 같다
         "level": level, "approach": approach,
@@ -310,7 +311,7 @@ def build_outline(f: dict) -> list[dict]:
           slot=S("rn11_q", (f"고객이 남긴 이야기: \"{q}\". 두 사람 사주 근거를 들어 솔직하고 구체적으로 답해 주세요." if q else
                              "질문이 없으니, 재회를 고민하는 사람이 가장 궁금해할 '그 사람이 다시 연락할까'에 답해 주세요."), FULL - 200)),
         P("rn11_more", "함께 생각해 볼 것",
-          slot=S("rn11_more", "질문과 이어지는 고민 2~3가지를 묻고 답해 주세요.", FULL, "qa")),
+          slot=S("rn11_more", "질문과 이어지는 고민 2~3가지를 묻고 답해 주세요." + (f" 고객이 가장 궁금하다고 고른 것은 '{t['focus']}'예요. 이 고민을 꼭 포함해 가장 자세히 답해 주세요." if t.get("focus") else ""), FULL, "qa")),
     ])
     section("12", [
         P("rn12_key", "재회 사주 핵심 정리", opener=True,
@@ -501,7 +502,7 @@ def _solo_outline(f: dict) -> list[dict]:
           slot=S("rn11_q", (f"고객이 남긴 이야기: \"{q}\". 내 사주 근거를 들어 솔직하고 구체적으로 답해 주세요." if q else
                              "질문이 없으니, 재회를 고민하는 사람이 가장 궁금해할 '그 사람이 다시 연락할까'에 내 운의 흐름으로 답해 주세요. 그 사람의 마음은 단정하지 않습니다."), FULL - 200)),
         P("rn11_more", "함께 생각해 볼 것",
-          slot=S("rn11_more", "질문과 이어지는 고민 2~3가지를 묻고 답해 주세요.", FULL, "qa")),
+          slot=S("rn11_more", "질문과 이어지는 고민 2~3가지를 묻고 답해 주세요." + (f" 고객이 가장 궁금하다고 고른 것은 '{t['focus']}'예요. 이 고민을 꼭 포함해 가장 자세히 답해 주세요." if t.get("focus") else ""), FULL, "qa")),
     ])
     section("12", [
         P("rn12_key", "재회 사주 핵심 정리", opener=True,

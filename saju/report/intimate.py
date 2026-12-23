@@ -1,7 +1,7 @@
 """연인궁합 리포트(50쪽 이상): 두 사람 사주 비교, 끌림과 부딪힘, 관계의 흐름, 결혼.
 
 목차 원본: /mnt/project-files/plan/intimate-report-toc.md (2026-10-11, 인터뷰 주제 20가지 반영)
-사이트 입력: 관계 상태(status), 알고 지낸 기간(duration, 필수), 내 정보, 그 사람 정보, 질문.
+사이트 입력: 관계 상태(status), 알고 지낸 기간(duration, 필수), 가장 궁금한 것(focus, 2026-12-23 청월식 화면), 내 정보, 그 사람 정보, 질문.
 """
 
 from __future__ import annotations
@@ -92,6 +92,7 @@ def build(f: dict, result: dict, answers: dict, partner: dict) -> dict:
         "screen_score": screen,
         "status": _STATUS.get(answers.get("status", ""), answers.get("status", "")),
         "duration": answers.get("duration", ""),
+        "focus": answers.get("focus", "") or "",   # 청월식 화면(2026-12-23): 가장 궁금한 것
         "compare": cmp, "score": pair_score(T.fourpillars(result), T.fourpillars(partner)),   # 결제 전 화면의 '두 사람 궁합 점수'와 같다
         "best_years": T.best(years, 12, lambda y: y["year"]),
         "best_months": T.best(months, 3, T.ym), "careful_months": T.worst(months, 3, T.ym),
@@ -269,7 +270,7 @@ def build_outline(f: dict) -> list[dict]:
         P("im11_q", "질문에 대한 답", figure="question",
           slot=S("im11_q", (f"고객 질문: \"{q}\". 두 사람 사주 근거를 들어 솔직하고 구체적으로 답해 주세요." if q else
                              "질문이 없으니, 이 관계 상태의 사람이 가장 궁금해할 한 가지에 답해 주세요."), FULL - 200)),
-        P("im11_more", "함께 생각해 볼 것", slot=S("im11_more", "질문과 이어지는 고민 2~3가지를 묻고 답해 주세요.", FULL, "qa")),
+        P("im11_more", "함께 생각해 볼 것", slot=S("im11_more", "질문과 이어지는 고민 2~3가지를 묻고 답해 주세요." + (f" 고객이 가장 궁금하다고 고른 것은 '{t['focus']}'예요. 이 고민을 꼭 포함해 가장 자세히 답해 주세요." if t.get("focus") else ""), FULL, "qa")),
     ])
     section("12", [
         P("im12_key", "우리 궁합 핵심 정리", opener=True,

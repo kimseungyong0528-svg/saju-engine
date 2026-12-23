@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as eng from '../public/assets/free/engine.mjs';
-import { twelveStage, daewoon, birthUtc, yongsin, elementCounts, moneyType, riskType } from '../public/assets/free/detail.mjs';
+import { twelveStage, daewoon, birthUtc, yongsin, elementCounts, moneyType, riskType, loveType, loveRisk } from '../public/assets/free/detail.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../public/assets/free/saju-data.json', import.meta.url)));
 const cases = JSON.parse(readFileSync(new URL('./fixtures/detail-parity.json', import.meta.url)));
@@ -18,11 +18,11 @@ test('결과 화면 사주표·대운·용신 = 리포트 (600건)', () => {
     const dw = daewoon(data, fp, birthUtc(data, c.person, c.person.birth, fp), c.person.sex);
     const ys = yongsin(fp);
     const got = {
-      money: [moneyType(fp), riskType(fp)], stages, counts: elementCounts(fp),
+      money: [moneyType(fp), riskType(fp)], love: [loveType(fp, c.person.sex), loveRisk(fp)], stages, counts: elementCounts(fp),
       daewoon: { direction: dw.direction, number: dw.number, periods: dw.periods.map(p => [p.ko, p.ageFrom, p.startYear]) },
       yongsin: { element: ys.element, method: ys.method, heesin: ys.heesin, gisin: ys.gisin },
     };
-    const want = { money: c.money, stages: c.stages, counts: c.counts, daewoon: c.daewoon, yongsin: c.yongsin };
+    const want = { money: c.money, love: c.love, stages: c.stages, counts: c.counts, daewoon: c.daewoon, yongsin: c.yongsin };
     try { assert.deepEqual(got, want); } catch { bad.push({ person: c.person, got, want }); }
   }
   if (bad.length) console.log(JSON.stringify(bad.slice(0, 3), null, 1));

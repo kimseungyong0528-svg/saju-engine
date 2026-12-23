@@ -24,6 +24,7 @@ class OrderInfo:
     daily: str = ""             # 요즘 일상: 직장/사업/프리랜서/공부/휴식
     relationship: str = ""      # 연애·결혼 상태(사이트에 항목이 생기면 받는다): 솔로/연애 중/결혼/이혼·사별
     experience: str = ""        # 연애사주: 연애 경험 횟수(사이트 선택지 그대로)
+    focus: str = ""             # 연애사주 청월식 화면(2026-12-06): 가장 궁금한 것
     reveal_start: str = ""      # 재회사주: 손님이 결제 전 화면에서 본 24개월 지도의 첫 달('2026-11')
     gift: bool = False          # 선물 주문: 책을 읽는 사람은 산 사람이 아니라 받는 분이다
     gift_message: str = ""      # 선물 메시지(80자). 글쓰기에는 쓰지 않고 PDF 표지 다음 쪽에만 싣는다(gift_card)

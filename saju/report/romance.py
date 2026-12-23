@@ -65,6 +65,29 @@ STATUS_TEXT = {
 }
 
 
+def love_type(f: dict) -> tuple[str, str]:
+    """결과 화면 '연애 유형'(site/public/assets/free/detail.mjs loveType 과 같은 규칙, 제1조항)."""
+    from . import theme as T
+    male = f["person"]["sex"] == "male"
+    spouse = T.count(f, "재성" if male else "관성")
+    bold = T.god_count(f, "편재") > T.god_count(f, "정재") if male else T.god_count(f, "편관") > T.god_count(f, "정관")
+    if spouse == 0:
+        return "운에서 인연이 오는 형", "태어날 때 받은 여덟 글자 안에는 배우자 별이 없어서, 배우자 별이 바깥에서 들어오는 해와 대운에 인연이 찾아오기 쉬워요."
+    if T.count(f, "식상") >= 2:
+        return "마음을 표현하는 형", "표현의 기운(식상)이 강해서, 좋아하는 마음을 말과 행동으로 잘 드러낼 때 인연이 이어져요."
+    if bold:
+        return "먼저 다가가는 형", "움직이는 배우자 별(편재·편관)이 더 강해서, 마음에 드는 사람에게 먼저 다가가며 관계를 시작하기 쉬워요."
+    return "천천히 깊어지는 형", "안정된 배우자 별(정재·정관)이 중심이라, 시간을 두고 천천히 알아갈 때 관계가 깊어져요."
+
+
+def love_risk(f: dict) -> str:
+    """결과 화면 '연애 성향'(detail.mjs loveRisk 와 같은 규칙, 제1조항)."""
+    from . import theme as T
+    bold = T.god_count(f, "상관") + T.god_count(f, "편관") + T.god_count(f, "겁재")
+    safe = T.god_count(f, "정관") + T.god_count(f, "정재") + T.count(f, "인성")
+    return "직진형" if bold > safe + 1 else "신중형" if safe > bold + 1 else "균형형"
+
+
 def _spouse(sex: str) -> tuple[str, set[str]]:
     return ("재성", {"편재", "정재"}) if sex == "male" else ("관성", {"편관", "정관"})
 
@@ -126,7 +149,10 @@ def build_romance(f: dict, result: dict, order) -> dict:
 
     natal_day = [r for r in f["relations"] if "일주" in r.get("between", [])]
     status = STATUS_TEXT.get(order.relationship, order.relationship)
+    ltype, ltext = love_type(f)
     return {
+        "love_type": ltype, "love_type_text": ltext, "love_risk": love_risk(f),   # 결과 화면에 나온 이름 그대로(제1조항)
+        "focus": getattr(order, "focus", "") or "",
         "spouse_group": group, "spouse_gods": sorted(gods),
         "spouse_count": next(g["n"] for g in f["ten_god_groups"] if g["group"] == group),
         "spouse_seats": seats, "main_seat": main_seat,
@@ -197,7 +223,7 @@ def build_outline(f: dict) -> list[dict]:
     # 3. 연애할 때 나는 어떤 사람일까 (8~12쪽)
     section("3", [
         page("r3_open", "연애 성격 한 줄 요약", figure="opener", opener=True,
-             slot=_slot("r3_open", "연애할 때의 성격을 한 문장으로 요약(lead)하고, 사주 근거와 함께 짧게 설명해 주세요.", 520, "lead")),
+             slot=_slot("r3_open", f"연애할 때의 성격을 한 문장으로 요약(lead)하고, 사주 근거와 함께 짧게 설명해 주세요. 고객이 결과 화면에서 본 연애 유형은 '{r['love_type']}'({r['love_type_text']})예요. 이 이름을 그대로 쓰고 이어서 설명합니다.", 520, "lead")),
         page("r3_first", "내 첫인상과 상대에게 보이는 매력",
              slot=_slot("r3_first", "처음 만난 사람에게 보이는 첫인상과, 상대가 끌리는 매력 포인트를 일간·도화·식상 근거로 장면과 함께 써 주세요.")),
         page("r3_change", "좋아하면 내가 어떻게 변할까",
@@ -242,7 +268,7 @@ def build_outline(f: dict) -> list[dict]:
     # 6. 잘 맞는 사람과 조심할 사람 (24~26쪽)
     section("6", [
         page("r6_good", "나와 잘 맞는 사람", figure="love_match", opener=True,
-             slot=_slot("r6_good", "용신 오행과 잘 맞는 띠, 배우자 자리와 합하는 글자를 근거로 잘 맞는 사람의 성향을 장면과 함께 써 주세요.", HALF + 40)),
+             slot=_slot("r6_good", f"고객이 결과 화면에서 본 연애 성향은 '{r['love_risk']}'이에요. 이 이름을 그대로 한 번 쓰고, 용신 오행과 잘 맞는 띠, 배우자 자리와 합하는 글자를 근거로 잘 맞는 사람의 성향을 장면과 함께 써 주세요.", HALF + 40)),
         page("r6_clash", "나와 자주 부딪히는 사람",
              slot=_slot("r6_clash", "넘치는 오행, 배우자 자리와 충하는 띠를 근거로 자주 부딪히는 사람의 성향과 부딪히는 장면, 푸는 방법을 써 주세요.")),
         page("r6_hurt", "나에게 상처 줄 사람 알아보는 법",
@@ -269,7 +295,7 @@ def build_outline(f: dict) -> list[dict]:
     q = f["order"]["question"]
     section("8", [
         page("r8_status", "지금 내 상황에 맞는 조언", opener=True,
-             slot=_slot("r8_status", f"고객의 지금 연애 상태는 '{status}'예요. 이 상황에서 할 일과 하지 말 일을 사주 근거와 함께 구체적으로 써 주세요.", FULL - 120)),
+             slot=_slot("r8_status", f"고객의 지금 연애 상태는 '{status}'예요." + (f" 고객이 가장 궁금하다고 고른 것은 '{r['focus']}'예요. 이 부분을 가장 자세히 다루고," if r.get("focus") else "") + f" 이 상황에서 할 일과 하지 말 일을 사주 근거와 함께 구체적으로 써 주세요.", FULL - 120)),
         page("r8_confess", "고백은 먼저 해도 될까, 기다려야 할까",
              slot=_slot("r8_confess", "식상(표현)과 관성(기다림), 다가오는 달의 인연 점수를 근거로 먼저 다가가는 쪽이 맞는지 기다리는 쪽이 맞는지 쓰고, 고백 방법과 때를 써 주세요.")),
         page("r8_crush", "짝사랑할 때 내 쪽에서 가능성을 높이는 법",
