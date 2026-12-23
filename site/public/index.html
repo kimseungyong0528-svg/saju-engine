@@ -1877,6 +1877,8 @@ img[src^="data:image/gif"].cw-sdx-c,.cw-face img[src^="data:image/gif"]{backgrou
 .cw-result[data-product="intimate"] .cw-good,.cw-result[data-product="intimate"] .cw-band,.cw-result[data-product="intimate"] .cw-chat.r{background:#ecc9a4!important;color:#3a0f16!important}
 .cw-result[data-product="intimate"] mark{background:linear-gradient(transparent 55%,#ecc9a488 55%)!important}.cw-result[data-product="intimate"] .cw-book mark,.cw-result[data-product="intimate"] h2 mark{background:linear-gradient(transparent 60%,#8e2a33 60%)!important}
 .cw-result[data-product="intimate"] .cw-pair .cw-lock-line{color:#6b1a26!important}
+/* 연인궁합 줄바꿈: 해마다 붙는 긴 한 줄이 끝말만 떨어지지 않게 두 줄 길이를 고르게 */
+.cw-result[data-product="intimate"] .cw-risk li span,.cw-result[data-product="intimate"] .cw-wcard li,.cw-result[data-product="intimate"] .cw-scroll{text-wrap:balance;word-break:keep-all}
 .cw-result[data-product="intimate"] .cw-moon{color:#3a0f16!important}
 .cw-result[data-product="intimate"] .cw-card,.cw-result[data-product="intimate"] .cw-toc-ch,.cw-result[data-product="intimate"] .cw-rec li{background:#fcf4ef!important;border-color:#efdcd0!important}
 .cw-result[data-product="intimate"] .cw-card h3,.cw-result[data-product="intimate"] .cw-colh,.cw-result[data-product="intimate"] .cw-label,.cw-result[data-product="intimate"] .cw-job dt,.cw-result[data-product="intimate"] .cw-lock,.cw-result[data-product="intimate"] .cw-toc-ch h4,.cw-result[data-product="intimate"] .cw-toc-ch li b{color:#6b1a26!important}
@@ -8121,7 +8123,7 @@ function cwRePartner(v,n){if(!v.pair)return '';const q=v.pair,on=esc(q.name),ew=
  const im=v.pid==='intimate';
  return `${cwSlot(15,375,650,im?'두 사람이 마주 보고 손을 맞잡은 모습':'편지 두 통을 맞대어 든 상반신',cwB(4,4,`이번엔 ${on}님의<br>사주도 같이 펼쳐 볼게요.`)+cwB(76,30,im?'두 사람 사주를 나란히 놓으면<br>서로 끌리는 이유가 보여요.':'두 사람 사주를 나란히 놓으면<br>다시 이어질 실마리가 보여요.'))}
  ${cwChart(v.ptable)}
- <section class="cw-card cw-pair"><h3>${n}님과 ${on}님의 궁합</h3><p class="cw-pair-score ${q.score>=60?'g':'b'}"><b>${q.score}</b>점</p><p class="cw-sub">두 사람 사주를 함께 본 점수예요. 리포트에도 같은 점수로 나와요.</p><p>${esc(CW_PALACE[q.palace]||'')}${fill?' '+esc(fill):''}</p><p class="cw-lock-line">${icon('lock')}${im?'두 사람이 가까워지는 달과<br>부딪히는 달은 리포트에 담았어요.':'두 사람이 언제 가까워지고 언제 부딪히는지는 리포트에 달 이름까지 담았어요.'}</p></section>`}
+ <section class="cw-card cw-pair"><h3>${n}님과 ${on}님의 궁합</h3><p class="cw-pair-score ${q.score>=60?'g':'b'}"><b>${q.score}</b>점</p><p class="cw-sub">두 사람 사주를 함께 본 점수예요.${im?'<br>':' '}리포트에도 같은 점수로 나와요.</p><p>${esc(CW_PALACE[q.palace]||'')}${fill?' '+esc(fill):''}</p><p class="cw-lock-line">${icon('lock')}${im?'두 사람이 가까워지는 달과<br>부딪히는 달은 리포트에 담았어요.':'두 사람이 언제 가까워지고 언제 부딪히는지는 리포트에 달 이름까지 담았어요.'}</p></section>`}
 // 연인궁합 인연 카드: 궁합 점수·배우자 자리·그 사람의 기운은 위 궁합 카드와 같은 값, 가까워지는 해는 12년 궁합 지도의 첫 '가까워짐' 해(제1조항)
 function cwImJob(v,n){const q=v.pair,near=v.map.cells.find(c=>c.good.includes('hap_im')),dz='子丑寅卯辰巳午未申酉戌亥'[v.fp.day.branch],dk='자축인묘진사오미신유술해'[v.fp.day.branch];
  const rows=q?[['두 사람 궁합',`<span>${q.score}점</span>`],['배우자 자리',`<span>${esc(CW_PALACE_SHORT[q.palace]||'')}</span>`],['그 사람은',`<span>'${esc(v.ptable.tg)}'의 기운</span>`],['가까워지는 해',near?`<span>${esc(near.label)}년</span>`:'<span class="cw-blur">○○○○년</span>'],['결혼 인연 시기','<span class="cw-blur">○○세 ~ ○○세</span>']]
