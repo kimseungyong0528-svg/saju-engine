@@ -1684,7 +1684,8 @@ mark{background:linear-gradient(transparent 55%,#e6c77a88 55%);color:inherit}
 .cw-rec ul{list-style:none;margin:0;padding:0;text-align:left}
 .cw-rec li{margin:8px 0;padding:12px 14px 12px 40px;border-radius:12px;background:#f6f8fc;position:relative;font-size:15px}
 .cw-rec li:before{content:'✔';position:absolute;left:14px;color:#c8323a;font-weight:800}
-.cw-letter{text-align:left}.cw-letter h2{text-align:center}
+.cw-letter{text-align:left}
+.cw-result .cw-letter{padding-bottom:20px}.cw-letter h2{text-align:center}
 .cw-letter p{font-size:16px;line-height:1.75;margin:0 0 12px;word-break:keep-all}
 .cw-sign{text-align:right;font-weight:800}
 .cw-pill{display:inline-block;padding:6px 16px;border-radius:16px;background:#1f2b46;color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
@@ -8446,7 +8447,7 @@ function cwPage(p,i){
  <div class="cw-spacer"></div>`;
  {/* 2026-12-24 낱말+괄호 한자(재성(財星), 충(沖)하는)는 한 덩어리로 줄바꿈 */const tw=document.createTreeWalker(document.querySelector('#main'),NodeFilter.SHOW_TEXT);let tn;while(tn=tw.nextNode()){const t=tn.nodeValue;if(tn.parentElement.closest('.cw-result')){const u=t.replace(/([^\s\u2060])\(/g,'$1\u2060(').replace(/\)([^\s\u2060,.])/g,')\u2060$1').replace(/(^|[\s(\u00a0])([가-힣]) (?=[가-힣0-9])/g,'$1$2\u00a0').replace(/(^|[\s(\u00a0])([가-힣]) (?=[가-힣0-9])/g,'$1$2\u00a0').replace(/([가-힣]) 님(?=[은이에의께과])/g,'$1\u00a0님').replace(/ (싶은|싶어|드리길|드릴게요|보며|보세요|두면|두었어요)/g,'\u00a0$1').replace(/\u2060?·\u2060?/g,'\u2060·\u2060').replace(/·\u2060(?=[^()]*\))/g,'·\u200b').replace(/중요한 결정/g,'중요한\u00a0결정').replace(/(지킬|가져가는|내는) (힘|사람|재능)/g,'$1\u00a0$2').replace(/나 자신/g,'나\u00a0자신').replace(/ 어떤 (?=\S)/g,' 어떤\u00a0').replace(/(관계|사랑|새해|인생|재회|돈) (고민을|걱정을)/g,'$1\u00a0$2').replace(/쪽으로 나온/g,'쪽으로\u00a0나온').replace(/사주로 본/g,'사주로\u00a0본').replace(/(전체|조심할|돈이|해결|실천|기회와|대운|어느) (운이|쪽으로|들어오는|방법과|계획과|위기들|풀이|달에)/g,'$1\u00a0$2');if(u!==t)tn.nodeValue=u}}}
  try{cwPicsInit(document.querySelector('#main'))}catch(e){console.warn(e)}
- const bar=document.createElement('div');bar.className='cw-bar-fixed';bar.innerHTML=`${days!==null?`<p>할인 혜택 마감까지 <b>D-${days}</b></p>`:''}<button type="button" data-cw-buy>내 ${T.nm} 지금 받아보기</button>`;document.querySelector('.cw-result').appendChild(bar);
+ const bar=document.createElement('div');bar.className='cw-bar-fixed';bar.innerHTML=`${days!==null?`<p>할인 혜택 마감까지 <b>D-${days}</b></p>`:''}<button type="button" data-cw-buy>내 ${T.nm} 지금 받아보기</button>`;document.querySelector('.cw-result').appendChild(bar);{/* 2026-12-24 사장님 "하단 흰 여백 왤케 커": 맨 끝 빈칸은 아래 버튼 칸 높이만큼만 */const sp=document.querySelector('.cw-result .cw-spacer');if(sp){const f=()=>sp.style.height=bar.offsetHeight+'px';f();requestAnimationFrame(f);setTimeout(f,800)}}
  const offer=document.querySelector('#cw-offer');const io=new IntersectionObserver(es=>{for(const e of es)bar.classList.toggle('show',e.boundingClientRect.top<innerHeight*.8)},{threshold:[0,.01,1]});io.observe(offer);
  const onScroll=()=>{if(!bar.isConnected){removeEventListener('scroll',onScroll);return}bar.classList.toggle('show',offer.getBoundingClientRect().top<innerHeight*.8)};addEventListener('scroll',onScroll,{passive:true});
  bar.querySelector('[data-cw-buy]').onclick=()=>{revealState.key=key;advance(p,i)};
