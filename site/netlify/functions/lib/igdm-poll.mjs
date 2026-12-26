@@ -49,7 +49,7 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
         if (configs.some(x => x.username === username) || !only(username) || at < since || now() - at > 7 * DAY) continue;
         if (!mine.some(x => hasKeyword(c.text, x.keyword)) || left <= 0 || await store.get(key) || await spent(key)) continue;
         try {
-          await h.onComment({ id: c.id, text: c.text, from: { id: c.from?.id, username }, media: { id: m.id } }, me);
+          await h.onComment({ id: c.id, text: c.text, from: { id: c.from?.id || (username && `@${username}`), username }, media: { id: m.id } }, me);
           if (!open) { left--; await store.set(trialKey, { n: trial - left }); }
         }
         catch (e) { await failed(key, e, '첫 디엠'); }

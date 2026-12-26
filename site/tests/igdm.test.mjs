@@ -471,10 +471,18 @@ function poll({ comments = [], chats = [], follows = true, sendFail = 0, only } 
 const pc = (id, text, username = 'guest', timestamp = '2026-12-26T11:59:00+0000') => ({ id, text, username, timestamp, from: { id: `id-${username}`, username } });
 const chat = (id, message, from = 'guest', created_time = '2026-12-26T11:59:00+0000') => ({ messages: { data: [{ id, message, created_time, from: { id: from === 'malang.saju' ? MAL : `id-${from}`, username: from } }] } });
 
-test('직접 읽기: 2027 댓글에 첫 디엠 한 번, 여러 번 돌아도 한 번. 우리 댓글·다른 말·7일 지난 댓글은 넘어간다', async () => {
-  const t = poll({ comments: [pc('c1', '2027'), pc('c2', '예쁘다', 'b'), pc('c3', "댓글에 '2027' 남겨줘!", 'malang.saju'), pc('c4', '2027', 'old', '2026-12-10T00:00:00+0000')] });
+test('직접 읽기: 어떤 댓글이든 첫 디엠 한 번, 여러 번 돌아도 한 번. 우리 댓글·7일 지난 댓글은 넘어간다', async () => {
+  assert.equal(mal.keyword, '*');                                                  // 사장님 2026-12-26: 아무 댓글이나
+  const t = poll({ comments: [pc('c5', ''), pc('c4', '2027', 'old', '2026-12-10T00:00:00+0000'), pc('c3', "댓글에 '2027' 남겨줘!", 'malang.saju'), pc('c2', '예쁘다', 'b'), pc('c1', '2027')] });
   await t.run(); await t.run();
-  assert.deepEqual(t.calls.map(c => c.slice(0, 2)), [['first', 'c1'], ['reply', 'c1']]);
+  // 같은 사람(guest)이 또 달면 디엠은 한 번, 공개 답글만 더
+  assert.deepEqual(t.calls.map(c => c.slice(0, 2)), [['first', 'c1'], ['reply', 'c1'], ['first', 'c2'], ['reply', 'c2'], ['reply', 'c5']]);
+});
+
+test('직접 읽기: 메타가 계정 번호를 안 줘도 같은 사람에게 디엠은 한 번', async () => {
+  const t = poll({ comments: [pc('c2', '또 왔어'), pc('c1', '와')].map(({ from, ...c }) => c) });
+  await t.run();
+  assert.equal(t.calls.filter(c => c[0] === 'first').length, 1);
 });
 
 test('직접 읽기: 버튼 누른 디엠만 답한다. 팔로우 안 했으면 안내, 팔로우하고 다시 누르면 네 통', async () => {
