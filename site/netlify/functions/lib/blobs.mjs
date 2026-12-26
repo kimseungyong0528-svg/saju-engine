@@ -6,6 +6,7 @@ export function blobStore(name = 'unmyeong-orders') {
   return {
     get: k => s.get(k, { type: 'json' }),
     set: (k, v) => s.setJSON(k, v),
+    setNew: async (k, v) => (await s.setJSON(k, v, { onlyIfNew: true })).modified,   // 없을 때만 적는다(적었으면 true)
     setBytes: (k, b) => s.set(k, b),
     getBytes: async k => { const v = await s.get(k, { type: 'arrayBuffer' }); return v ? Buffer.from(v) : null; },
     delete: k => s.delete(k),

@@ -110,6 +110,70 @@ export function captionHas(caption, tag) {
   return norm(caption).includes(norm(tag));
 }
 
+// 계정이 여러 개일 때: 문구 파일의 account(예: 'malang')마다 환경 변수를 IG_DM_TOKEN_MALANG 처럼 따로 읽는다.
+// account 가 없는 문구 파일은 지금까지처럼 이름표 없는 변수(운명서재)를 쓴다. 토큰은 계정끼리 섞이지 않는다.
+export function accountEnv(env, account) {
+  if (!account) return env;
+  const tag = `_${account.toUpperCase()}`;
+  const own = { ...env };
+  for (const k of ['IG_USER_ID', 'IG_DM_TOKEN', 'IG_DM_GRAPH', 'IG_DM_SENDER', 'IG_DM_PUBLIC_REPLY', 'META_APP_SECRET']) {
+    if (env[k + tag]) own[k] = env[k + tag];
+    else if (k !== 'META_APP_SECRET') delete own[k];                      // 앱 시크릿만 같은 앱이면 같이 쓴다
+  }
+  return own;
+}
+
+// 알림 묶음(entry)마다 받은 계정을 보고 그 계정의 문구·토큰으로만 답한다.
+// wake: { 계정 번호: 함수 }. 직접 읽는 계정(igdm-poll.mjs)의 알림이 오면 내용은 쓰지 않고, 바로 한 번 읽어 보라고 깨우기만 한다.
+export function makeIgDmAccounts({ env, store, configs, graphFor = graphClient, wake = {}, ...rest }) {
+  const log = rest.log || console.log;
+  const names = [...new Set(configs.map(c => c.account || ''))];
+  const accounts = names.map(name => {
+    const own = accountEnv(env, name);
+    const ready = !name || (!!own.IG_USER_ID && !!own.IG_DM_TOKEN);
+    return { name, own, ready, handler: makeIgDm({ ...rest, env: own, store, graph: graphFor(own), config: configs.filter(c => (c.account || '') === name) }) };
+  });
+  const main = accounts.find(a => !a.name) || { own: env, handler: makeIgDm({ ...rest, env, store, graph: graphFor(env), config: [] }) };
+  return async req => {
+    if (req.method !== 'POST') return main.handler(req);
+    const raw = Buffer.from(await req.arrayBuffer());
+    const sig = req.headers.get('x-hub-signature-256');
+    const pass = (a, body) => {
+      const text = JSON.stringify(body);
+      const again = 'sha256=' + crypto.createHmac('sha256', a.own.META_APP_SECRET).update(text).digest('hex');
+      return a.handler(new Request(req.url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Hub-Signature-256': again }, body: text }));
+    };
+    let body = null;
+    try { body = JSON.parse(raw.toString('utf8')); } catch { /* 아래에서 원래 처리로 넘긴다 */ }
+    const same = () => main.handler(new Request(req.url, { method: 'POST', headers: req.headers, body: raw }));
+    if (!body || body.object !== 'instagram' || !Array.isArray(body.entry)) return same();
+    const woken = body.entry.filter(e => Object.hasOwn(wake, String(e?.id)));
+    if (woken.length) {
+      if (!verifySignature(raw, sig, env.META_APP_SECRET)) { log('igdm 서명이 맞지 않아 버림', '깨우기'); return new Response('bad signature', { status: 401 }); }
+      const real = woken.filter(e => (e.changes || []).some(c => c.field === 'comments') || (e.messaging || []).some(m => (m.message && !m.message.is_echo) || m.postback));
+      for (const id of new Set(real.map(e => String(e.id)))) {
+        try { await wake[id](); } catch (e) { log('igdm 깨우기 실패', String(e.message || e)); }
+      }
+      body.entry = body.entry.filter(e => !woken.includes(e));
+      if (!body.entry.length) return new Response('ok');
+    }
+    const groups = new Map();
+    for (const e of body.entry) {
+      const a = accounts.find(x => x.name && x.ready && String(x.own.IG_USER_ID) === String(e?.id)) || main;
+      groups.set(a, [...(groups.get(a) || []), e]);
+    }
+    if (!woken.length && groups.size === 1 && groups.has(main)) return same();
+    for (const a of groups.keys()) {
+      if (!verifySignature(raw, sig, a.own.META_APP_SECRET)) {           // 어느 계정이든 서명이 틀리면 통째로 버린다
+        log('igdm 서명이 맞지 않아 버림', a.name || '기본');
+        return new Response('bad signature', { status: 401 });
+      }
+    }
+    for (const [a, entry] of groups) await pass(a, { ...body, entry });
+    return new Response('ok');
+  };
+}
+
 export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(r => setTimeout(r, ms)), random = Math.random, log = console.log }) {
   const self = new Set([env.IG_USER_ID || '17841476113870391']);
   const configs = Array.isArray(config) ? config : [config];
@@ -130,7 +194,7 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
   }
 
   // 버튼 값으로 캠페인 찾기: 버튼 값은 캠페인마다 다르게 적는다(테스트가 확인).
-  const campaignForPayload = p => configs.find(c => c.follow_gate?.payload === p || c.tti?.[p]) || null;
+  const campaignForPayload = p => configs.find(c => c.follow_gate?.payload === p || c.open?.payload === p || c.tti?.[p]) || null;
 
   async function onComment(v, ownerId) {
     const id = v.id || v.comment_id;
@@ -141,6 +205,8 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
     const media = v.media?.id;
     const cfg = await pickCampaign(media);
     if (!cfg || !hasKeyword(v.text, cfg.keyword)) return log('igdm 이 게시물에 맞는 문구가 없어 안 보냄', { comment: id, media });
+    // 우리 공개 답글·고정 댓글에 키워드가 들어 있어도 답글이 답글을 부르지 않게, 계정 이름으로 한 번 더 거른다.
+    if (cfg.username && v.from?.username === cfg.username) return;
     if (!(await claim(store, `comment/${id}`))) return log('igdm 이미 답한 댓글', id);
     // 같은 사람은 게시물마다 한 번 (사장님 2026-12-18): 같은 게시물에 여러 번 달아도 한 번, 다른 게시물에 달면 또 보낸다.
     const userKey = from ? `user/${cfg.campaign}/${media || 'no-media'}/${from}` : null;
@@ -179,33 +245,37 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
     if (!cfg) return;
     const gate = cfg.follow_gate;
     const isGate = !!gate && payload === gate.payload;
-    if (!who || self.has(who) || who === ownerId || !payload || !(isGate || cfg.tti?.[payload])) return;
+    const isOpen = !!cfg.open && payload === cfg.open.payload;           // 팔로우 확인 없이 바로 여는 버튼
+    if (!who || self.has(who) || who === ownerId || !payload || !(isGate || isOpen || cfg.tti?.[payload])) return;
     const mid = ev.message?.mid || ev.postback?.mid;
     if (mid && !(await claim(store, `tap/${mid}`))) return log('igdm 이미 답한 버튼', mid);
     if (isGate) {
-      let ok;
+      let ok, sure = true;
       try { ok = await graph.follows(who); }
       catch (e) {
         // 확인이 안 되면(권한·토큰 문제) 손님을 막지 않고 보낸다. 기록을 보고 고친다.
         log('igdm 팔로우 확인 실패, 확인 없이 보냄', String(e.message || e));
-        ok = true;
+        ok = true; sure = false;
       }
       if (!ok) {
         await graph.send(who, withButtons(gate.not_following));
         return log('igdm 팔로우 안 함, 다시 안내');
       }
+      if (sure && gate.thanks) await graph.send(who, { text: joinLines(gate.thanks) });   // 팔로우가 확인된 사람에게만 고맙다고 한다
       for (const m of gate.content) await graph.send(who, { text: joinLines(m) });
+    } else if (isOpen) {
+      for (const m of cfg.open.content) await graph.send(who, { text: joinLines(m) });
     } else {
       await graph.send(who, { text: joinLines(cfg.tti[payload]) });
     }
     await sleep(cfg.final_delay_ms ?? 500);
-    const linkOn = env.SNS_SITE_LINK === 'on';
+    const linkOn = cfg.site_link === true || env.SNS_SITE_LINK === 'on';     // site_link: 이 문구에는 링크를 넣기로 따로 정한 것
     if (!linkOn) log('igdm SNS_SITE_LINK 가 on 이 아니라 마지막 글을 사이트 링크 없이 보냄');
     await graph.send(who, finalMessage(cfg, linkOn));
     log('igdm 본 글·마지막 글 보냄', { payload, campaign: cfg.campaign, link: linkOn });
   }
 
-  return async req => {
+  const handle = async req => {
     if (req.method === 'GET') {
       // 메타 웹훅 등록 확인: 대시보드에 적은 확인 토큰이 맞으면 challenge 를 그대로 돌려준다.
       const q = new URL(req.url).searchParams;
@@ -235,4 +305,5 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
     // 실패해도 200: 메타가 같은 알림을 계속 다시 보내다 웹훅을 끄는 일을 막는다(실패는 함수 기록에 남는다).
     return new Response('ok');
   };
+  return Object.assign(handle, { onComment, onMessaging });                  // 직접 읽기(igdm-poll.mjs)도 같은 처리를 쓴다
 }

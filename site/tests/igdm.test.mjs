@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { verifySignature, hasKeyword, mediaAllowed, captionHas, makeIgDm, firstDm, finalMessage, joinLines, graphClient } from '../netlify/functions/lib/igdm.mjs';
+import { makePoller, payloadForTitle, pollAccounts } from '../netlify/functions/lib/igdm-poll.mjs';
+import { verifySignature, hasKeyword, mediaAllowed, captionHas, makeIgDm, firstDm, finalMessage, joinLines, graphClient, makeIgDmAccounts, accountEnv } from '../netlify/functions/lib/igdm.mjs';
 
 const cfg = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village01.json', import.meta.url), 'utf8'));
 const cfg4 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village04.json', import.meta.url), 'utf8'));
@@ -335,7 +336,7 @@ test('실제 쓰는 캠페인 목록: 모든 게시물(*) 캠페인 없음, 태�
   }
   const tags = CAMPAIGNS.map(c => c.caption_tag).filter(Boolean);
   assert.equal(new Set(tags).size, tags.length);
-  const payloads = CAMPAIGNS.map(c => c.follow_gate?.payload).filter(Boolean);
+  const payloads = CAMPAIGNS.flatMap(c => [c.follow_gate?.payload, c.open?.payload]).filter(Boolean);
   assert.equal(new Set(payloads).size, payloads.length);
 });
 
@@ -349,4 +350,180 @@ test('#4 어떤 댓글이든 디엠: 이모지·글자 없는 댓글도, 같은 
   assert.deepEqual(t.calls.privateReply.map(c => c.id), ['c1', 'c3', 'c4']);
   assert.equal(hasKeyword('아무 말', '*'), true);
   assert.equal(hasKeyword('아무 말', '사주'), false);
+});
+
+// ── 말랑사주(@malang.saju) 계정: 계정마다 토큰·문구를 따로 쓴다 ──
+const mal = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-malang01.json', import.meta.url), 'utf8'));
+const MAL = '17840000000000099';
+function setup2({ env = {}, secret = SECRET, follows = true } = {}) {
+  const seen = [], logs = [], store = memStore();
+  const full = { META_APP_SECRET: SECRET, IG_VERIFY_TOKEN: 'verify-me', IG_USER_ID: OWNER, IG_DM_TOKEN: 'tok-main', IG_USER_ID_MALANG: MAL, IG_DM_TOKEN_MALANG: 'tok-malang', IG_DM_GRAPH_MALANG: 'https://graph.instagram.com/v23.0', SNS_SITE_LINK: 'on', ...env };
+  const graphFor = own => graphClient(own, async (url, o = {}) => {
+    seen.push({ url, auth: o.headers.Authorization, body: o.body ? JSON.parse(o.body) : null });
+    if (url.includes('is_user_follow_business')) return follows === null ? new Response('{}', { status: 400 }) : new Response(JSON.stringify({ is_user_follow_business: follows }));
+    return new Response(JSON.stringify(url.includes('?fields=caption') ? { caption: url.includes('/mreel') ? '어쩌구 #인생바뀜27' : '어쩌구 #이마을04' } : { id: 'x' }));
+  });
+  const handler = makeIgDmAccounts({ env: full, store, configs: [cfg4, mal], graphFor, sleep: async () => {}, random: () => 0, log: (...a) => logs.push(a.join(' ')) });
+  const post = body => { const raw = JSON.stringify(body); return handler(new Request('https://x.test/hooks/instagram', { method: 'POST', headers: { 'X-Hub-Signature-256': 'sha256=' + crypto.createHmac('sha256', secret).update(raw).digest('hex') }, body: raw })); };
+  return { seen, logs, store, handler, post, dms: () => seen.filter(s => s.url.endsWith('/messages')) };
+}
+const mEntry = b => { b.entry[0].id = MAL; return b; };
+
+test("말랑: 댓글 '2027' → 말랑 토큰으로 첫 디엠(버튼 하나) + 공개 답글, 아직 팔로우 고맙다고 하지 않는다", async () => {
+  const t = setup2();
+  assert.equal((await t.post(mEntry(comment('c1', '2027', { media: 'mreel' })))).status, 200);
+  assert.equal(t.dms().length, 1);
+  const d = t.dms()[0];
+  assert.equal(d.url, 'https://graph.instagram.com/v23.0/me/messages');
+  assert.equal(d.body.recipient.comment_id, 'c1');
+  assert.match(d.body.message.text, /그게 바로 너일 수도 있잖아\?!/);
+  assert.doesNotMatch(d.body.message.text, /팔로우 고마워/);
+  assert.deepEqual(d.body.message.quick_replies, [{ content_type: 'text', title: '지금 바로 확인하기', payload: 'MALANG01_OPEN' }]);
+  assert.ok(t.seen.every(s => s.auth === 'Bearer tok-malang'));
+  assert.equal(t.seen.filter(s => s.url.endsWith('/replies')).length, 1);
+});
+
+test('말랑: 버튼 → 팔로우했으면 고맙다는 말과 세 통(쥐~뱀, 말~돼지, 링크) 순서대로, 한 번만', async () => {
+  const t = setup2();
+  await t.post(mEntry(tap('MALANG01_OPEN')));
+  await t.post(mEntry(tap('MALANG01_OPEN')));                       // 같은 알림이 두 번 와도
+  const d = t.dms();
+  assert.equal(d.length, 4);
+  assert.match(d[0].body.message.text, /팔로우 고마워/);
+  assert.match(d[1].body.message.text, /🐭 쥐:[\s\S]*🐍 뱀:/);
+  assert.match(d[2].body.message.text, /🐴 말:[\s\S]*🐷 돼지:/);
+  assert.equal(d[3].body.message.attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=malang-01');
+});
+
+test('말랑: 팔로우 안 했으면 팔로우 안내만, 확인이 안 되면 고맙다는 말 없이 운세만', async () => {
+  const no = setup2({ follows: false });
+  await no.post(mEntry(tap('MALANG01_OPEN')));
+  assert.equal(no.dms().length, 1);
+  assert.match(no.dms()[0].body.message.text, /@malang\.saju 팔로우하고/);
+  assert.equal(no.dms()[0].body.message.quick_replies[0].title, '팔로우했어 🐑');
+  const err = setup2({ follows: null });
+  await err.post(mEntry(tap('MALANG01_OPEN')));
+  assert.equal(err.dms().length, 3);
+  assert.doesNotMatch(JSON.stringify(err.dms()), /팔로우 고마워/);
+});
+
+test('말랑: 우리 답글·고정 댓글에 2027 이 있어도 답하지 않는다(끝없는 답글 막기)', async () => {
+  const t = setup2();
+  const b = mEntry(comment('c9', mal.public_replies[1], { from: 'scoped-id', media: 'mreel' }));
+  b.entry[0].changes[0].value.from.username = 'malang.saju';
+  await t.post(b);
+  assert.equal(t.dms().length, 0);
+  assert.equal(t.seen.filter(s => s.url.endsWith('/replies')).length, 0);
+});
+
+test('운명서재는 그대로: 자기 토큰으로 자기 문구만, 서로 섞이지 않는다', async () => {
+  const t = setup2();
+  await t.post(comment('c1', '사주', { media: 'vreel' }));
+  assert.match(t.dms()[0].body.message.text, /팔로우 확인해 주세요/);
+  assert.ok(t.seen.every(s => s.auth === 'Bearer tok-main' && s.url.startsWith('https://graph.facebook.com/')));
+  const n = t.seen.length, both = comment('c2', '사주', { from: 'u7', media: 'vreel' });
+  both.entry.push(mEntry(comment('c3', '2027', { from: 'u8', media: 'mreel' })).entry[0]);  // 두 계정 알림이 한 번에
+  await t.post(both);
+  assert.deepEqual(t.seen.slice(n).filter(s => s.url.endsWith('/messages')).map(s => [s.body.recipient.comment_id, s.auth]), [['c2', 'Bearer tok-main'], ['c3', 'Bearer tok-malang']]);
+});
+
+test('말랑: 토큰을 아직 안 넣었으면 아무것도 보내지 않는다, 서명이 틀리면 401', async () => {
+  const t = setup2({ env: { IG_DM_TOKEN_MALANG: '' } });
+  assert.equal((await t.post(mEntry(comment('c1', '2027', { media: 'mreel' })))).status, 200);
+  assert.equal(t.dms().length, 0);
+  const bad = setup2({ secret: 'wrong' });
+  assert.equal((await bad.post(mEntry(comment('c1', '2027', { media: 'mreel' })))).status, 401);
+  assert.equal(bad.seen.length, 0);
+  assert.equal(accountEnv({ IG_DM_TOKEN: 'main' }, 'malang').IG_DM_TOKEN, undefined);
+});
+
+test('말랑: 앱이 달라 시크릿이 따로여도 된다, 웹훅 등록 확인도 그대로', async () => {
+  const t = setup2({ env: { META_APP_SECRET_MALANG: 'second' }, secret: 'second' });
+  await t.post(mEntry(comment('c1', '2027', { media: 'mreel' })));
+  assert.equal(t.dms().length, 1);
+  assert.equal((await t.post(comment('c2', '사주', { media: 'vreel' }))).status, 401);   // 다른 앱 시크릿으로 운명서재 알림은 안 됨
+  const g = await t.handler(new Request('https://x.test/hooks/instagram?hub.mode=subscribe&hub.verify_token=verify-me&hub.challenge=77'));
+  assert.equal(await g.text(), '77');
+});
+
+test('말랑 문구: 메타 제한(1,000바이트·버튼 글 640자·버튼 이름 20자), 12띠 모두', () => {
+  for (const x of [mal.first_dm.text, mal.follow_gate.not_following.text, mal.follow_gate.thanks, ...mal.follow_gate.content, mal.final.text_no_link]) assert.ok(Buffer.byteLength(joinLines(x)) <= 1000);
+  assert.ok(joinLines(mal.final.text).length <= 640);
+  for (const b of [mal.first_dm.quick_replies[0].title, mal.final.button_title]) assert.ok([...b].length <= 20);
+  assert.equal(mal.first_dm.quick_replies[0].payload, mal.follow_gate.payload);
+  const all = mal.follow_gate.content.map(joinLines).join('\n');
+  for (const z of ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지']) assert.ok(all.includes(` ${z}: `), z);
+});
+
+// ── 직접 읽기(웹훅 없이) ──
+function poll({ comments = [], chats = [], follows = true, sendFail = 0, only } = {}) {
+  const calls = [], store = memStore(), T = Date.parse('2026-12-26T12:00:00Z');
+  const state = { comments, chats, follows, sendFail };
+  const graph = {
+    caption: async () => 'x #인생바뀜27', follows: async () => state.follows,
+    privateReply: async (id, m) => { calls.push(['first', id, m]); }, publicReply: async id => { calls.push(['reply', id]); },
+    send: async (id, m) => { if (state.sendFail > 0) { state.sendFail--; throw Error('2534022'); } calls.push(['send', id, m]); },
+  };
+  const read = { media: async () => [{ id: 'mreel', caption: 'x #인생바뀜27' }, { id: 'other', caption: '다른 글' }], comments: async id => (id === 'mreel' ? state.comments : assert.fail('다른 글은 읽지 않는다')), chats: async () => state.chats };
+  const run = makePoller({ env: { IG_USER_ID: MAL, SNS_SITE_LINK: 'on' }, store, configs: [mal], graph, read, only, now: () => T, sleep: async () => {}, random: () => 0, log: () => {} });
+  return { run, calls, state };
+}
+const pc = (id, text, username = 'guest', timestamp = '2026-12-26T11:59:00+0000') => ({ id, text, username, timestamp, from: { id: `id-${username}`, username } });
+const chat = (id, message, from = 'guest', created_time = '2026-12-26T11:59:00+0000') => ({ messages: { data: [{ id, message, created_time, from: { id: from === 'malang.saju' ? MAL : `id-${from}`, username: from } }] } });
+
+test('직접 읽기: 2027 댓글에 첫 디엠 한 번, 여러 번 돌아도 한 번. 우리 댓글·다른 말·7일 지난 댓글은 넘어간다', async () => {
+  const t = poll({ comments: [pc('c1', '2027'), pc('c2', '예쁘다', 'b'), pc('c3', "댓글에 '2027' 남겨줘!", 'malang.saju'), pc('c4', '2027', 'old', '2026-12-10T00:00:00+0000')] });
+  await t.run(); await t.run();
+  assert.deepEqual(t.calls.map(c => c.slice(0, 2)), [['first', 'c1'], ['reply', 'c1']]);
+});
+
+test('직접 읽기: 버튼 누른 디엠만 답한다. 팔로우 안 했으면 안내, 팔로우하고 다시 누르면 네 통', async () => {
+  const t = poll({ chats: [chat('m1', '지금 바로 확인하기'), chat('m2', '안녕하세요 문의요', 'b'), chat('m3', '지금 바로 확인하기', 'malang.saju'), chat('m4', '지금 바로 확인하기', 'old', '2026-12-25T00:00:00+0000')], follows: false });
+  await t.run(); await t.run();
+  assert.equal(t.calls.length, 1);
+  assert.match(t.calls[0][2].text, /팔로우가 안 보여/);
+  t.state.follows = true; t.state.chats = [chat('m5', '팔로우했어 🐑')];
+  await t.run(); await t.run();
+  assert.equal(t.calls.length, 5);
+  assert.equal(payloadForTitle([mal], '아무 말'), null);
+});
+
+test('직접 읽기: 막히면 다시 해 보고 다섯 번이면 그만, 시험 상대를 정하면 그 사람만', async () => {
+  const t = poll({ chats: [chat('m1', '지금 바로 확인하기')], sendFail: 2 });
+  await t.run(); await t.run(); assert.equal(t.calls.length, 0);
+  await t.run(); assert.equal(t.calls.length, 4);
+  const never = poll({ chats: [chat('m1', '지금 바로 확인하기')], sendFail: 99 });
+  for (let i = 0; i < 9; i++) await never.run();
+  assert.equal(never.state.sendFail, 94);
+  const one = poll({ comments: [pc('c1', '2027'), pc('c2', '2027', 'ying')], only: u => u === 'ying' });
+  await one.run();
+  assert.deepEqual(one.calls.filter(c => c[0] === 'first').map(c => c[1]), ['c2']);
+});
+
+test('서버: 버튼 뒤 디엠이 한 번 성공하기 전에는 새 댓글에 보내지 않고, 성공하면 저절로 모두에게 연다', async () => {
+  const T = Date.parse('2026-12-26T12:00:00Z'), sent = [], logs = [], store = memStore(); let block = true, reads = 0, chats = [];
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const graph = { caption: async () => 'x #인생바뀜27', follows: async () => true, privateReply: async id => { sent.push(id); }, publicReply: async () => {}, send: async () => { if (block) throw Error('2534022'); sent.push('s'); } };
+  const read = { media: async () => { reads++; return [{ id: 'mreel', caption: '#인생바뀜27' }]; }, comments: async () => [pc('c1', '2027')], chats: async () => chats };
+  const go = (env = { IG_DM_TOKEN_MALANG: 'tok' }) => pollAccounts({ env, store, configs: [mal, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: (...a) => logs.push(a.join(' ')) });
+  await go({ IG_DM_TOKEN: 'main' }); assert.match(logs[0], /토큰이 아직 없음/);           // 운명서재 토큰을 대신 쓰지 않는다
+  await go(); assert.deepEqual([sent.length, reads], [0, 0]);
+  chats = [chat('m1', '지금 바로 확인하기')]; await go(); assert.equal(sent.length, 0);
+  block = false; await go(); assert.equal(sent.length, 4);
+  await go(); assert.deepEqual(sent.slice(4), ['c1']);
+  store.data.set('lock/malang01', { at: T - 1000 }); reads = 0; await go(); assert.equal(reads, 0);   // 다른 쪽이 도는 중
+  store.data.set('lock/malang01', { at: T - 300e3 }); await go(); assert.equal(reads, 1);            // 멈춘 자물쇠는 푼다
+  assert.equal(store.data.has('lock/malang01'), false);
+});
+
+test('서버: 말랑 알림은 깨우기만 하고, 우리가 보낸 글·틀린 서명에는 깨우지 않는다. 운명서재 알림은 그대로', async () => {
+  let n = 0; const sent = [], store = memStore();
+  const graph = { caption: async () => '#이마을04', privateReply: async id => { sent.push(id); }, publicReply: async () => {}, send: async () => {}, follows: async () => true };
+  const h = makeIgDmAccounts({ env: { META_APP_SECRET: SECRET, IG_USER_ID: OWNER }, store, configs: [cfg4], graphFor: () => graph, wake: { [MAL]: async () => { n++; } }, sleep: async () => {}, log: () => {} });
+  const post = (b, sig) => { const raw = JSON.stringify(b); return h(new Request('https://x.test/hooks/instagram', { method: 'POST', headers: { 'X-Hub-Signature-256': sig ?? sign(raw) }, body: raw })); };
+  assert.equal((await post(mEntry(tap('MALANG01_OPEN')))).status, 200); assert.equal(n, 1);
+  await post(mEntry(tap('MALANG01_OPEN', { echo: true }))); assert.equal(n, 1);
+  assert.equal((await post(mEntry(tap('MALANG01_OPEN')), 'sha256=00')).status, 401); assert.equal(n, 1);
+  const both = comment('c2', '사주'); both.entry.push(mEntry(comment('c3', '2027')).entry[0]);
+  await post(both); assert.equal(n, 2); assert.deepEqual(sent, ['c2']);
 });

@@ -1,0 +1,85 @@
+// 메타 알림(웹훅) 없이, 우리 계정의 댓글과 디엠을 직접 읽어서 답한다. 댓글 알림은 앱 심사·사업자 인증이 있어야 오기 때문이다.
+// 처리(키워드·겹침 막기·팔로우 확인·문구)는 igdm.mjs 의 것을 그대로 쓴다. 한 번 부르면 한 바퀴 돈다.
+import { accountEnv, captionHas, graphClient, hasKeyword, makeIgDm } from './igdm.mjs';
+
+const DAY = 86400e3;
+// 읽은 디엠에는 버튼 값이 없고 글자만 있다. 버튼 글자로 값을 찾는다. 다른 글(손님이 쓴 말)은 건드리지 않는다.
+export function payloadForTitle(configs, text) {
+  const t = String(text || '').trim();
+  for (const c of configs) for (const q of [...(c.first_dm?.quick_replies || []), ...(c.follow_gate?.not_following?.quick_replies || [])]) if (q.title === t) return q.payload;
+  return null;
+}
+
+export function reader(env, fetchImpl = fetch) {
+  const host = (env.IG_DM_GRAPH || 'https://graph.facebook.com/v23.0').replace(/\/$/, ''), me = env.IG_USER_ID;
+  const get = async path => {
+    const r = await fetchImpl(`${host}/${path}`, { headers: { Authorization: `Bearer ${env.IG_DM_TOKEN}` } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Error(`graph ${path.split('?')[0]} ${r.status} ${JSON.stringify(j.error || j).slice(0, 300)}`);
+    return j.data || [];
+  };
+  return {
+    media: () => get(`${me}/media?fields=id,caption&limit=25`),
+    comments: id => get(`${id}/comments?fields=id,text,username,timestamp,from&limit=50`),
+    chats: () => get(`${me}/conversations?platform=instagram&fields=updated_time,messages.limit(5){id,created_time,from,message}&limit=25`),
+  };
+}
+
+export function makePoller({ env, store, configs, graph = graphClient({ ...env, IG_DM_SENDER: env.IG_DM_SENDER || env.IG_USER_ID }), read = reader(env), now = Date.now, only = () => true, since = 0, hold = false, maxTry = 5, log = console.log, ...rest }) {
+  let sent = 0;
+  const counted = { ...graph, send: async (...a) => { const r = await graph.send(...a); sent++; return r; } };
+  // hold: 버튼 뒤 디엠이 실제로 한 번 가기 전에는 새 댓글에 첫 디엠을 보내지 않는다(버튼을 눌러도 답이 없는 디엠을 막으려고). 한 번 가면 저절로 모두에게 열린다.
+  const openKey = `open/${configs[0]?.campaign}`;
+  const h = makeIgDm({ ...rest, env, store, graph: counted, config: configs, log });
+  const me = String(env.IG_USER_ID);
+  const failed = async (key, e, what) => {
+    const n = ((await store.get(`fail/${key}`))?.n || 0) + 1;
+    await store.set(`fail/${key}`, { n, error: String(e.message || e) });
+    log(`igdm ${what} 실패 (${n}번째)`, String(e.message || e));
+  };
+  const spent = async key => ((await store.get(`fail/${key}`))?.n || 0) >= maxTry;
+  return async () => {
+    const open = !hold || !!(await store.get(openKey));
+    for (const m of open ? await read.media() : []) {
+      const mine = configs.filter(c => (c.media_ids || []).includes(String(m.id)) || captionHas(m.caption, c.caption_tag));
+      if (!mine.length) continue;
+      for (const c of (await read.comments(m.id)).reverse()) {               // 오래된 댓글부터
+        const username = c.username || c.from?.username, at = Date.parse(c.timestamp), key = `comment/${c.id}`;
+        if (configs.some(x => x.username === username) || !only(username) || at < since || now() - at > 7 * DAY) continue;
+        if (!mine.some(x => hasKeyword(c.text, x.keyword)) || await store.get(key) || await spent(key)) continue;
+        try { await h.onComment({ id: c.id, text: c.text, from: { id: c.from?.id, username }, media: { id: m.id } }, me); }
+        catch (e) { await failed(key, e, '첫 디엠'); }
+      }
+    }
+    for (const chat of await read.chats()) {
+      const last = (chat.messages?.data || [])[0];                             // 가장 새 글이 손님의 버튼일 때만 답한다
+      if (!last || !last.from?.id || String(last.from.id) === me || configs.some(x => x.username === last.from.username)) continue;
+      const payload = payloadForTitle(configs, last.message), key = `tap/${last.id}`;
+      if (!payload || !only(last.from.username) || now() - Date.parse(last.created_time) > DAY || await store.get(key) || await spent(key)) continue;
+      sent = 0;
+      try { await h.onMessaging({ sender: { id: last.from.id }, message: { mid: last.id, quick_reply: { payload } } }, me); if (hold && !open && sent) { await store.set(openKey, { at: new Date(now()).toISOString() }); log('igdm 버튼 뒤 디엠 성공, 이제 모든 댓글에 답함'); } }
+      catch (e) {
+        await failed(key, e, '버튼 답');
+        if (!sent) await store.delete(key);                                    // 하나도 못 보냈을 때만 다시 해 본다 (같은 글을 두 번 보내지 않게)
+      }
+    }
+  };
+}
+
+// 서버에서 한 바퀴: poll 이 켜진 문구 파일만. 토큰이 없으면 조용히 지나간다. 예약 실행과 알림이 겹쳐도 한 번에 하나만 돈다.
+export async function pollAccounts({ env, store, configs, now = Date.now, log = console.log, ...rest }) {
+  for (const cfg of configs.filter(c => c.poll && c.ig_user_id)) {
+    const own = { ...accountEnv(env, cfg.account), IG_USER_ID: cfg.ig_user_id };
+    if (!own.IG_DM_TOKEN) { log(`igdm ${cfg.account}: 토큰이 아직 없음`); continue; }
+    const lock = `lock/${cfg.campaign}`, mine = { at: now() };
+    if (!(await store.setNew(lock, mine))) {
+      const held = await store.get(lock);
+      if (held && now() - held.at < 120e3) continue;                         // 다른 쪽이 돌고 있음
+      await store.delete(lock);                                                // 중간에 멈춘 자물쇠
+      if (!(await store.setNew(lock, mine))) continue;
+    }
+    try { await makePoller({ hold: true, ...rest, env: own, store, configs: [cfg], now, log })(); }
+    catch (e) { log(`igdm ${cfg.account} 읽기 실패`, String(e.message || e)); }
+    finally { await store.delete(lock); }
+  }
+}
