@@ -49,7 +49,8 @@ test('첫 화면 선물하기 버튼과 지금 답 반영', () => {
 });
 test('검색·카드·무료 분석: 단계 수 대신 무료 미리보기, 무료 분석에서 바로 정보 확인으로', () => {
   assert.ok(!html.includes('${p.steps}단계'));
-  assert.ok(html.includes('card-free') && html.includes('무료로 미리보기 →'));
+  // 사장님 2026-12-26: 무료 사주 결과의 링크는 '무료 미리보기' 대신 '○○ 보러 가기'
+  assert.ok(html.includes('card-free') && html.includes('나의 ${esc(p.short)} 보러 가기 →') && !html.includes('미리보기는 무료'));
   assert.ok(html.includes('href="#/f/${p.id}/info" data-taster-product'));
 });
 test('상품별 공유 페이지와 짧은 주소', () => {
