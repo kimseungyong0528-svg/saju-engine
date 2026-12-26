@@ -25,11 +25,11 @@ export function reader(env, fetchImpl = fetch) {
   };
 }
 
-export function makePoller({ env, store, configs, graph = graphClient({ ...env, IG_DM_SENDER: env.IG_DM_SENDER || env.IG_USER_ID }), read = reader(env), now = Date.now, only = () => true, since = 0, hold = false, maxTry = 5, log = console.log, ...rest }) {
+export function makePoller({ env, store, configs, graph = graphClient({ ...env, IG_DM_SENDER: env.IG_DM_SENDER || env.IG_USER_ID }), read = reader(env), now = Date.now, only = () => true, since = 0, hold = false, trial = 2, maxTry = 5, log = console.log, ...rest }) {
   let sent = 0;
   const counted = { ...graph, send: async (...a) => { const r = await graph.send(...a); sent++; return r; } };
-  // hold: 버튼 뒤 디엠이 실제로 한 번 가기 전에는 새 댓글에 첫 디엠을 보내지 않는다(버튼을 눌러도 답이 없는 디엠을 막으려고). 한 번 가면 저절로 모두에게 열린다.
-  const openKey = `open/${configs[0]?.campaign}`;
+  // hold: 버튼 뒤 디엠이 실제로 한 번 가기 전에는 첫 디엠을 trial 통까지만 보낸다(버튼을 눌러도 답이 없는 디엠이 퍼지지 않게). 한 번 가면 저절로 모두에게 열린다.
+  const openKey = `open/${configs[0]?.campaign}`, trialKey = `trial/${configs[0]?.campaign}`;
   const h = makeIgDm({ ...rest, env, store, graph: counted, config: configs, log });
   const me = String(env.IG_USER_ID);
   const failed = async (key, e, what) => {
@@ -40,14 +40,18 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
   const spent = async key => ((await store.get(`fail/${key}`))?.n || 0) >= maxTry;
   return async () => {
     const open = !hold || !!(await store.get(openKey));
-    for (const m of open ? await read.media() : []) {
+    let left = open ? Infinity : trial - ((await store.get(trialKey))?.n || 0);
+    for (const m of left > 0 ? await read.media() : []) {
       const mine = configs.filter(c => (c.media_ids || []).includes(String(m.id)) || captionHas(m.caption, c.caption_tag));
       if (!mine.length) continue;
       for (const c of (await read.comments(m.id)).reverse()) {               // 오래된 댓글부터
         const username = c.username || c.from?.username, at = Date.parse(c.timestamp), key = `comment/${c.id}`;
         if (configs.some(x => x.username === username) || !only(username) || at < since || now() - at > 7 * DAY) continue;
-        if (!mine.some(x => hasKeyword(c.text, x.keyword)) || await store.get(key) || await spent(key)) continue;
-        try { await h.onComment({ id: c.id, text: c.text, from: { id: c.from?.id, username }, media: { id: m.id } }, me); }
+        if (!mine.some(x => hasKeyword(c.text, x.keyword)) || left <= 0 || await store.get(key) || await spent(key)) continue;
+        try {
+          await h.onComment({ id: c.id, text: c.text, from: { id: c.from?.id, username }, media: { id: m.id } }, me);
+          if (!open) { left--; await store.set(trialKey, { n: trial - left }); }
+        }
         catch (e) { await failed(key, e, '첫 디엠'); }
       }
     }

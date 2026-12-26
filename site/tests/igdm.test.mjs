@@ -500,17 +500,19 @@ test('직접 읽기: 막히면 다시 해 보고 다섯 번이면 그만, 시험
   assert.deepEqual(one.calls.filter(c => c[0] === 'first').map(c => c[1]), ['c2']);
 });
 
-test('서버: 버튼 뒤 디엠이 한 번 성공하기 전에는 새 댓글에 보내지 않고, 성공하면 저절로 모두에게 연다', async () => {
+test('서버: 버튼 뒤 디엠이 한 번 성공하기 전에는 첫 디엠을 두 통까지만 보내고, 성공하면 저절로 모두에게 연다', async () => {
   const T = Date.parse('2026-12-26T12:00:00Z'), sent = [], logs = [], store = memStore(); let block = true, reads = 0, chats = [];
   store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
   const graph = { caption: async () => 'x #인생바뀜27', follows: async () => true, privateReply: async id => { sent.push(id); }, publicReply: async () => {}, send: async () => { if (block) throw Error('2534022'); sent.push('s'); } };
-  const read = { media: async () => { reads++; return [{ id: 'mreel', caption: '#인생바뀜27' }]; }, comments: async () => [pc('c1', '2027')], chats: async () => chats };
+  const read = { media: async () => { reads++; return [{ id: 'mreel', caption: '#인생바뀜27' }]; }, comments: async () => ['d', 'c', 'b', 'a'].map(u => pc(`c-${u}`, '2027', u)), chats: async () => chats };
   const go = (env = { IG_DM_TOKEN_MALANG: 'tok' }) => pollAccounts({ env, store, configs: [mal, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: (...a) => logs.push(a.join(' ')) });
   await go({ IG_DM_TOKEN: 'main' }); assert.match(logs[0], /토큰이 아직 없음/);           // 운명서재 토큰을 대신 쓰지 않는다
-  await go(); assert.deepEqual([sent.length, reads], [0, 0]);
-  chats = [chat('m1', '지금 바로 확인하기')]; await go(); assert.equal(sent.length, 0);
-  block = false; await go(); assert.equal(sent.length, 4);
-  await go(); assert.deepEqual(sent.slice(4), ['c1']);
+  assert.equal(reads, 0);
+  await go(); assert.deepEqual(sent, ['c-a', 'c-b']);                                    // 오래된 댓글부터 두 통
+  await go(); assert.equal(sent.length, 2);
+  chats = [chat('m1', '지금 바로 확인하기')]; await go(); assert.equal(sent.length, 2);
+  block = false; await go(); assert.equal(sent.length, 6);
+  await go(); assert.deepEqual(sent.slice(6), ['c-c', 'c-d']);
   store.data.set('lock/malang01', { at: T - 1000 }); reads = 0; await go(); assert.equal(reads, 0);   // 다른 쪽이 도는 중
   store.data.set('lock/malang01', { at: T - 300e3 }); await go(); assert.equal(reads, 1);            // 멈춘 자물쇠는 푼다
   assert.equal(store.data.has('lock/malang01'), false);
