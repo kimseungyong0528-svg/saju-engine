@@ -1708,6 +1708,45 @@ mark{background:linear-gradient(transparent 55%,#e6c77a88 55%);color:inherit}
 .is-cover .layered-story:has(.cw-cover-video) .story-shade,.is-cover .layered-story:has(.cw-cover-video) .story-person-position{display:none}
 .scene-flow.is-cover:has(.cw-cover-video) .next-btn{background:linear-gradient(180deg,#fdf0c8 0%,#fcd99a 45%,#e9b46e 100%)!important;color:#2a1a08!important;border:1px solid #f7dca0!important;box-shadow:0 0 18px #fcc98740,inset 0 1px 0 #fff8!important;font-weight:800}
 .cw-line{display:inline-block;white-space:nowrap}.cw-ch{display:inline-block;opacity:0;transform:translateY(.55em);animation:cwWave 420ms cubic-bezier(.22,1.2,.36,1) forwards}.cw-wave-done .cw-ch{animation:none;opacity:1;transform:none}@keyframes cwWave{to{opacity:1;transform:none}}
+</style><style id="light-home">
+/* 첫 화면 흰 바탕 다시 짜기 (사장님 2026-12-26): 상자는 흰 카드+옅은 그림자, 띠 그림은 위쪽 사진 칸으로(자르기만, 늘리지 않음), 글은 진한 색, 낱말 안에서 줄 안 바꿈 */
+.shell:not(.flow) .banner.palace-banner{padding:0 22px 22px!important;background:#fff!important;border:1px solid #ece5d6!important;border-radius:18px!important;box-shadow:0 6px 22px #2b1d0a14!important}
+.shell:not(.flow) .banner.palace-banner::before{content:'';display:block;height:128px;margin:0 -22px 18px;background:var(--palace-bg) center 62%/cover no-repeat;border-radius:17px 17px 0 0}
+.shell:not(.flow) .gift-banner.palace-banner::before{background-position:center 72%}
+.shell:not(.flow) .banner.palace-banner .eyebrow{display:inline-block;padding:4px 10px;border-radius:999px;font-size:14px!important;font-weight:800;letter-spacing:0}
+.shell:not(.flow) .taster-banner .eyebrow{background:#fdecee;color:#c8102e!important}
+.shell:not(.flow) .gift-banner .eyebrow{background:#f7efdc;color:#7a5410!important}
+.shell:not(.flow) .banner.palace-banner h3{color:#111!important;margin:10px 0 8px}
+.shell:not(.flow) .banner.palace-banner p{color:#555!important;word-break:keep-all}
+.shell:not(.flow) .banner.palace-banner .taster-cta{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:16px;border-radius:12px;font-size:17px}
+.shell:not(.flow) .taster-banner .taster-cta{background:#e02a48;color:#fff!important;box-shadow:0 4px 12px #e02a4833}
+.shell:not(.flow) .gift-banner .taster-cta{background:#2a2117;color:#fff!important}
+.shell:not(.flow) .ts-card{background:#fff!important;border:1px solid #ece5d6!important;border-radius:18px!important;box-shadow:0 6px 22px #2b1d0a14!important}
+.shell:not(.flow) .ts-card .ts-eye{color:#7a5410!important}
+.shell:not(.flow) .ts-card .ts-big{color:#111!important}
+.shell:not(.flow) .ts-card .ts-big b{color:#b07d12!important}
+.shell:not(.flow) .ts-card .ts-facts li{border-color:#efe9dd!important}
+.shell:not(.flow) .ts-card .ts-facts b{color:#111!important}
+.shell:not(.flow) .ts-card .ts-facts span{color:#444!important;word-break:keep-all}
+.shell:not(.flow) .ts-card .ts-more{color:#7a5410!important}
+.shell:not(.flow) .trust-box{background:#fff!important;border:1px solid #ece5d6!important;border-radius:18px!important;box-shadow:0 6px 22px #2b1d0a14!important}
+.shell:not(.flow) .trust-box .eyebrow{color:#7a5410!important}
+.shell:not(.flow) .trust-box h2{color:#111!important}
+.shell:not(.flow) .trust-box h2 em{color:#b07d12!important}
+.shell:not(.flow) .trust-box h3{color:#111!important;padding-left:10px;border-left:4px solid #b07d12}
+.shell:not(.flow) .trust-box :is(p,li,span,b,strong,h2,h3){word-break:keep-all}
+.shell:not(.flow) .trust-box li{border-color:#efe9dd!important}
+.shell:not(.flow) .trust-box li b{color:#111!important}
+.shell:not(.flow) .trust-box li span{color:#555!important}
+.shell:not(.flow) .trust-sources li b::before{color:#b07d12!important}
+.shell:not(.flow) .trust-box .trust-stats>div{background:#faf7f0!important;border:1px solid #efe9dd!important}
+.shell:not(.flow) .trust-box .trust-stats strong{color:#b07d12!important}
+.shell:not(.flow) .trust-box .trust-stats span{color:#444!important}
+.shell:not(.flow) .trust-box .trust-close{border-color:#ece5d6!important}
+.shell:not(.flow) .trust-box .trust-close strong{color:#111!important}
+.shell:not(.flow) :is(.banner.palace-banner,.ts-card,.ts-refund,.trust-box) :is(p,span,small,b,strong,h2,h3){text-wrap:pretty}
+.shell:not(.flow) .trust-box .trust-stats{grid-template-columns:1fr}
+.shell:not(.flow) .trust-box .trust-stats>div{padding:14px 16px}
 </style><style id="cw-report-look">
 /* 2026-12-06 사장님: 상세페이지 표(사주표·대운표·오행·12년 지도)를 실제 리포트 디자인(한지·이중 테두리·붉은 막대 제목·명조)으로 */
 .cw-card.cw-chart,.cw-card.cw-dw,.cw-card.cw-el{background:#f1e9d6;border:4px double #3a2e22;border-radius:3px;box-shadow:none;padding:20px 14px;color:#1f1b16}
@@ -8474,4 +8513,4 @@ window.addEventListener('hashchange',render);render();
 </script><script>/* 글자 크기 안전망 (2026-11-05): 어떤 화면이든 15px 아래로 그려지는 글자는 15px로 올린다. */
 (function(){var busy=false;function floor(){busy=false;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),seen=new Set();while(w.nextNode()){var t=w.currentNode,el=t.parentElement;if(!el||seen.has(el)||!t.textContent.trim())continue;seen.add(el);if(el.closest('svg,.rv-blur,.rv-fade,.rv-blur-more,[aria-hidden="true"],script,style'))continue;var fs=parseFloat(getComputedStyle(el).fontSize);if(fs&&fs<15)el.style.setProperty('font-size','15px','important')}}
 function later(){if(busy)return;busy=true;requestAnimationFrame(function(){setTimeout(floor,30)})}
-new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',later);later()})();</script><script>/* 2026-12-24 사장님 "버튼 밑 검은 여백": 브라우저가 아래 칸을 theme-color(검정)로 칠함 → 화면 맨 아래 색으로 맞춤 */(function(){var m=document.querySelector('meta[name=theme-color]');if(!m)return;function bgAt(e){while(e&&e!==document.documentElement){var cs=getComputedStyle(e);if(/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(e.tagName)||cs.backgroundImage!=='none')return '#000000';var c=cs.backgroundColor;if(c&&c!=='transparent'&&!/^rgba\(.*,\s*0\)$/.test(c))return c;e=e.parentElement}return getComputedStyle(document.body).backgroundColor||'#fff'}function f(){var e=document.elementFromPoint(innerWidth/2,innerHeight-2);var c=bgAt(e);if(m.content!==c)m.content=c}var t,t2;function q(){clearTimeout(t);clearTimeout(t2);t=setTimeout(f,120);t2=setTimeout(f,700)}addEventListener('hashchange',function(){q();setTimeout(f,700);setTimeout(f,1500)});addEventListener('scroll',q,{passive:true});addEventListener('load',f);setTimeout(f,500);setTimeout(f,1500)})();</script></body></html>
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',later);later()})();</script><script>/* 2026-12-24 사장님 "버튼 밑 검은 여백": 브라우저가 아래 칸을 theme-color(검정)로 칠함 → 화면 맨 아래 색으로 맞춤 */(function(){var m=document.querySelector('meta[name=theme-color]');if(!m)return;function bgAt(e){while(e&&e!==document.documentElement){var cs=getComputedStyle(e);if(/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(e.tagName)||cs.backgroundImage!=='none')return '#000000';var c=cs.backgroundColor;if(c&&c!=='transparent'&&!/^rgba\(.*,\s*0\)$/.test(c))return c;e=e.parentElement}return getComputedStyle(document.body).backgroundColor||'#fff'}function f(){var e=document.elementFromPoint(innerWidth/2,innerHeight-2);var c=bgAt(e);if(m.content!==c)m.content=c}var t,t2;function q(){clearTimeout(t);clearTimeout(t2);t=setTimeout(f,120);t2=setTimeout(f,700)}addEventListener('hashchange',function(){q();setTimeout(f,700);setTimeout(f,1500)});addEventListener('scroll',q,{passive:true});addEventListener('load',f);setTimeout(f,500);setTimeout(f,1500)})();</script><script id="light-home-wrap">/* 첫 화면 상자 글: 마지막 줄에 낱말 하나만 남지 않게 마지막 두 낱말을 붙인다(사장님 줄바꿈 규칙, 2026-12-26) */(function(){var Q='.palace-banner p,.palace-banner h3,.ts-card p,.ts-facts span,.ts-refund b,.ts-refund small,.trust-box p,.trust-box li span,.trust-box h2,.trust-box h3,.trust-stats span,.trust-close strong';var P=['무료 분석','그 시절','10,000개 모두'];function fix(){document.querySelectorAll(Q).forEach(function(e){if(e.dataset.lw)return;e.dataset.lw=1;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),t=[],n;while(n=w.nextNode()){P.forEach(function(x){if(n.data.indexOf(x)>=0)n.data=n.data.split(x).join(x.replace(' ','\u00a0'))});t.push(n)}for(var i=t.length-1;i>=0;i--){var d=t[i].data,j=d.replace(/\s+$/,'').lastIndexOf(' ');if(j>0){t[i].data=d.slice(0,j)+'\u00a0'+d.slice(j+1);break}if(/\S/.test(d)&&i<t.length-1)break}})}new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',fix)})();</script></body></html>
