@@ -1825,6 +1825,15 @@ mark{background:linear-gradient(transparent 55%,#e6c77a88 55%);color:inherit}
 .shell .taster-quick .qi-bg,.taster-quick .qi-bg{filter:none!important;transform:none!important;background-size:100% auto!important}
 .taster-quick .qi-bg:after{background:linear-gradient(180deg,#160b1f00 0,#160b1f40 60px,#160b1fee 96px,#160b1f 112px,#160b1f 100%)}
 .taster-quick .taster-intro :is(h1,p){text-shadow:0 2px 8px #000c,0 0 2px #000}
+</style><style id="co-trim">
+/* 결제 화면 (사장님 2026-12-26): 위 '상품 고르기'에 묶음이 있으니 '함께 받아 보기' 목록은 빼고, 고른 리포트의 질문만 남긴다(질문을 안 채우면 결제가 안 됨). 맨 아래 환불·사업자 안내 칸(co-trust)도 뺀다. 구매 조건 동의(환불 규정)와 맨 밑 사업자 정보는 그대로. */
+.co2 .bundle-x:not(:has(input[name=extra]:checked)){display:none!important}
+.co2 .bundle-x>:is(.co-h,.co-bundle-sub,.co-save,.co-more-btn,.co-bundle-note){display:none!important}
+.co2 .bundle-x .bundle-list.co-rest{display:flex!important}
+.co2 .bundle-x .bundle-row:not(:has(input[name=extra]:checked)){display:none!important}
+.co2 .bundle-x .bundle-item{pointer-events:none}
+.co2 .bundle-x .bundle-item input,.co2 .bundle-x .bundle-item .bundle-price{display:none!important}
+.co2 .ul.co-trust,.co2 .co-trust{display:none!important}
 </style><style id="cw-report-look">
 /* 2026-12-06 사장님: 상세페이지 표(사주표·대운표·오행·12년 지도)를 실제 리포트 디자인(한지·이중 테두리·붉은 막대 제목·명조)으로 */
 .cw-card.cw-chart,.cw-card.cw-dw,.cw-card.cw-el{background:#f1e9d6;border:4px double #3a2e22;border-radius:3px;box-shadow:none;padding:20px 14px;color:#1f1b16}
