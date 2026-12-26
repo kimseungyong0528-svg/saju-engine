@@ -1749,6 +1749,75 @@ mark{background:linear-gradient(transparent 55%,#e6c77a88 55%);color:inherit}
 .shell:not(.flow) :is(.banner.palace-banner,.ts-card,.ts-refund,.trust-box) :is(p,span,small,b,strong,h2,h3){text-wrap:pretty}
 .shell:not(.flow) .trust-box .trust-stats{grid-template-columns:1fr}
 .shell:not(.flow) .trust-box .trust-stats>div{padding:14px 16px}
+</style><style id="taster-webtoon">
+/* 무료 사주 화면 웹툰식 흰 바탕 (사장님 2026-12-26 "웹툰 형식인데 너무 실사화"): 실사 사진 → 평생총운 금월선녀 웹툰 그림, 어두운 상자 → 흰 카드 */
+.shell:not(.flow) .taster-banner.palace-banner::before{background:url(assets/cw/lifetime-03.webp) center 15%/cover no-repeat}
+.shell:not(.flow) .gift-banner.palace-banner::before{background:url(assets/cw/newyear-03.webp) center 13%/cover no-repeat}
+.shell:not(.flow) .banner.palace-banner::before{height:150px}
+.taster-result{background:#fff}
+.taster-result .rv-portrait-bg i{background:linear-gradient(180deg,#fff0 0%,#fff0 55%,#fffc 74%,#fff 88%)}
+.taster-result .rv-portrait-quote{color:#1a1a1a!important;text-shadow:0 0 10px #fff,0 0 4px #fff!important}
+.taster-result .taster-chart .tc-col{background:#fff;border:1px solid #e6dcc8;box-shadow:0 3px 10px #2b1d0a0f}
+.taster-result .taster-chart .tc-col.me{border:2px solid #b07d12;background:#fffaf0}
+.taster-result .taster-chart .tc-col small{color:#7a6a4a!important}
+.taster-result .taster-chart .tc-col b{color:#111}
+.taster-result .taster-chart .tc-col span{color:#333}
+.taster-result .taster-chart .tc-col em{background:#b07d12;color:#fff}
+.taster-result .taster-note{color:#444!important}
+.taster-result :is(.taster-box,.taster-item,.taster-others,.taster-mail){background:#fff;border:1px solid #ece5d6;border-radius:16px;box-shadow:0 6px 22px #2b1d0a14;color:#222}
+.taster-result .taster-ilju{display:block;width:100%;max-width:340px;height:auto;margin:-4px auto 14px;border-radius:12px;box-shadow:0 4px 14px #0002}
+.taster-result .taster-box h3{color:#111}
+.taster-result .tb-item strong{color:#7a5410}
+.taster-result .tb-item p{color:#333!important;word-break:keep-all}
+.taster-result .tb-bar span{color:#333}
+.taster-result .tb-bar i{background:#f0ebe1}
+.taster-result .tb-bar i b{background:#c9a24a}
+.taster-result .tb-bar.lack i b{background:#e0566b}
+.taster-result .tb-bar.many i b{background:#3f8fd8}
+.taster-result .tb-bar em{color:#555}
+.taster-result .taster-head{display:flex;align-items:center;gap:8px;color:#111;border-left:0;padding-left:0}
+.taster-result .taster-sd{width:46px;height:46px;flex:0 0 46px;object-fit:contain}
+.taster-result .taster-item.good{border-top:4px solid #2e9e63}
+.taster-result .taster-item.bad{border-top:4px solid #e02a48}
+.taster-result .taster-rank span{color:#1f7a4a}
+.taster-result .taster-item.bad .taster-rank span{color:#c8102e}
+.taster-result .taster-rank h3{color:#111}
+.taster-result .taster-item p{color:#333!important;word-break:keep-all}
+.taster-result .taster-item p.taster-hook{color:#111!important}
+.taster-result .taster-item.good .taster-more{color:#1f7a4a}
+.taster-result .taster-more{color:#c8102e}
+.taster-result .taster-pick{position:relative;background:#fffaf0;border:2px solid #d9b45a;color:#222;box-shadow:0 6px 22px #2b1d0a14}
+.taster-result .taster-pick .taster-sd{display:block;width:56px;height:56px;margin:-6px 0 2px}
+.taster-result .taster-pick .eyebrow{color:#7a5410!important}
+.taster-result .taster-pick strong{color:#111;font-size:clamp(20px,5.6vw,24px)}
+.taster-result .taster-pick .tp-why{color:#111!important}
+.taster-result .taster-pick :is(p,li){color:#333!important}
+.taster-result .taster-pick .tp-price{color:#111!important}
+.taster-result .tp-why em.good,.taster-result .taster-others .tos-tag.good{background:#e3f5ea;color:#1f7a4a}
+.taster-result .tp-why em.bad,.taster-result .taster-others .tos-tag.bad{background:#fde8ec;color:#c8102e}
+.taster-result .taster-pick-cta{background:#e02a48;color:#fff}
+.taster-result .taster-others h3{color:#111}
+.taster-result .taster-others .tos-sub{color:#555!important}
+.taster-result .taster-others .tos-row{border-top-color:#efe9dd;color:#222}
+.taster-result .taster-others .tos-row b{color:#111}
+.taster-result .taster-others .tos-line{color:#444}
+.taster-result .taster-others .tos-go{color:#7a5410}
+.taster-result .taster-mail h3{color:#111}
+.taster-result .taster-mail>p{color:#444!important}
+.taster-result .tm-field span{color:#333}
+.taster-result .tm-field input{background:#fff!important;border:1px solid #d8d2c6!important;color:#111!important}
+.taster-result .tm-check{color:#444}
+.taster-result .tm-check span{color:#444}
+.taster-result .tm-check b,.taster-result .tm-check a{color:#7a5410!important}
+.taster-result .tm-send{background:#2a2117;color:#fff}
+.taster-result .tm-msg.ok{color:#1f7a4a}.taster-result .tm-msg.bad{color:#c8102e}
+.taster-result .taster-lifetime{background:linear-gradient(90deg,#1c0d24 0%,#1c0d24 36%,#1c0d24b0 60%,#1c0d2410 100%),url(assets/cw/lifetime-cover-bg.webp) right 30%/62% auto no-repeat,#1c0d24;border:0;box-shadow:0 6px 22px #2b1d0a22}
+.taster-result .taster-lifetime .eyebrow{color:#e6c77a!important}
+.taster-result .taster-lifetime strong{color:#fff!important}
+.taster-result .taster-lifetime span:last-child{color:#e6c77a!important}
+.taster-result .taster-all p{color:#111!important}
+.taster-result .taster-all a{color:#333;background:#fff;border:1px solid #d9cfba}
+.taster-result :is(.taster-box,.taster-item,.taster-pick,.taster-others,.taster-mail,.taster-lifetime) :is(p,span,strong,h3,li,b){text-wrap:pretty}
 </style><style id="cw-report-look">
 /* 2026-12-06 사장님: 상세페이지 표(사주표·대운표·오행·12년 지도)를 실제 리포트 디자인(한지·이중 테두리·붉은 막대 제목·명조)으로 */
 .cw-card.cw-chart,.cw-card.cw-dw,.cw-card.cw-el{background:#f1e9d6;border:4px double #3a2e22;border-radius:3px;box-shadow:none;padding:20px 14px;color:#1f1b16}
@@ -7428,7 +7497,7 @@ async function tasterLoad(){if(!tasterLib){const json=u=>fetch(u).then(r=>{if(!r
 function tasterItem(a,kind,i){const p=isLive(a.product)?pById(a.product):pById('lifetime');/* 사장님 2026-12-22: 팔지 않는 상품(건강·직장·사업)의 운은 평생총운으로 잇는다(평생총운 리포트가 6가지를 모두 다시 짚는다) */return `<article class="taster-item ${kind}"><div class="taster-rank"><span>${kind==='good'?'좋은 운':'조심할 운'} ${i+1}위</span><h3>${esc(a.title)}</h3></div><p>${esc(a.text)}</p><p class="taster-hook">${esc(a.hook)}</p><a class="taster-more" href="#/f/${p.id}/info" data-taster-product="${p.id}">나의 ${esc(p.short)} 무료로 미리보기 →</a></article>`}
 function tasterChart(r){const c=r.chart;
  return `<div class="taster-chart">${c.columns.map(x=>`<div class="tc-col${x.me?' me':''}"><small>${x.label}</small><b>${x.hanja?esc(x.hanja[0]):'?'}</b><b>${x.hanja?esc(x.hanja[1]):'?'}</b><span>${x.ko?esc(x.ko):'모름'}</span>${x.me?'<em>나</em>':''}</div>`).join('')}</div><p class="taster-note">${esc(r.name)} 님이 태어난 해·달·날·시를 여덟 글자로 바꾼 것이 사주팔자입니다. ${esc(r.name)} 님은 ${esc(c.zodiac)}띠입니다.${c.columns[0].hanja?'':' 태어난 시간을 몰라서 시 자리는 비워 두었습니다.'}</p>
- <section class="taster-box"><h3>${esc(r.name)} 님 사주 한눈에 보기</h3>${c.items.map(it=>`<div class="tb-item"><strong>${esc(it.head)}</strong><p>${esc(it.text)}</p></div>`).join('')}<div class="tb-bars">${c.elements.map(e=>`<div class="tb-bar ${e.status}"><span>${esc(e.word)}</span><i><b style="width:${Math.min(100,e.pct*2)}%"></b></i><em>${e.pct}%</em></div>`).join('')}</div></section>`}
+ <section class="taster-box">${(d=>d&&d.ko&&typeof CW_ILJU!=='undefined'&&CW_ILJU.includes(d.ko)?`<img class="taster-ilju" src="assets/cw/res/ilju-${esc(d.ko)}.webp" alt="${esc(d.ko)}일주 카드" width="340" height="280" decoding="async">`:'')(c.columns.find(x=>x.me))}<h3>${esc(r.name)} 님 사주 한눈에 보기</h3>${c.items.map(it=>`<div class="tb-item"><strong>${esc(it.head)}</strong><p>${esc(it.text)}</p></div>`).join('')}<div class="tb-bars">${c.elements.map(e=>`<div class="tb-bar ${e.status}"><span>${esc(e.word)}</span><i><b style="width:${Math.min(100,e.pct*2)}%"></b></i><em>${e.pct}%</em></div>`).join('')}</div></section>`}
 // 무료 결과 공유 카드(자청 기획안 H-2, 2026-11-05, 그림은 금월선녀 master): 좋은 운 1위를 인스타 스토리 크기(1080×1920) 그림으로 저장·공유. 글은 결과 화면 그대로(제1조항). 링크는 /s(공유로 온 손님 꼬리표).
 // 무료 결과 '금월선녀가 고른 다음 한 권'과 나머지 운 안내(사장님 2026-11-06): 좋은 운 1위의 리포트를 크게, 사주 이름을 짚어 결과와 이어 준다.
 // 공유 카드 자리는 나머지 다섯 운을 그 사람 결과(순위·좋은/조심)대로 안내하는 칸으로 바꿨다.
@@ -7445,7 +7514,7 @@ business:{good:'{n} 님 사주에는 혼자 결정하고 버티는 힘이 있어
 health:{good:'{n} 님 사주에는 몸을 받쳐 주는 기운이 있어요. 건강운은 몸이 힘을 받는 해와, 오래 지키는 생활 리듬을 짚어 드려요.',bad:'{n} 님 사주에는 한 기운이 모자라 먼저 지치기 쉬운 자리가 있어요. 건강운은 무리하면 안 되는 해와, 내 몸에 맞는 생활 리듬을 짚어 드려요.',free:'내 건강운 점수와 가장 가까운 좋은 해',row:{good:'몸이 힘을 받는 해와 생활 리듬',bad:'무리하면 안 되는 해와 생활 리듬'}}};
 function tasterPickHtml(r){const all=[...r.good.map((a,i)=>[a,'good',i+1]),...r.bad.map((a,i)=>[a,'bad',i+1])].filter(([a])=>isLive(a.product)&&TP_COPY[a.product]);const c=all;/* 사장님 2026-11-06: 좋은 운 1위부터 크게 보여 준다(순위 그대로) */const n=esc(r.name),K={good:'좋은 운',bad:'조심할 운'};let html='';
 // 광고로 특정 상품에 들어온 손님만 그 상품을 큰 카드로(사장님 2026-11-06 2-5). 무료 사주 광고(/df, /t, /i …)로 온 손님은 좋은 운 1위 그대로.
-const adP=AD_PRODUCT[typeof savedFrom==='function'?savedFrom():''],pick=(adP&&c.find(x=>x[0].product===adP))||c[0];if(pick){const [a,k,rank]=pick,pp=pById(a.product),C=TP_COPY[pp.id];html+=`<a class="taster-pick" href="#/f/${pp.id}/info" data-taster-product="${pp.id}"><span class="eyebrow">금월선녀가 고른 다음 한 권</span><strong>${n} 님은<br>${esc(pp.short)}부터 보세요</strong><p class="tp-why"><em class="${k}">${K[k]} ${rank}위</em>'${esc(a.title)}' 운은 ${esc(pp.short)}에서 자세히 봐요.</p><p>${esc(C[k].replace('{n}',r.name))}</p><ul><li>무료로 공개: ${esc(C.free)}</li><li>방금 넣은 생일 그대로, 다시 입력 없이</li></ul><p class="tp-price">전체 리포트 ${money(pp.price)} · 미리보기는 무료</p><span class="taster-pick-cta">내 ${esc(pp.short)} 무료 미리보기 →</span></a>`}const rest=all.filter(x=>x!==pick);if(rest.length)html+=`<section class="taster-others"><h3>${n} 님 결과에 맞춘<br>다른 리포트 ${rest.length}개</h3><p class="tos-sub">무료 결과에 나온 운마다, 이어서 볼 리포트를 골라 뒀어요.</p>${rest.map(([a,k,rank])=>{const pp=pById(a.product);return `<a class="tos-row" href="#/f/${pp.id}/info" data-taster-product="${pp.id}"><span class="tos-tag ${k}">${K[k]} ${rank}위 · ${esc(a.title)}</span><b>${esc(pp.short)}</b><span class="tos-line">${esc(TP_COPY[pp.id].row[k])}</span><span class="tos-go">무료 미리보기 →</span></a>`}).join('')}</section>`;return html}
+const adP=AD_PRODUCT[typeof savedFrom==='function'?savedFrom():''],pick=(adP&&c.find(x=>x[0].product===adP))||c[0];if(pick){const [a,k,rank]=pick,pp=pById(a.product),C=TP_COPY[pp.id];html+=`<a class="taster-pick" href="#/f/${pp.id}/info" data-taster-product="${pp.id}"><img class="taster-sd" src="assets/cw/res/lt-sd3.webp" alt="" aria-hidden="true"><span class="eyebrow">금월선녀가 고른 다음 한 권</span><strong>${n} 님은<br>${esc(pp.short)}부터 보세요</strong><p class="tp-why"><em class="${k}">${K[k]} ${rank}위</em>'${esc(a.title)}' 운은 ${esc(pp.short)}에서 자세히 봐요.</p><p>${esc(C[k].replace('{n}',r.name))}</p><ul><li>무료로 공개: ${esc(C.free)}</li><li>방금 넣은 생일 그대로, 다시 입력 없이</li></ul><p class="tp-price">전체 리포트 ${money(pp.price)} · 미리보기는 무료</p><span class="taster-pick-cta">내 ${esc(pp.short)} 무료 미리보기 →</span></a>`}const rest=all.filter(x=>x!==pick);if(rest.length)html+=`<section class="taster-others"><h3>${n} 님 결과에 맞춘<br>다른 리포트 ${rest.length}개</h3><p class="tos-sub">무료 결과에 나온 운마다, 이어서 볼 리포트를 골라 뒀어요.</p>${rest.map(([a,k,rank])=>{const pp=pById(a.product);return `<a class="tos-row" href="#/f/${pp.id}/info" data-taster-product="${pp.id}"><span class="tos-tag ${k}">${K[k]} ${rank}위 · ${esc(a.title)}</span><b>${esc(pp.short)}</b><span class="tos-line">${esc(TP_COPY[pp.id].row[k])}</span><span class="tos-go">무료 미리보기 →</span></a>`}).join('')}</section>`;return html}
 function tasterShareBox(r){const a=r.good[0];if(!a)return '';return `<section class="taster-share"><h3>내 좋은 운, 카드로 남기기</h3><p>'${esc(a.title)}' 운을 인스타 스토리 크기 카드로 저장하거나 친구에게 보내 보세요.</p><button type="button" class="tm-send" id="taster-share-btn">좋은 운 카드 저장·공유</button></section>`}
 async function tasterShareCard(r){const a=r.good[0];if(!a)return;const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');try{await document.fonts.ready}catch{}
  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b140a');g.addColorStop(1,'#07060a');x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle='#d8bb78';x.lineWidth=6;x.strokeRect(60,60,W-120,H-120);x.lineWidth=2;x.strokeRect(80,80,W-160,H-160);
@@ -7482,7 +7551,7 @@ function tasterPage(){
  if(!r){
   if(!tasterState.person.name&&!tasterState.person.birth){const me=savedMe();if(me)tasterState.person={...me}}
   const lp=pById('lifetime');
-  app.innerHTML=`<div class="shell flow quick-info taster-quick" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"><img src="assets/geumwol/palace-garden.webp" alt="" decoding="async"></div>
+  app.innerHTML=`<div class="shell flow quick-info taster-quick" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"><img src="assets/cw/lifetime-05.webp" alt="" decoding="async"></div>
 <header class="qi-top"><a class="qi-back" href="#/" aria-label="홈으로">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>내 사주에서<br>좋은 운 3개, 조심할 운 3개</h1><p>생년월일과 태어난 시간을 넣으면<br>연애·결혼·재회·돈·직장·사업·건강·2027년<br>여덟 가지 운 중 좋은 운 3개, 조심할 운 3개를<br>바로 보여드려요. 무료입니다.</p></div><form id="taster-form" novalidate autocomplete="off">${quickFields('taster',tasterState.person)}</form><p class="qi-err" data-qi-err hidden aria-live="polite"></p></main>
 <div class="qi-bottom"><button class="qi-next" id="taster-submit" type="button" disabled>무료로 내 운 보기</button></div></div>`;
@@ -7495,7 +7564,7 @@ function tasterPage(){
    try{const {eng,tst,data,texts}=await tasterLoad();const date=validateBirthDate(v);const fp=eng.chartFromPerson(data,v,v.calendar==='lunar'?date.solarDate:v.birth);rememberMe(v);tasterState={person:v,solar:v.calendar==='lunar'?date.solarDate:v.birth,result:tst.reading(fp,v,texts)};try{const rr=tasterState.result;localStorage.setItem('unmyeong.tasterPicks',JSON.stringify({good:rr.good.map(a=>a.product),bad:rr.bad.map(a=>a.product),at:Date.now()}))}catch{}window.uTrack&&uTrack('taster_result',{});tasterPage();window.scrollTo({top:0,behavior:'instant'})}
    catch(err){console.error(err);btn.disabled=false;btn.textContent='무료로 내 운 보기';toast('계산하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}};
   return}
- layout('금월선녀 무료 사주 분석',`<div class="page-pad taster-result">${revealSpeech(pById('lifetime'),`${r.name} 님의 좋은 운과 조심할 운을\n자세하게 알려드릴게요\n지금부터 집중해주세요!`)}${tasterChart(r)}<h2 class="taster-head good">좋은 운 TOP 3</h2>${r.good.map((a,i)=>tasterItem(a,'good',i)).join('')}<h2 class="taster-head bad">조심할 운 TOP 3</h2>${r.bad.map((a,i)=>tasterItem(a,'bad',i)).join('')}${tasterPickHtml(r)}${tasterMailBox(r)}<a class="taster-lifetime" href="#/f/lifetime/info" data-taster-product="lifetime"><span class="eyebrow">내 사주 전체</span><strong>내 사주 전체를<br>한 권으로 보고 싶다면</strong><span>${esc(pById('lifetime').name)} 자세히 알아보기 →</span></a><div class="taster-all"><p>다른 운도 자세히 보기</p>${['newyear','romance','reunion','intimate','wealth'].map(id=>`<a href="#/f/${id}/info" data-taster-product="${id}">${esc(pById(id).short)}</a>`).join('')}</div><button type="button" class="taster-redo" id="taster-redo">입력한 정보 고쳐서 다시 보기</button></div>`);
+ layout('금월선녀 무료 사주 분석',`<div class="page-pad taster-result">${revealSpeech(pById('lifetime'),`${r.name} 님의 좋은 운과 조심할 운을\n자세하게 알려드릴게요\n지금부터 집중해주세요!`)}${tasterChart(r)}<h2 class="taster-head good"><img class="taster-sd" src="assets/cw/res/lt-sd1.webp" alt="" aria-hidden="true">좋은 운 TOP 3</h2>${r.good.map((a,i)=>tasterItem(a,'good',i)).join('')}<h2 class="taster-head bad"><img class="taster-sd" src="assets/cw/res/lt-sd4.webp" alt="" aria-hidden="true">조심할 운 TOP 3</h2>${r.bad.map((a,i)=>tasterItem(a,'bad',i)).join('')}${tasterPickHtml(r)}${tasterMailBox(r)}<a class="taster-lifetime" href="#/f/lifetime/info" data-taster-product="lifetime"><span class="eyebrow">내 사주 전체</span><strong>내 사주 전체를<br>한 권으로 보고 싶다면</strong><span>${esc(pById('lifetime').name)} 자세히 알아보기 →</span></a><div class="taster-all"><p>다른 운도 자세히 보기</p>${['newyear','romance','reunion','intimate','wealth'].map(id=>`<a href="#/f/${id}/info" data-taster-product="${id}">${esc(pById(id).short)}</a>`).join('')}</div><button type="button" class="taster-redo" id="taster-redo">입력한 정보 고쳐서 다시 보기</button></div>`);
  // 잘못 넣었을 수 있으니, 넣었던 정보를 그대로 채운 입력 화면으로 돌아간다.
  bindTasterMail();
  {const sb=document.querySelector('#taster-share-btn');if(sb)sb.onclick=()=>tasterShareCard(tasterState.result)}
@@ -8515,4 +8584,4 @@ window.addEventListener('hashchange',render);render();
 </script><script>/* 글자 크기 안전망 (2026-11-05): 어떤 화면이든 15px 아래로 그려지는 글자는 15px로 올린다. */
 (function(){var busy=false;function floor(){busy=false;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),seen=new Set();while(w.nextNode()){var t=w.currentNode,el=t.parentElement;if(!el||seen.has(el)||!t.textContent.trim())continue;seen.add(el);if(el.closest('svg,.rv-blur,.rv-fade,.rv-blur-more,[aria-hidden="true"],script,style'))continue;var fs=parseFloat(getComputedStyle(el).fontSize);if(fs&&fs<15)el.style.setProperty('font-size','15px','important')}}
 function later(){if(busy)return;busy=true;requestAnimationFrame(function(){setTimeout(floor,30)})}
-new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',later);later()})();</script><script>/* 2026-12-24 사장님 "버튼 밑 검은 여백": 브라우저가 아래 칸을 theme-color(검정)로 칠함 → 화면 맨 아래 색으로 맞춤 */(function(){var m=document.querySelector('meta[name=theme-color]');if(!m)return;function bgAt(e){while(e&&e!==document.documentElement){var cs=getComputedStyle(e);if(/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(e.tagName)||cs.backgroundImage!=='none')return '#000000';var c=cs.backgroundColor;if(c&&c!=='transparent'&&!/^rgba\(.*,\s*0\)$/.test(c))return c;e=e.parentElement}return getComputedStyle(document.body).backgroundColor||'#fff'}function f(){var e=document.elementFromPoint(innerWidth/2,innerHeight-2);var c=bgAt(e);if(m.content!==c)m.content=c}var t,t2;function q(){clearTimeout(t);clearTimeout(t2);t=setTimeout(f,120);t2=setTimeout(f,700)}addEventListener('hashchange',function(){q();setTimeout(f,700);setTimeout(f,1500)});addEventListener('scroll',q,{passive:true});addEventListener('load',f);setTimeout(f,500);setTimeout(f,1500)})();</script><script id="light-home-wrap">/* 첫 화면 상자 글: 마지막 줄에 낱말 하나만 남지 않게 마지막 두 낱말을 붙인다(사장님 줄바꿈 규칙, 2026-12-26) */(function(){var Q='.palace-banner p,.palace-banner h3,.ts-card p,.ts-facts span,.ts-refund b,.ts-refund small,.trust-box p,.trust-box li span,.trust-box h2,.trust-box h3,.trust-stats span,.trust-close strong';var P=['무료 분석','그 시절','10,000개 모두','분 단위까지','여덟 글자','여섯 글자','대한민국 대표 경도','같은 답을'];function fix(){document.querySelectorAll(Q).forEach(function(e){if(e.dataset.lw)return;e.dataset.lw=1;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),t=[],n;while(n=w.nextNode()){P.forEach(function(x){if(n.data.indexOf(x)>=0)n.data=n.data.split(x).join(x.split(' ').join('\u00a0'))});t.push(n)}for(var i=t.length-1;i>=0;i--){var d=t[i].data,j=d.replace(/\s+$/,'').lastIndexOf(' ');if(j>0){t[i].data=d.slice(0,j)+'\u00a0'+d.slice(j+1);break}if(/\S/.test(d)&&i<t.length-1)break}})}new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',fix)})();</script></body></html>
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',later);later()})();</script><script>/* 2026-12-24 사장님 "버튼 밑 검은 여백": 브라우저가 아래 칸을 theme-color(검정)로 칠함 → 화면 맨 아래 색으로 맞춤 */(function(){var m=document.querySelector('meta[name=theme-color]');if(!m)return;function bgAt(e){while(e&&e!==document.documentElement){var cs=getComputedStyle(e);if(/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(e.tagName)||cs.backgroundImage!=='none')return '#000000';var c=cs.backgroundColor;if(c&&c!=='transparent'&&!/^rgba\(.*,\s*0\)$/.test(c))return c;e=e.parentElement}return getComputedStyle(document.body).backgroundColor||'#fff'}function f(){var e=document.elementFromPoint(innerWidth/2,innerHeight-2);var c=bgAt(e);if(m.content!==c)m.content=c}var t,t2;function q(){clearTimeout(t);clearTimeout(t2);t=setTimeout(f,120);t2=setTimeout(f,700)}addEventListener('hashchange',function(){q();setTimeout(f,700);setTimeout(f,1500)});addEventListener('scroll',q,{passive:true});addEventListener('load',f);setTimeout(f,500);setTimeout(f,1500)})();</script><script id="light-home-wrap">/* 첫 화면 상자·무료 사주 결과 글: 낱말 안에서 끊기지 않고(keep-all), 마지막 줄에 낱말 하나만 남지 않고, 이름+님·한 글자 낱말·뜻 묶음이 줄 사이에서 갈라지지 않게 붙인다(사장님 줄바꿈 규칙, 2026-12-26) */(function(){var Q='.palace-banner p,.palace-banner h3,.ts-card p,.ts-facts span,.ts-refund b,.ts-refund small,.trust-box p,.trust-box li span,.trust-box h2,.trust-box h3,.trust-stats span,.trust-close strong,.taster-result .taster-note,.taster-result .tb-item p,.taster-result .taster-item p,.taster-result .taster-box h3,.taster-result .taster-pick strong,.taster-result .taster-pick p,.taster-result .taster-pick li,.taster-result .taster-others h3,.taster-result .tos-sub,.taster-result .tos-line,.taster-result .taster-mail>p,.taster-result .tm-check span,.taster-result .taster-lifetime strong';var P=['무료 분석','그 시절','10,000개 모두','분 단위까지','여덟 글자','여섯 글자','대한민국 대표 경도','같은 답을'],N='\u00a0';function fix(){document.querySelectorAll(Q).forEach(function(e){if(e.dataset.lw)return;e.dataset.lw=1;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),t=[],n;while(n=w.nextNode()){var d=n.data;P.forEach(function(x){if(d.indexOf(x)>=0)d=d.split(x).join(x.split(' ').join(N))});d=d.replace(/(\S) 님(?=[\s은이의께을,.]|$)/g,'$1'+N+'님').replace(/ (수|것|때|줄|데|번)(?=[\s.,!?]|$)/g,N+'$1').replace(/(^|[\s(])(한|두|세|네|그|이|저|내|몇|각|큰|새|첫|잘|못|안|꼭|더|늘|곧|또|딱) (?=\S)/g,'$1$2'+N).replace(/([^\s\u00a0])\(/g,'$1\u2060(').replace(/\)(?=[^\s\u00a0.,!?])/g,')\u2060');n.data=d;t.push(n)}for(var i=t.length-1;i>=0;i--){d=t[i].data;var j=d.replace(/\s+$/,'').lastIndexOf(' ');if(j>0){t[i].data=d.slice(0,j)+N+d.slice(j+1);break}if(/\S/.test(d)&&i<t.length-1)break}})}new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',fix)})();</script></body></html>
