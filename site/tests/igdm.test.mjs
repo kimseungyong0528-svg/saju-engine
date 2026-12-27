@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { makePoller, payloadForTitle, pollAccounts } from '../netlify/functions/lib/igdm-poll.mjs';
+import { answerTaps, makePoller, payloadForTitle, pollAccounts } from '../netlify/functions/lib/igdm-poll.mjs';
 import { verifySignature, hasKeyword, mediaAllowed, captionHas, makeIgDm, firstDm, finalMessage, joinLines, graphClient, makeIgDmAccounts, accountEnv } from '../netlify/functions/lib/igdm.mjs';
 
 const cfg = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village01.json', import.meta.url), 'utf8'));
@@ -582,4 +582,26 @@ test('운명서재 직접 읽기: 전부터 되던 대로 me 로 보내고, 두 
   finally { globalThis.fetch = real; }
   assert.equal(urls.filter(u => u.endsWith('/v23.0/me/messages')).length, 4);
   for (const c of [cfg4, geum]) assert.deepEqual([c.sender, c.hold], ['me', false]);
+});
+
+test('운명서재 버튼: 디엠함에 아직 안 보여도, 다른 쪽이 읽는 중이어도 알림을 받자마자 답한다. 겹쳐도 한 번만', async () => {
+  const T = Date.parse('2026-12-27T12:00:00Z'), at = '2026-12-27T11:59:00+0000', store = memStore(); let out = [], follows = false, chats = [], fail = 0;
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const graph = { caption: async () => '', follows: async () => follows, privateReply: async () => {}, publicReply: async () => {}, send: async (id, m) => { if (fail > 0) { fail--; throw Error('boom'); } out.push(m); } };
+  const read = { media: async () => [], comments: async () => [], chats: async () => chats };
+  const opt = { env: { META_APP_SECRET: SECRET, IG_DM_TOKEN: 'main', IG_DM_TOKEN_MALANG: 'tok' }, store, configs: [mal, geum, cfg4], sleep: async () => {}, log: () => {} };
+  const go = () => pollAccounts({ ...opt, configs: [geum, cfg4], graph, read, now: () => T, random: () => 0 });
+  const h = makeIgDmAccounts({ env: opt.env, store, configs: [cfg4], graphFor: () => graph, wake: { [OWNER]: async taps => { await answerTaps({ ...opt, taps, graphFor: () => graph }); await go(); } }, sleep: async () => {}, log: () => {} });
+  const post = b => { const raw = JSON.stringify(b); return h(new Request('https://x.test/hooks/instagram', { method: 'POST', headers: { 'X-Hub-Signature-256': sign(raw) }, body: raw })); };
+  const G = geum.follow_gate.payload;
+  store.data.set('lock/geumwol01', { at: T });                                         // 2분 읽기가 도는 중
+  await post(tap(G, { mid: 'a1' })); assert.equal(out.length, 1); assert.match(out[0].text, /팔로우하고/);
+  follows = true; await post(tap(G, { mid: 'a2' })); assert.equal(out.length, 5);
+  store.data.delete('lock/geumwol01');
+  chats = [{ messages: { data: [{ id: 'a2', message: geum.follow_gate.not_following.quick_replies[0].title, created_time: at, from: { id: 'u1', username: 'a' } }] } }];
+  await go(); await post(tap(G, { mid: 'a2' })); assert.equal(out.length, 5);           // 뒤늦게 읽혀도, 같은 알림이 또 와도 그대로
+  out = []; await Promise.all([post(tap(G, { mid: 'a3' })), post(tap(G, { mid: 'a3' }))]); assert.equal(out.length, 4);
+  out = []; fail = 1; chats[0].messages.data[0].id = 'a4'; await post(tap(G, { mid: 'a4' })); assert.equal(out.length, 4);   // 못 보냈으면 읽어서 다시
+  out = []; chats = []; await post(tap(G, { mid: 'a5', echo: true })); assert.equal(out.length, 0);
+  await answerTaps({ ...opt, taps: tap('MALANG01_OPEN', { mid: 'a6' }).entry[0].messaging, graphFor: () => graph }); assert.equal(out.length, 0);   // 말랑은 전처럼 읽어서만
 });
