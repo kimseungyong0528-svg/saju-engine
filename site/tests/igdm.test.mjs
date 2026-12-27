@@ -513,7 +513,7 @@ test('서버: 버튼 뒤 디엠이 한 번 성공하기 전에는 첫 디엠을 
   store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
   const graph = { caption: async () => 'x #인생바뀜27', follows: async () => true, privateReply: async id => { sent.push(id); }, publicReply: async () => {}, send: async () => { if (block) throw Error('2534022'); sent.push('s'); } };
   const read = { media: async () => { reads++; return [{ id: 'mreel', caption: '#인생바뀜27' }]; }, comments: async () => ['d', 'c', 'b', 'a'].map(u => pc(`c-${u}`, '2027', u)), chats: async () => chats };
-  const go = (env = { IG_DM_TOKEN_MALANG: 'tok' }) => pollAccounts({ env, store, configs: [mal, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: (...a) => logs.push(a.join(' ')) });
+  const go = (env = { IG_DM_TOKEN_MALANG: 'tok' }) => pollAccounts({ env, store, configs: [mal], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: (...a) => logs.push(a.join(' ')) });
   await go({ IG_DM_TOKEN: 'main' }); assert.match(logs[0], /토큰이 아직 없음/);           // 운명서재 토큰을 대신 쓰지 않는다
   assert.equal(reads, 0);
   await go(); assert.deepEqual(sent, ['c-a', 'c-b']);                                    // 오래된 댓글부터 두 통
@@ -536,4 +536,38 @@ test('서버: 말랑 알림은 깨우기만 하고, 우리가 보낸 글·틀린
   assert.equal((await post(mEntry(tap('MALANG01_OPEN')), 'sha256=00')).status, 401); assert.equal(n, 1);
   const both = comment('c2', '사주'); both.entry.push(mEntry(comment('c3', '2027')).entry[0]);
   await post(both); assert.equal(n, 2); assert.deepEqual(sent, ['c2']);
+});
+
+// ── 금월선녀 릴스(운명서재 계정) ──
+const geum = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-geumwol01.json', import.meta.url), 'utf8'));
+test('금월선녀 문구: 메타 제한, 버튼·태그가 다른 문구와 안 겹침, 12띠 모두', () => {
+  for (const x of [geum.first_dm.text, geum.follow_gate.not_following.text, geum.follow_gate.thanks, ...geum.follow_gate.content, geum.final.text_no_link]) assert.ok(Buffer.byteLength(joinLines(x)) <= 1000);
+  assert.ok(joinLines(geum.final.text).length <= 640);
+  assert.equal(geum.first_dm.quick_replies[0].payload, geum.follow_gate.payload);
+  const titles = [geum, cfg4].flatMap(c => [c.first_dm.quick_replies[0].title, c.follow_gate.not_following.quick_replies[0].title]);
+  for (const t of titles) assert.ok([...t].length <= 20);
+  assert.equal(new Set(titles).size, 4);                                               // 같은 계정이라 버튼 글자로 문구를 가른다
+  assert.equal(new Set([geum, cfg4, mal].map(c => c.caption_tag)).size, 3);
+  const all = geum.follow_gate.content.map(joinLines).join('\n');
+  for (const z of ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지']) assert.ok(all.includes(` ${z}`), z);
+});
+
+test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구, 우리 고정 댓글은 넘기고, 팔로우 안내 → 네 통', async () => {
+  const T = Date.parse('2026-12-27T12:00:00Z'), at = '2026-12-27T11:59:00+0000', out = [], store = memStore(); let follows = false, chats = [];
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const caps = { g: `토끼띠 ${geum.caption_tag}`, [cfg4.media_ids[0]]: '태그 없음', etc: '다른 글' };
+  const graph = { caption: async id => caps[id], follows: async () => follows, privateReply: async (id, m) => { out.push([id, m]); }, publicReply: async () => {}, send: async (id, m) => { out.push([id, m]); } };
+  const read = { media: async () => Object.entries(caps).map(([id, caption]) => ({ id, caption })), chats: async () => chats,
+    comments: async id => (id === 'etc' ? assert.fail('다른 글은 읽지 않는다') : id === 'g' ? [{ id: 'pin', text: '"풀린다" 적어라!', username: 'unmyeong_saju.kr', timestamp: at }, { id: 'c1', text: '풀린다', username: 'a', timestamp: at }] : [{ id: 'c2', text: '사주', username: 'b', timestamp: at }]) };
+  const go = env => pollAccounts({ env, store, configs: [geum, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: () => {} });
+  await go({ IG_DM_TOKEN_MALANG: 'tok' }); assert.equal(out.length, 0);                 // 말랑사주 토큰을 대신 쓰지 않는다
+  await go({ IG_DM_TOKEN: 'main' }); await go({ IG_DM_TOKEN: 'main' });
+  assert.deepEqual(out.map(o => o[0]), ['c1', 'c2']);
+  assert.match(out[0][1].text, /약속한 거 가져왔다/); assert.match(out[1][1].text, /팔로우 확인해 주세요/);
+  const say = (id, message) => [{ messages: { data: [{ id, message, created_time: at, from: { id: 'ga', username: 'a' } }] } }];
+  chats = say('m1', geum.first_dm.quick_replies[0].title); await go({ IG_DM_TOKEN: 'main' });
+  assert.equal(out.length, 3); assert.match(out[2][1].text, /@unmyeong_saju\.kr 팔로우하고/);
+  follows = true; chats = say('m2', geum.follow_gate.not_following.quick_replies[0].title); await go({ IG_DM_TOKEN: 'main' });
+  assert.equal(out.length, 7); assert.match(out[4][1].text, /나쁜 운 피하는 방법/);
+  assert.equal(out[6][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-01');
 });

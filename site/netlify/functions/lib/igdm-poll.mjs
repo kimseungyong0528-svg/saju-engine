@@ -74,7 +74,7 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
 export async function pollAccounts({ env, store, configs, now = Date.now, log = console.log, ...rest }) {
   for (const cfg of configs.filter(c => c.poll && c.ig_user_id)) {
     const own = { ...accountEnv(env, cfg.account), IG_USER_ID: cfg.ig_user_id };
-    if (!own.IG_DM_TOKEN) { log(`igdm ${cfg.account}: 토큰이 아직 없음`); continue; }
+    if (!own.IG_DM_TOKEN) { log(`igdm ${cfg.account || cfg.campaign}: 토큰이 아직 없음`); continue; }
     const lock = `lock/${cfg.campaign}`, mine = { at: now() };
     if (!(await store.setNew(lock, mine))) {
       const held = await store.get(lock);
@@ -83,7 +83,7 @@ export async function pollAccounts({ env, store, configs, now = Date.now, log = 
       if (!(await store.setNew(lock, mine))) continue;
     }
     try { await makePoller({ hold: true, ...rest, env: own, store, configs: [cfg], now, log })(); }
-    catch (e) { log(`igdm ${cfg.account} 읽기 실패`, String(e.message || e)); }
+    catch (e) { log(`igdm ${cfg.account || cfg.campaign} 읽기 실패`, String(e.message || e)); }
     finally { await store.delete(lock); }
   }
 }
