@@ -540,7 +540,7 @@ test('서버: 말랑 알림은 깨우기만 하고, 우리가 보낸 글·틀린
 
 // ── 금월선녀 릴스(운명서재 계정) ──
 const geum = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-geumwol01.json', import.meta.url), 'utf8'));
-test('금월선녀 문구: 메타 제한, 버튼·태그가 다른 문구와 안 겹침, 12띠 모두', () => {
+test('금월선녀 문구: 메타 제한, 버튼·태그가 다른 문구와 안 겹침, 토끼띠 이야기만', () => {
   for (const x of [geum.first_dm.text, geum.follow_gate.not_following.text, geum.follow_gate.thanks, ...geum.follow_gate.content, geum.final.text_no_link]) assert.ok(Buffer.byteLength(joinLines(x)) <= 1000);
   assert.ok(joinLines(geum.final.text).length <= 640);
   assert.equal(geum.first_dm.quick_replies[0].payload, geum.follow_gate.payload);
@@ -549,10 +549,10 @@ test('금월선녀 문구: 메타 제한, 버튼·태그가 다른 문구와 안
   assert.equal(new Set(titles).size, 4);                                               // 같은 계정이라 버튼 글자로 문구를 가른다
   assert.equal(new Set([geum, cfg4, mal].map(c => c.caption_tag)).size, 3);
   const all = geum.follow_gate.content.map(joinLines).join('\n');
-  for (const z of ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지']) assert.ok(all.includes(` ${z}`), z);
+  assert.equal(geum.follow_gate.content.length, 2); assert.doesNotMatch(all, /다른 띠|쥐띠|소띠|용띠/);   // 읽을 게 많으면 링크까지 안 온다
 });
 
-test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구, 우리 고정 댓글은 넘기고, 팔로우 안내 → 다섯 통', async () => {
+test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구, 우리 고정 댓글은 넘기고, 팔로우 안내 → 네 통', async () => {
   const T = Date.parse('2026-12-27T12:00:00Z'), at = '2026-12-27T11:59:00+0000', out = [], store = memStore(); let follows = false, chats = [];
   store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
   const caps = { g: `토끼띠 ${geum.caption_tag}`, [cfg4.media_ids[0]]: '태그 없음', etc: '다른 글' };
@@ -568,8 +568,8 @@ test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구
   chats = say('m1', geum.first_dm.quick_replies[0].title); await go({ IG_DM_TOKEN: 'main' });
   assert.equal(out.length, 3); assert.match(out[2][1].text, /@unmyeong_saju\.kr 팔로우하고/);
   follows = true; chats = say('m2', geum.follow_gate.not_following.quick_replies[0].title); await go({ IG_DM_TOKEN: 'main' });
-  assert.equal(out.length, 8); assert.match(out[4][1].text, /설 전에 조심할 날/);
-  assert.equal(out[7][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-01');
+  assert.equal(out.length, 7); assert.match(out[4][1].text, /설 전에 조심할 날/);
+  assert.equal(out[6][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-01');
 });
 
 test('운명서재 직접 읽기: 전부터 되던 대로 me 로 보내고, 두 통 제한이 없다', async () => {
