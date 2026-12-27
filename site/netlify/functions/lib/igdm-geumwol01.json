@@ -3,6 +3,8 @@
   "username": "unmyeong_saju.kr",
   "ig_user_id": "17841476113870391",
   "poll": true,
+  "sender": "me",
+  "hold": false,
   "site_link": true,
   "keyword": "*",
   "media_ids": [],

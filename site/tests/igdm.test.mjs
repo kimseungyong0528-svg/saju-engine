@@ -571,3 +571,15 @@ test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구
   assert.equal(out.length, 7); assert.match(out[4][1].text, /나쁜 운 피하는 방법/);
   assert.equal(out[6][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-01');
 });
+
+test('운명서재 직접 읽기: 전부터 되던 대로 me 로 보내고, 두 통 제한이 없다', async () => {
+  const at = '2026-12-27T11:59:00+0000', urls = [], store = memStore();
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const read = { media: async () => [{ id: cfg4.media_ids[0], caption: '' }], chats: async () => [], comments: async () => ['a', 'b', 'c', 'd'].map(u => ({ id: `c-${u}`, text: '🔥', username: u, timestamp: at })) };
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { urls.push(String(u)); return new Response('{}'); };
+  try { await pollAccounts({ env: { IG_DM_TOKEN: 'main' }, store, configs: [cfg4], read, now: () => Date.parse('2026-12-27T12:00:00Z'), sleep: async () => {}, log: () => {} }); }
+  finally { globalThis.fetch = real; }
+  assert.equal(urls.filter(u => u.endsWith('/v23.0/me/messages')).length, 4);
+  for (const c of [cfg4, geum]) assert.deepEqual([c.sender, c.hold], ['me', false]);
+});
