@@ -1945,8 +1945,7 @@ img[src^="data:image/gif"].cw-sdx-c,.cw-face img[src^="data:image/gif"]{backgrou
 .co2[data-product="romance"] .cw-slot.cw-img .cw-banner-t{display:none}
 .scene-flow.is-cover:has(.cw-cover-video[data-p="romance"]) .next-btn{background:linear-gradient(180deg,#ffe3ea 0%,#f4a7b9 50%,#d9708a 100%)!important;color:#3a0d1c!important;border-color:#ffd0dc!important;box-shadow:0 0 18px #f4a7b940,inset 0 1px 0 #fff8!important}
 .cw-map-m small{font-size:17px;line-height:1.15;text-align:center}.cw-map-m .cw-y{display:block;font-size:15px;opacity:.75}
-.cw-pair{text-align:center}.cw-pair .cw-pair-score{margin:8px 0 4px;font:400 20px/1 'Song Myung',serif}.cw-pair .cw-pair-score b{font-size:56px;margin-right:4px}.cw-pair .cw-pair-score.g b{color:#2f6b3a}.cw-pair .cw-pair-score.b b{color:#9e2f22}
-.cw-pair p{word-break:keep-all;line-height:1.7}.cw-pair p:not(.cw-pair-score):not(.cw-sub):not(.cw-lock-line){text-align:left}.cw-pair .cw-lock-line{font-weight:700;color:#4a1a4f;margin-top:10px}.cw-pair .cw-lock-line svg{width:16px;height:16px;vertical-align:-2px;margin-right:4px}
+.cw-pair-note{margin-top:16px;padding-top:14px;border-top:1px solid #d9cde0}.cw-pair-note p{margin:0;font-size:15px;line-height:1.7;word-break:keep-all}.cw-pair-note .cw-lock-line{margin-top:10px;font-weight:700;color:#4a1a4f}.cw-pair-note .cw-lock-line svg{width:16px;height:16px;vertical-align:-2px;margin-right:4px}
 .cw-result[data-product="reunion"] .cw-risk span,.cw-result[data-product="reunion"] .cw-wcard li,.cw-result[data-product="reunion"] .cw-scroll,.cw-result[data-product="reunion"] .cw-job dd span{word-break:keep-all}
 /* 2026-12-23 재회사주: 연애사주와 같은 틀, 색은 재회사주 포스터(짙은 자주·연보라)에 맞춤. 오행 색·좋은 달 초록·조심할 달 빨강은 그대로 */
 .cw-result[data-product="reunion"] .cw-dark{background:#100512!important;color:#fff!important}
@@ -2013,7 +2012,7 @@ img[src^="data:image/gif"].cw-sdx-c,.cw-face img[src^="data:image/gif"]{backgrou
 .cw-result[data-product="intimate"] .cw-bad{color:#f2e6df!important;background:#ffffff1a!important}
 .cw-result[data-product="intimate"] .cw-good,.cw-result[data-product="intimate"] .cw-band,.cw-result[data-product="intimate"] .cw-chat.r{background:#ecc9a4!important;color:#3a0f16!important}
 .cw-result[data-product="intimate"] mark{background:linear-gradient(transparent 55%,#ecc9a488 55%)!important}.cw-result[data-product="intimate"] .cw-book mark,.cw-result[data-product="intimate"] h2 mark{background:linear-gradient(transparent 60%,#8e2a33 60%)!important}
-.cw-result[data-product="intimate"] .cw-pair .cw-lock-line{color:#6b1a26!important}
+.cw-result[data-product="intimate"] .cw-pair-note .cw-lock-line{color:#6b1a26!important}
 /* 연인궁합 줄바꿈: 해마다 붙는 긴 한 줄이 끝말만 떨어지지 않게 두 줄 길이를 고르게 */
 .cw-result[data-product="intimate"] .cw-risk li span,.cw-result[data-product="intimate"] .cw-wcard li,.cw-result[data-product="intimate"] .cw-scroll{text-wrap:balance;word-break:keep-all}
 .cw-result[data-product="intimate"] .cw-moon{color:#3a0f16!important}
@@ -8490,20 +8489,18 @@ function cwToc(v,full){return Object.entries(EXTRA_DATA.toc[v.pid]||[]).map(([k,
 // 재회사주: 그 사람 사주표 + 두 사람 궁합 점수(결제 전 이야기 STEP 3·리포트 2장과 같은 점수와 같은 말, 제1조항)
 const CW_PALACE={조화:'두 사람의 배우자 자리(태어난 날의 지지)가 서로 손을 잡는 사이입니다. 함께 있을수록 마음이 편해집니다.',긴장:'두 사람의 배우자 자리(태어난 날의 지지)가 서로 부딪히는 사이입니다. 가까워질수록 작은 일로 다투기 쉬워, 다투는 때와 푸는 법을 알아 두면 좋습니다.',복합:'두 사람의 배우자 자리(태어난 날의 지지)에 손잡는 면과 부딪히는 면이 함께 있습니다.',중립:'두 사람의 배우자 자리(태어난 날의 지지)는 크게 끌리지도 부딪히지도 않는 담담한 사이입니다.'};
 const CW_PALACE_SHORT={조화:'서로 손잡는 사이',긴장:'서로 부딪히는 사이',복합:'손잡는 면과 부딪히는 면이 함께',중립:'담담한 사이'};
-function cwRePartner(v,n){if(!v.pair)return '';const q=v.pair,on=esc(q.name),ew=e=>({목:'나무',화:'불',토:'흙',금:'쇠',수:'물'})[e]+'('+e+')';
- const fill=[...q.fill.map(e=>`${q.name} 님은 ${v.name} 님에게 모자란 ${ew(e)} 기운을 채워 줍니다.`),...q.give.map(e=>`${v.name} 님은 ${q.name} 님에게 모자란 ${ew(e)} 기운을 채워 줍니다.`)].join(' ');
- const im=v.pid==='intimate';
- return `${cwSlot(15,375,650,im?'두 사람이 마주 보고 손을 맞잡은 모습':'편지 두 통을 맞대어 든 상반신',cwB(4,4,`아래는 ${n}님과 ${on}님의<br>사주 풀이예요.`)+cwB(76,30,im?'서로 끌리는<br>이유가 보이네요.':'다시 이어질<br>실마리가 보이네요.'))}
- <section class="cw-card cw-pair"><h3>${n}님과 ${on}님의 궁합</h3><p class="cw-pair-score ${q.score>=60?'g':'b'}"><b>${q.score}</b>점</p><p class="cw-sub">두 사람 사주를 함께 본 점수예요.${im?'<br>':' '}리포트에도 같은 점수로 나와요.</p><p>${esc(CW_PALACE[q.palace]||'')}${fill?' '+esc(fill):''}</p><p class="cw-lock-line">${icon('lock')}${im?'두 사람이 가까워지는 달과<br>부딪히는 달은 리포트에 담았어요.':'두 사람이 언제 가까워지고 언제 부딪히는지는 리포트에 달 이름까지 담았어요.'}</p></section>`}
-// 연인궁합 인연 카드: 궁합 점수·배우자 자리·그 사람의 기운은 위 궁합 카드와 같은 값, 가까워지는 해는 12년 궁합 지도의 첫 '가까워짐' 해(제1조항)
+// 두 사람 설명은 인연 카드 안에 넣는다. 따로 있던 '두 사람 사주 풀이' 장면과 궁합 점수 칸은 뺐다(사장님 2026-12-28)
+function cwPairNote(v){if(!v.pair)return '';const im=v.pid==='intimate';
+ return `<div class="cw-pair-note"><p>${esc(CW_PALACE[v.pair.palace]||'')}</p><p class="cw-lock-line">${icon('lock')}${im?'두 사람이 가까워지는 달과<br>부딪히는 달은 리포트에 담았어요.':'두 사람이 언제 가까워지고 언제 부딪히는지는 리포트에 달 이름까지 담았어요.'}</p></div>`}
+// 연인궁합 인연 카드: 궁합 점수·배우자 자리·그 사람의 기운은 리포트와 같은 값, 가까워지는 해는 12년 궁합 지도의 첫 '가까워짐' 해(제1조항)
 function cwImJob(v,n){const q=v.pair,near=v.map.cells.find(c=>c.good.includes('hap_im')),dz='子丑寅卯辰巳午未申酉戌亥'[v.fp.day.branch],dk='자축인묘진사오미신유술해'[v.fp.day.branch];
  const rows=q?[['두 사람 궁합',`<span>${q.score}점</span>`],['배우자 자리',`<span>${esc(CW_PALACE_SHORT[q.palace]||'')}</span>`],['그 사람은',`<span>'${esc(v.ptable.tg)}'의 기운</span>`],['가까워지는 해',near?`<span>${esc(near.label)}년</span>`:'<span class="cw-blur">○○○○년</span>'],['결혼 인연 시기','<span class="cw-blur">○○세 ~ ○○세</span>']]
   :[['배우자 자리',`<span>${dk}(${dz})</span>`],['가까워지는 해',near?`<span>${esc(near.label)}년</span>`:'<span class="cw-blur">○○○○년</span>'],['결혼 인연 시기','<span class="cw-blur">○○세 ~ ○○세</span>']];
- return `<section class="cw-card cw-job"><h3>${n}님${q?'과 '+esc(q.name)+'님':''}의 인연</h3>${cwSlot(14,281,425,'편지를 안고 창밖을 보는 금월선녀(흐리게)')}<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section>`}
+ return `<section class="cw-card cw-job"><h3>${n}님${q?'과 '+esc(q.name)+'님':''}의 인연</h3>${cwSlot(14,281,425,'편지를 안고 창밖을 보는 금월선녀(흐리게)')}<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${cwPairNote(v)}</section>`}
 function cwReJob(v,n){const q=v.pair,best=v.map.cells.find(c=>c.good.includes('best_re'))||v.map.cells.find(c=>c.good.length),dz='子丑寅卯辰巳午未申酉戌亥'[v.fp.day.branch],dk='자축인묘진사오미신유술해'[v.fp.day.branch];
  const rows=q?[['두 사람 궁합',`<span>${q.score}점</span>`],['배우자 자리',`<span>${esc(CW_PALACE_SHORT[q.palace]||'')}</span>`],['그 사람은',`<span>나에게 '${esc(v.ptable.tg)}'의 기운</span>`],['다시 연락할 달',`<span class="cw-blur">○○○○년 ○월</span>`]]
   :[['배우자 자리',`<span>${dk}(${dz})</span>`],['다시 이어지는 달',best?`<span>${esc(best.label)}</span>`:'<span class="cw-blur">○○○○년 ○월</span>'],['나에게 맞는 방법','<span class="cw-blur">다가갈지 기다릴지</span>'],['주의할 점','<span class="cw-blur">엇갈리는 말</span>']];
- return `<section class="cw-card cw-job"><h3>${n}님${q?'과 '+esc(q.name)+'님':''}의 인연</h3>${cwSlot(14,281,425,'편지를 안은 금월선녀(흐리게)')}<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section>`}
+ return `<section class="cw-card cw-job"><h3>${n}님${q?'과 '+esc(q.name)+'님':''}의 인연</h3>${cwSlot(14,281,425,'편지를 안은 금월선녀(흐리게)')}<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${cwPairNote(v)}</section>`}
 // 신년운세: 14번 그림 카드에 2027년 재료(리포트 2·3장 표와 같은 말: '삼재 아니에요/날삼재', '2027년에 바뀌어요/바뀌지 않아요')
 function cwNyJob(v,n){const q=v.ny,good=v.map.cells.filter(c=>c.good.length);
  const rows=[['2027년 기운','<span>정미(丁未)년</span>'],['올해 십신',`<span>${esc(q.sg)} · ${esc(q.bg)}</span>`],['삼재',`<span>${q.sj?esc(q.sj)+'예요':'아니에요'}</span>`],['대운',`<span>${q.dwCh?'2027년에 바뀌어요':'2027년에는 바뀌지 않아요'}</span>`],['나를 돕는 달',good.length?`<span>${esc(good[0].label)}</span>${good.length>1?'<span class="cw-blur">○월</span>':''}`:'<span class="cw-blur">○월</span>'],['올해 할 일','<span class="cw-blur">달마다 할 일</span>']];
@@ -8520,13 +8517,12 @@ function cwPage(p,i){
  document.querySelector('#main').innerHTML=`
  ${cwSlot(7,375,1571,'붓 쓰는 손 → 붓 든 상반신',cwB(22.9,4,`${n}님,<br>만나서 반가워요,`)+cwB(69.5,24,`오늘 ${n}님의 ${cwJ(T.nm,'을','를')}<br>풀어드릴 금월선녀라고 합니다.`))}
  ${cwSlot(8,375,1064,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3.2,5,`${n}님과 제가 운명적으로 만나`)+cwB(40.2,24,`${v.pid==='intimate'?'두 사람의 인연':`${n}님의 ${T.flow}`}을<br>같이 풀어보게 되었네요.`)+cwB(53.5,3,`우선 ${n}님의 ${cwJ(T.nm,'을','를')}<br>쉽게 설명해 드릴게요.`))}
- ${['newyear','reunion','intimate'].includes(v.pid)?''/* 사장님 2026-12-28: 신년운세·재회사주·연인궁합은 사주표·대운표·오행을 빼고 바로 풀이로(POINT 2에 작은 그림으로 다시 나온다) */:`<div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:39%;top:58%">각 글자의 뜻은 하나하나<br>쉽고 자세하게<br>풀어드릴 거예요.</p><img class="cw-sdx-c" src="${cwRes('sd1')}" alt="" style="left:40%;top:0;width:24%"></div>
+ ${['newyear','wealth','romance','lifetime','reunion','intimate'].includes(v.pid)?''/* 사장님 2026-12-28: 6개 상품 모두 사주표·대운표·오행을 빼고 바로 풀이로(POINT 2에 작은 그림으로 다시 나온다) */:`<div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:39%;top:58%">각 글자의 뜻은 하나하나<br>쉽고 자세하게<br>풀어드릴 거예요.</p><img class="cw-sdx-c" src="${cwRes('sd1')}" alt="" style="left:40%;top:0;width:24%"></div>
  ${cwChart(v)}
  <div class="cw-sdx" style="aspect-ratio:375/206" data-slot="11"><p class="cw-sdx-b" style="left:66%;top:65.1%">${T.dw.replace(/^(\S+) /,'$1<br>')} 대운!</p><img class="cw-sdx-c" src="${cwRes('sd2')}" alt="" style="left:44%;top:2.5%;width:22%"></div>
  ${cwDaewoon(v)}
  <div class="cw-sdx" style="aspect-ratio:375/369" data-slot="12"><p class="cw-sdx-b" style="left:40%;top:24.6%;padding-top:1.45em;padding-bottom:1.45em">${T.sd12a}<br>놓치지 않고 모두<br>잡아가실 수 있도록<br>준비해 뒀어요</p><p class="cw-sdx-b" style="left:63%;top:79.3%">내 오행에 맞는<br>${T.sd12b}<br>전부 알려드릴게요!</p><img class="cw-sdx-c" src="${cwRes('sd3')}" alt="" style="left:68%;top:34.9%;width:26%"></div>
  ${cwElements(v)}`}
- ${['reunion','intimate'].includes(v.pid)?cwRePartner(v,n):''}
  ${cwSlot(13,375,933,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:4.6%;left:8%">어디 보자…</span>`+cwB(42.0,5,'조금 특별한<br>내용들이 보이네요,')+cwB(51,30,`${n}님의 사주에는<br>이런 ${T.un}이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">${T.un}에서는<br>${n}님에게<br>${T.frame.replace(/ (\S+ \S+)$/,'<br>$1')}</p>`,cwPid==='wealth'?'assets/cw/res/w13-3.webp':null)}
  ${v.pid==='reunion'?cwReJob(v,n):v.pid==='intimate'?cwImJob(v,n):v.pid==='newyear'?cwNyJob(v,n):v.pid==='lifetime'?cwLtJob(v,n):`<section class="cw-card cw-job"><h3>${n}님${T.jobH}</h3>${cwSlot(14,281,425,'금화·장부 든 금월선녀(흐리게)')}
   <dl><dt>${T.dl[0]}</dt><dd><span>${esc(v.money)}</span></dd><dt>${T.dl[1]}</dt><dd><span class="cw-blur">숨겨진 ${T.dl[1]}</span><span class="cw-blur">두 번째</span></dd><dt>특징</dt><dd><span>${esc(v.risk)} ${T.riskW}</span><span class="cw-blur">또 하나</span></dd><dt>주의할 점</dt><dd><span class="cw-blur">조심할 습관</span></dd></dl></section>`}
