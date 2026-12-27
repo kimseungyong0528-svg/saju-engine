@@ -13,12 +13,15 @@ import geumwol01 from './lib/igdm-geumwol01.json' with { type: 'json' }; // 금�
 export const CAMPAIGNS = [village04];
 export const POLLED = [malang01, geumwol01, village04];
 
+// 읽는 방식을 바꾸는 동안 잠깐 멈춤. 버튼 답하기(answerTaps)는 계속한다. 멈춘 사이 댓글은 다시 켜면 읽어서 답한다.
+export const PAUSED = true;
+
 export default async req => {
   const env = process.env, store = blobStore('unmyeong-igdm');
   const wake = Object.fromEntries(POLLED.map(({ ig_user_id: id }) => [id, async taps => {
     const configs = POLLED.filter(c => c.ig_user_id === id);
     await answerTaps({ env, store, configs, taps });                                // 누른 버튼은 바로
-    await pollAccounts({ env, store, configs });
+    if (!PAUSED) await pollAccounts({ env, store, configs });
   }]));
   return makeIgDmAccounts({ env, store, configs: CAMPAIGNS, wake })(req);
 };
