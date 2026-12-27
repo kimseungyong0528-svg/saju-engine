@@ -8581,6 +8581,9 @@ function cwPage(p,i){
  const onScroll=()=>{if(!bar.isConnected){removeEventListener('scroll',onScroll);return}bar.classList.toggle('show',offer.getBoundingClientRect().top<innerHeight*.8)};addEventListener('scroll',onScroll,{passive:true});
  bar.querySelector('[data-cw-buy]').onclick=()=>{revealState.key=key;advance(p,i)};
  window.uTrack&&uTrack('cw_result',{product:p.id});
+ // 미리보기를 어디까지 봤는지(사장님 2026-12-28 "화면별로 어디까지 갔는지"): 각 칸이 화면에 올라오면 한 번씩만 보낸다. 이름 예: see_newyear_01_saju
+ const steps=[['01_saju','.cw-chart'],['02_daewoon','.cw-dw'],['03_ohaeng','.cw-el'],['04_year','.cw-job'],['05_flow','.cw-graph'],['06_risk','.cw-risk'],['07_price','#cw-offer'],['08_why','.cw-laurels'],['09_months','.cw-these'],['10_book','.cw-book'],['11_contents','.cw-point.cw-p3 ~ .cw-point'],['12_recommend','.cw-rec'],['13_end','.cw-letter']],seen=new Set();
+ const onSee=()=>{if(!bar.isConnected){removeEventListener('scroll',onSee);return}for(const [n,q] of steps){if(seen.has(n))continue;const e=document.querySelector('.cw-result '+q);if(e&&e.getBoundingClientRect().top<innerHeight*.6){seen.add(n);window.uTrack&&uTrack(`see_${p.id}_${n}`,{product:p.id})}}};addEventListener('scroll',onSee,{passive:true});
  }).catch(e=>{console.error(e);document.querySelector('#main').innerHTML='<div class="cw-loading">잠시 후 다시 시도해 주세요.</div>'});
 }
 
