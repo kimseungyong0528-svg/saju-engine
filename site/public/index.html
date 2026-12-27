@@ -8493,8 +8493,7 @@ const CW_PALACE_SHORT={조화:'서로 손잡는 사이',긴장:'서로 부딪히
 function cwRePartner(v,n){if(!v.pair)return '';const q=v.pair,on=esc(q.name),ew=e=>({목:'나무',화:'불',토:'흙',금:'쇠',수:'물'})[e]+'('+e+')';
  const fill=[...q.fill.map(e=>`${q.name} 님은 ${v.name} 님에게 모자란 ${ew(e)} 기운을 채워 줍니다.`),...q.give.map(e=>`${v.name} 님은 ${q.name} 님에게 모자란 ${ew(e)} 기운을 채워 줍니다.`)].join(' ');
  const im=v.pid==='intimate';
- return `${cwSlot(15,375,650,im?'두 사람이 마주 보고 손을 맞잡은 모습':'편지 두 통을 맞대어 든 상반신',cwB(4,4,`이번엔 ${on}님의<br>사주도 같이 펼쳐 볼게요.`)+cwB(76,30,im?'두 사람 사주를 함께 보면<br>서로 끌리는 이유가 보여요.':'두 사람 사주를<br>나란히 놓으면<br>다시 이어질<br>실마리가 보여요.'))}
- ${cwChart(v.ptable)}
+ return `${cwSlot(15,375,650,im?'두 사람이 마주 보고 손을 맞잡은 모습':'편지 두 통을 맞대어 든 상반신',cwB(4,4,`아래는 ${n}님과 ${on}님의<br>사주 풀이예요.`)+cwB(76,30,im?'서로 끌리는<br>이유가 보이네요.':'다시 이어질<br>실마리가 보이네요.'))}
  <section class="cw-card cw-pair"><h3>${n}님과 ${on}님의 궁합</h3><p class="cw-pair-score ${q.score>=60?'g':'b'}"><b>${q.score}</b>점</p><p class="cw-sub">두 사람 사주를 함께 본 점수예요.${im?'<br>':' '}리포트에도 같은 점수로 나와요.</p><p>${esc(CW_PALACE[q.palace]||'')}${fill?' '+esc(fill):''}</p><p class="cw-lock-line">${icon('lock')}${im?'두 사람이 가까워지는 달과<br>부딪히는 달은 리포트에 담았어요.':'두 사람이 언제 가까워지고 언제 부딪히는지는 리포트에 달 이름까지 담았어요.'}</p></section>`}
 // 연인궁합 인연 카드: 궁합 점수·배우자 자리·그 사람의 기운은 위 궁합 카드와 같은 값, 가까워지는 해는 12년 궁합 지도의 첫 '가까워짐' 해(제1조항)
 function cwImJob(v,n){const q=v.pair,near=v.map.cells.find(c=>c.good.includes('hap_im')),dz='子丑寅卯辰巳午未申酉戌亥'[v.fp.day.branch],dk='자축인묘진사오미신유술해'[v.fp.day.branch];
@@ -8520,8 +8519,8 @@ function cwPage(p,i){
  const price=`<div class="cw-price"><div><span>${T.nm} 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="cw-final"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div>`;
  document.querySelector('#main').innerHTML=`
  ${cwSlot(7,375,1571,'붓 쓰는 손 → 붓 든 상반신',cwB(22.9,4,`${n}님,<br>만나서 반가워요,`)+cwB(69.5,24,`오늘 ${n}님의 ${cwJ(T.nm,'을','를')}<br>풀어드릴 금월선녀라고 합니다.`))}
- ${cwSlot(8,375,1064,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3.2,5,`${n}님과 제가 운명적으로 만나`)+cwB(40.2,24,`${n}님의 ${T.flow}을<br>같이 풀어보게 되었네요.`)+cwB(53.5,3,`우선 ${n}님의 ${cwJ(T.nm,'을','를')}<br>쉽게 설명해 드릴게요.`))}
- ${v.pid==='newyear'?''/* 사장님 2026-12-28: 신년운세는 사주표·대운표·오행을 빼고 바로 2027년 운으로(POINT 2에 작은 그림으로 다시 나온다) */:`<div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:39%;top:58%">각 글자의 뜻은 하나하나<br>쉽고 자세하게<br>풀어드릴 거예요.</p><img class="cw-sdx-c" src="${cwRes('sd1')}" alt="" style="left:40%;top:0;width:24%"></div>
+ ${cwSlot(8,375,1064,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3.2,5,`${n}님과 제가 운명적으로 만나`)+cwB(40.2,24,`${v.pid==='intimate'?'두 사람의 인연':`${n}님의 ${T.flow}`}을<br>같이 풀어보게 되었네요.`)+cwB(53.5,3,`우선 ${n}님의 ${cwJ(T.nm,'을','를')}<br>쉽게 설명해 드릴게요.`))}
+ ${['newyear','reunion','intimate'].includes(v.pid)?''/* 사장님 2026-12-28: 신년운세·재회사주·연인궁합은 사주표·대운표·오행을 빼고 바로 풀이로(POINT 2에 작은 그림으로 다시 나온다) */:`<div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:39%;top:58%">각 글자의 뜻은 하나하나<br>쉽고 자세하게<br>풀어드릴 거예요.</p><img class="cw-sdx-c" src="${cwRes('sd1')}" alt="" style="left:40%;top:0;width:24%"></div>
  ${cwChart(v)}
  <div class="cw-sdx" style="aspect-ratio:375/206" data-slot="11"><p class="cw-sdx-b" style="left:66%;top:65.1%">${T.dw.replace(/^(\S+) /,'$1<br>')} 대운!</p><img class="cw-sdx-c" src="${cwRes('sd2')}" alt="" style="left:44%;top:2.5%;width:22%"></div>
  ${cwDaewoon(v)}
