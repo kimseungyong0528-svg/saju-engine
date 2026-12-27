@@ -552,7 +552,7 @@ test('금월선녀 문구: 메타 제한, 버튼·태그가 다른 문구와 안
   for (const z of ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지']) assert.ok(all.includes(` ${z}`), z);
 });
 
-test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구, 우리 고정 댓글은 넘기고, 팔로우 안내 → 네 통', async () => {
+test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구, 우리 고정 댓글은 넘기고, 팔로우 안내 → 다섯 통', async () => {
   const T = Date.parse('2026-12-27T12:00:00Z'), at = '2026-12-27T11:59:00+0000', out = [], store = memStore(); let follows = false, chats = [];
   store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
   const caps = { g: `토끼띠 ${geum.caption_tag}`, [cfg4.media_ids[0]]: '태그 없음', etc: '다른 글' };
@@ -563,13 +563,13 @@ test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구
   await go({ IG_DM_TOKEN_MALANG: 'tok' }); assert.equal(out.length, 0);                 // 말랑사주 토큰을 대신 쓰지 않는다
   await go({ IG_DM_TOKEN: 'main' }); await go({ IG_DM_TOKEN: 'main' });
   assert.deepEqual(out.map(o => o[0]), ['c1', 'c2']);
-  assert.match(out[0][1].text, /약속한 거 가져왔다/); assert.match(out[1][1].text, /팔로우 확인해 주세요/);
+  assert.match(out[0][1].text, /금월선녀예요/); assert.match(out[1][1].text, /팔로우 확인해 주세요/);
   const say = (id, message) => [{ messages: { data: [{ id, message, created_time: at, from: { id: 'ga', username: 'a' } }] } }];
   chats = say('m1', geum.first_dm.quick_replies[0].title); await go({ IG_DM_TOKEN: 'main' });
   assert.equal(out.length, 3); assert.match(out[2][1].text, /@unmyeong_saju\.kr 팔로우하고/);
   follows = true; chats = say('m2', geum.follow_gate.not_following.quick_replies[0].title); await go({ IG_DM_TOKEN: 'main' });
-  assert.equal(out.length, 7); assert.match(out[4][1].text, /나쁜 운 피하는 방법/);
-  assert.equal(out[6][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-01');
+  assert.equal(out.length, 8); assert.match(out[4][1].text, /설 전에 조심할 날/);
+  assert.equal(out[7][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-01');
 });
 
 test('운명서재 직접 읽기: 전부터 되던 대로 me 로 보내고, 두 통 제한이 없다', async () => {
