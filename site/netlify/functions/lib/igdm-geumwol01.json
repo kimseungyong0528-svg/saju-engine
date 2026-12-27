@@ -5,7 +5,6 @@
   "poll": true,
   "sender": "me",
   "hold": false,
-  "tap_only": ["ying_nabi", "malang.saju"],
   "site_link": true,
   "keyword": "*",
   "media_ids": [],
