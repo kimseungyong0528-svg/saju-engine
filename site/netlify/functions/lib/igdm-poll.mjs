@@ -46,10 +46,12 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
     for (const m of left > 0 ? await read.media() : []) {
       const mine = configs.filter(c => (c.media_ids || []).includes(String(m.id)) || captionHas(m.caption, c.caption_tag));
       if (!mine.length) continue;
-      for (const c of (await read.comments(m.id)).reverse()) {               // 오래된 댓글부터
+      const list = (await read.comments(m.id)).reverse();                      // 오래된 댓글부터
+      const seen = new Set((await Promise.all(list.map(async c => (await store.get(`comment/${c.id}`)) && c.id))).filter(Boolean));   // 이미 답한 댓글은 한꺼번에 확인(하나씩 보면 댓글이 늘수록 느려진다)
+      for (const c of list) {
         const username = c.username || c.from?.username, at = Date.parse(c.timestamp), key = `comment/${c.id}`;
         if (configs.some(x => x.username === username) || !only(username) || at < since || now() - at > 7 * DAY) continue;
-        if (!mine.some(x => hasKeyword(c.text, x.keyword)) || left <= 0 || await store.get(key) || await spent(key)) continue;
+        if (!mine.some(x => hasKeyword(c.text, x.keyword)) || left <= 0 || seen.has(c.id) || await spent(key)) continue;
         try {
           await h.onComment({ id: c.id, text: c.text, from: { id: c.from?.id || (username && `@${username}`), username }, media: { id: m.id } }, me);
           if (!open) { left--; await store.set(trialKey, { n: trial - left }); }
@@ -99,8 +101,16 @@ export async function answerTaps({ env, store, configs, taps, graphFor = graphCl
 }
 
 // 서버에서 한 바퀴: poll 이 켜진 문구 파일만. 토큰이 없으면 조용히 지나간다. 예약 실행과 알림이 겹쳐도 한 번에 하나만 돈다.
-export async function pollAccounts({ env, store, configs, now = Date.now, log = console.log, ...rest }) {
-  for (const cfg of configs.filter(c => c.poll && c.ig_user_id)) {
+// 계정끼리는 동시에, 한 계정의 문구끼리는 차례로 돈다. 같은 계정의 게시물 목록·디엠함은 한 바퀴에 한 번만 읽는다.
+export async function pollAccounts({ configs, now = Date.now, log = console.log, ...opt }) {
+  const start = now(), on = configs.filter(c => c.poll && c.ig_user_id);
+  await Promise.all([...new Set(on.map(c => c.ig_user_id))].map(id => pollAccount({ ...opt, configs: on.filter(c => c.ig_user_id === id), now, log })));
+  if (now() - start > 15e3) log('igdm 읽기 한 바퀴가 오래 걸림', `${now() - start}ms`);
+}
+
+async function pollAccount({ env, store, configs, now, log, read, ...rest }) {
+  let media, chats;
+  for (const cfg of configs) {
     const own = { ...accountEnv(env, cfg.account), IG_USER_ID: cfg.ig_user_id };
     if (cfg.sender && !own.IG_DM_SENDER) own.IG_DM_SENDER = cfg.sender;            // 운명서재는 전부터 'me' 로 보내서 됐다
     if (!own.IG_DM_TOKEN) { log(`igdm ${cfg.account || cfg.campaign}: 토큰이 아직 없음`); continue; }
@@ -111,7 +121,9 @@ export async function pollAccounts({ env, store, configs, now = Date.now, log = 
       await store.delete(lock);                                                // 중간에 멈춘 자물쇠
       if (!(await store.setNew(lock, mine))) continue;
     }
-    try { await makePoller({ hold: cfg.hold !== false, ...rest, env: own, store, configs: [cfg], now, log })(); }
+    const base = read || reader(own);
+    const shared = { ...base, media: () => (media ||= base.media()), chats: () => (chats ||= base.chats()) };
+    try { await makePoller({ hold: cfg.hold !== false, ...rest, read: shared, env: own, store, configs: [cfg], now, log })(); }
     catch (e) { log(`igdm ${cfg.account || cfg.campaign} 읽기 실패`, String(e.message || e)); }
     finally { await store.delete(lock); }
   }

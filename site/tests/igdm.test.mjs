@@ -649,3 +649,16 @@ test('운명서재 버튼: 한 통도 못 보냈으면 1분 뒤 읽기가 다시
   const x = live(); x.inbox(INBOX, 2e3); x.s.fail = 1; await x.post(tap(G, { mid: HOOK })); assert.equal(x.s.out.length, 0);
   x.inbox(INBOX, 70e3); await x.run(); assert.equal(x.s.out.length, 4);
 });
+
+test('읽기 속도: 댓글이 50개여도 한꺼번에 확인하고, 같은 계정은 게시물·디엠함을 한 번만 읽는다. 새 댓글에만 한 번씩', async () => {
+  const T = Date.parse('2026-12-27T12:00:00Z'), at = '2026-12-27T11:59:00+0000', store = memStore(), out = [], n = { media: 0, chats: 0 }; let live = 0, most = 0;
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const get = store.get; store.get = async k => { live++; most = Math.max(most, live); await new Promise(r => setTimeout(r, 5)); live--; return get(k); };
+  for (let i = 3; i < 50; i++) store.data.set(`comment/c${i}`, { at });
+  const read = { media: async () => { n.media++; return [{ id: 'g', caption: geum.caption_tag }]; }, chats: async () => { n.chats++; return []; }, comments: async () => Array.from({ length: 50 }, (_, i) => ({ id: `c${i}`, text: '풀린다', username: `u${i}`, timestamp: at })) };
+  const graph = { caption: async () => geum.caption_tag, follows: async () => true, privateReply: async id => { out.push(id); }, publicReply: async () => {}, send: async () => {} };
+  const go = () => pollAccounts({ env: { IG_DM_TOKEN: 'main' }, store, configs: [geum, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: () => {} });
+  await go(); assert.deepEqual(out, ['c2', 'c1', 'c0']); assert.deepEqual(n, { media: 1, chats: 1 }); assert.ok(most >= 50);
+  await Promise.all([go(), go()]); assert.equal(out.length, 3);                          // 두 바퀴가 겹쳐도 다시 보내지 않는다
+  await Promise.all(['c0', 'c1', 'c2'].map(k => store.delete(`comment/${k}`))); await go(); assert.equal(out.length, 3);   // 댓글 표시가 없어도 같은 사람에게 디엠은 한 번
+});
