@@ -8521,12 +8521,12 @@ function cwPage(p,i){
  document.querySelector('#main').innerHTML=`
  ${cwSlot(7,375,1571,'붓 쓰는 손 → 붓 든 상반신',cwB(22.9,4,`${n}님,<br>만나서 반가워요,`)+cwB(69.5,24,`오늘 ${n}님의 ${cwJ(T.nm,'을','를')}<br>풀어드릴 금월선녀라고 합니다.`))}
  ${cwSlot(8,375,1064,'8-1 노트에 쓰는 손 → 8-2 만년필 든 얼굴',cwB(3.2,5,`${n}님과 제가 운명적으로 만나`)+cwB(40.2,24,`${n}님의 ${T.flow}을<br>같이 풀어보게 되었네요.`)+cwB(53.5,3,`우선 ${n}님의 ${cwJ(T.nm,'을','를')}<br>쉽게 설명해 드릴게요.`))}
- <div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:39%;top:58%">각 글자의 뜻은 하나하나<br>쉽고 자세하게<br>풀어드릴 거예요.</p><img class="cw-sdx-c" src="${cwRes('sd1')}" alt="" style="left:40%;top:0;width:24%"></div>
+ ${v.pid==='newyear'?''/* 사장님 2026-12-28: 신년운세는 사주표·대운표·오행을 빼고 바로 2027년 운으로(POINT 2에 작은 그림으로 다시 나온다) */:`<div class="cw-sdx" style="aspect-ratio:375/258" data-slot="10"><p class="cw-sdx-b" style="left:39%;top:58%">각 글자의 뜻은 하나하나<br>쉽고 자세하게<br>풀어드릴 거예요.</p><img class="cw-sdx-c" src="${cwRes('sd1')}" alt="" style="left:40%;top:0;width:24%"></div>
  ${cwChart(v)}
  <div class="cw-sdx" style="aspect-ratio:375/206" data-slot="11"><p class="cw-sdx-b" style="left:66%;top:65.1%">${T.dw.replace(/^(\S+) /,'$1<br>')} 대운!</p><img class="cw-sdx-c" src="${cwRes('sd2')}" alt="" style="left:44%;top:2.5%;width:22%"></div>
  ${cwDaewoon(v)}
  <div class="cw-sdx" style="aspect-ratio:375/369" data-slot="12"><p class="cw-sdx-b" style="left:40%;top:24.6%;padding-top:1.45em;padding-bottom:1.45em">${T.sd12a}<br>놓치지 않고 모두<br>잡아가실 수 있도록<br>준비해 뒀어요</p><p class="cw-sdx-b" style="left:63%;top:79.3%">내 오행에 맞는<br>${T.sd12b}<br>전부 알려드릴게요!</p><img class="cw-sdx-c" src="${cwRes('sd3')}" alt="" style="left:68%;top:34.9%;width:26%"></div>
- ${cwElements(v)}
+ ${cwElements(v)}`}
  ${['reunion','intimate'].includes(v.pid)?cwRePartner(v,n):''}
  ${cwSlot(13,375,933,'13-1 턱 괴고 생각 → 13-2 장미 배경 웃음',`<span class="cw-fx" style="top:4.6%;left:8%">어디 보자…</span>`+cwB(42.0,5,'조금 특별한<br>내용들이 보이네요,')+cwB(51,30,`${n}님의 사주에는<br>이런 ${T.un}이 보여요`))}${cwSlot('13-3',375,370,'장미 액자',`<p class="cw-frame-t">${T.un}에서는<br>${n}님에게<br>${T.frame.replace(/ (\S+ \S+)$/,'<br>$1')}</p>`,cwPid==='wealth'?'assets/cw/res/w13-3.webp':null)}
  ${v.pid==='reunion'?cwReJob(v,n):v.pid==='intimate'?cwImJob(v,n):v.pid==='newyear'?cwNyJob(v,n):v.pid==='lifetime'?cwLtJob(v,n):`<section class="cw-card cw-job"><h3>${n}님${T.jobH}</h3>${cwSlot(14,281,425,'금화·장부 든 금월선녀(흐리게)')}
@@ -8583,7 +8583,7 @@ function cwPage(p,i){
  window.uTrack&&uTrack('cw_result',{product:p.id});
  // 미리보기를 어디까지 봤는지(사장님 2026-12-28 "화면별로 어디까지 갔는지"): 각 칸이 화면에 올라오면 한 번씩만 보낸다. 이름 예: see_newyear_01_saju
  const steps=[['01_saju','.cw-chart'],['02_daewoon','.cw-dw'],['03_ohaeng','.cw-el'],['04_year','.cw-job'],['05_flow','.cw-graph'],['06_risk','.cw-risk'],['07_price','#cw-offer'],['08_why','.cw-laurels'],['09_months','.cw-these'],['10_book','.cw-book'],['11_contents','.cw-point.cw-p3 ~ .cw-point'],['12_recommend','.cw-rec'],['13_end','.cw-letter']],seen=new Set();
- const onSee=()=>{if(!bar.isConnected){removeEventListener('scroll',onSee);return}for(const [n,q] of steps){if(seen.has(n))continue;const e=document.querySelector('.cw-result '+q);if(e&&e.getBoundingClientRect().top<innerHeight*.6){seen.add(n);window.uTrack&&uTrack(`see_${p.id}_${n}`,{product:p.id})}}};addEventListener('scroll',onSee,{passive:true});
+ const onSee=()=>{if(!bar.isConnected){removeEventListener('scroll',onSee);return}for(const [n,q] of steps){if(seen.has(n))continue;const e=document.querySelector('.cw-result #main>'+q);if(e&&e.getBoundingClientRect().top<innerHeight*.6){seen.add(n);window.uTrack&&uTrack(`see_${p.id}_${n}`,{product:p.id})}}};addEventListener('scroll',onSee,{passive:true});
  }).catch(e=>{console.error(e);document.querySelector('#main').innerHTML='<div class="cw-loading">잠시 후 다시 시도해 주세요.</div>'});
 }
 
