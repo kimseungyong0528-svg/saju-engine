@@ -39,8 +39,16 @@ export function mediaAllowed(cfg, mediaId) {
 
 // 같은 일을 두 번 하지 않기: 처음 보는 열쇠면 적어 두고 true, 이미 있으면 false.
 // (메타는 응답이 늦으면 같은 알림을 최대 36시간 다시 보낸다.)
+// 같은 버튼도 알림에는 new_ig_dm_item:…, 디엠함에는 ig_dm_item:… 으로 번호 앞부분이 다르게 온다(2026-12-28, 같은 디엠이 두 번 갔다).
+// 맨 뒤 글 번호는 같으니 그것으로 표시한다. 풀 수 없는 번호는 그대로 쓴다.
+export function tapKey(mid) {
+  const raw = Buffer.from(String(mid).replace(/Z([ABCD])/g, (_, c) => ({ A: 'Z', B: '+', C: '/', D: '=' })[c]), 'base64').toString('latin1');
+  return `tap/${raw.match(/ig_dm_item:.*:(\d{20,})$/)?.[1] || mid}`;
+}
+
 export async function claim(store, key) {
   if (await store.get(key)) return false;
+  if (store.setNew) return store.setNew(key, { at: new Date().toISOString() });   // 알림과 2분 읽기가 겹쳐도 한쪽만 보낸다
   await store.set(key, { at: new Date().toISOString() });
   return true;
 }
@@ -94,6 +102,7 @@ export function graphClient(env, fetchImpl = fetch) {
     privateReply: (commentId, message) => post(`${sender}/messages`, { recipient: { comment_id: commentId }, message }),
     send: (igsid, message) => post(`${sender}/messages`, { recipient: { id: igsid }, message }),
     publicReply: (commentId, message) => post(`${commentId}/replies`, { message }),
+    username: async igsid => (await get(`${igsid}?fields=username`)).username,
     // 손님이 우리 계정을 팔로우하는지 (인스타 사용자 프로필 API, 손님이 먼저 디엠·버튼을 누른 뒤에만 볼 수 있다).
     follows: async igsid => {
       const j = await get(`${igsid}?fields=is_user_follow_business`);
@@ -124,7 +133,7 @@ export function accountEnv(env, account) {
 }
 
 // 알림 묶음(entry)마다 받은 계정을 보고 그 계정의 문구·토큰으로만 답한다.
-// wake: { 계정 번호: 함수 }. 직접 읽는 계정(igdm-poll.mjs)의 알림이 오면 내용은 쓰지 않고, 바로 한 번 읽어 보라고 깨우기만 한다.
+// wake: { 계정 번호: 함수(누른 버튼들) }. 직접 읽는 계정(igdm-poll.mjs)의 알림이 오면 누른 버튼을 넘겨주고 바로 한 번 읽어 보라고 깨운다.
 export function makeIgDmAccounts({ env, store, configs, graphFor = graphClient, wake = {}, ...rest }) {
   const log = rest.log || console.log;
   const names = [...new Set(configs.map(c => c.account || ''))];
@@ -152,7 +161,8 @@ export function makeIgDmAccounts({ env, store, configs, graphFor = graphClient, 
       if (!verifySignature(raw, sig, env.META_APP_SECRET)) { log('igdm 서명이 맞지 않아 버림', '깨우기'); return new Response('bad signature', { status: 401 }); }
       const real = woken.filter(e => (e.changes || []).some(c => c.field === 'comments') || (e.messaging || []).some(m => (m.message && !m.message.is_echo) || m.postback));
       for (const id of new Set(real.map(e => String(e.id)))) {
-        try { await wake[id](); } catch (e) { log('igdm 깨우기 실패', String(e.message || e)); }
+        const taps = real.filter(e => String(e.id) === id).flatMap(e => e.messaging || []).filter(m => !m.message?.is_echo && (m.message?.quick_reply?.payload || m.postback?.payload));
+        try { await wake[id](taps); } catch (e) { log('igdm 깨우기 실패', String(e.message || e)); }
       }
       body.entry = body.entry.filter(e => !woken.includes(e));
       if (!body.entry.length) return new Response('ok');
@@ -248,7 +258,7 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
     const isOpen = !!cfg.open && payload === cfg.open.payload;           // 팔로우 확인 없이 바로 여는 버튼
     if (!who || self.has(who) || who === ownerId || !payload || !(isGate || isOpen || cfg.tti?.[payload])) return;
     const mid = ev.message?.mid || ev.postback?.mid;
-    if (mid && !(await claim(store, `tap/${mid}`))) return log('igdm 이미 답한 버튼', mid);
+    if (mid && !(await claim(store, tapKey(mid)))) return log('igdm 이미 답한 버튼', mid);
     if (isGate) {
       let ok, sure = true;
       try { ok = await graph.follows(who); }

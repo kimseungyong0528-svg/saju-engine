@@ -1,8 +1,10 @@
 // 메타 알림(웹훅) 없이, 우리 계정의 댓글과 디엠을 직접 읽어서 답한다. 댓글 알림은 앱 심사·사업자 인증이 있어야 오기 때문이다.
 // 처리(키워드·겹침 막기·팔로우 확인·문구)는 igdm.mjs 의 것을 그대로 쓴다. 한 번 부르면 한 바퀴 돈다.
-import { accountEnv, captionHas, graphClient, hasKeyword, makeIgDm } from './igdm.mjs';
+import { accountEnv, captionHas, graphClient, hasKeyword, makeIgDm, tapKey } from './igdm.mjs';
 
 const DAY = 86400e3;
+// 알림에 바로 답하는 문구(hold: false)의 버튼은 answerTaps 한 곳에서만 답한다. 읽기는 이만큼 지나도록 답이 없는 버튼(알림이 안 온 것)만 맡는다.
+const TAP_WAIT = 60e3;
 // 읽은 디엠에는 버튼 값이 없고 글자만 있다. 버튼 글자로 값을 찾는다. 다른 글(손님이 쓴 말)은 건드리지 않는다.
 export function payloadForTitle(configs, text) {
   const t = String(text || '').trim();
@@ -58,8 +60,8 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
     for (const chat of await read.chats()) {
       const last = (chat.messages?.data || [])[0];                             // 가장 새 글이 손님의 버튼일 때만 답한다
       if (!last || !last.from?.id || String(last.from.id) === me || configs.some(x => x.username === last.from.username)) continue;
-      const payload = payloadForTitle(configs, last.message), key = `tap/${last.id}`;
-      if (!payload || !only(last.from.username) || now() - Date.parse(last.created_time) > DAY || await store.get(key) || await spent(key)) continue;
+      const payload = payloadForTitle(configs, last.message), key = last.id && tapKey(last.id), direct = configs.some(c => c.hold === false && c.follow_gate?.payload === payload && (!c.tap_only || c.tap_only.includes(last.from.username)));
+      if (!payload || !only(last.from.username) || now() - Date.parse(last.created_time) > DAY || (direct && now() - Date.parse(last.created_time) < TAP_WAIT) || await store.get(key) || await store.get(`tap/${last.id}`) || await spent(key)) continue;
       sent = 0;
       try { await h.onMessaging({ sender: { id: last.from.id }, message: { mid: last.id, quick_reply: { payload } } }, me); if (hold && !open && sent) { await store.set(openKey, { at: new Date(now()).toISOString() }); log('igdm 버튼 뒤 디엠 성공, 이제 모든 댓글에 답함'); } }
       catch (e) {
@@ -68,6 +70,32 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
       }
     }
   };
+}
+
+// 버튼을 누른 알림에 바로 답한다. 알림이 온 순간에는 디엠함을 읽어도 방금 누른 버튼이 없거나 다른 쪽이 읽는 중일 때가 있어서,
+// 읽기만 하면 다음 2분 차례까지 답이 밀렸다(2026-12-28, 2분 3초). 답하는 곳은 여기 하나이고 읽기는 TAP_WAIT 뒤에만 나선다. 한 통도 못 보냈으면 표시를 지워 그때 읽기가 다시 해 본다.
+// 시험 단계(hold)인 문구는 전처럼 읽어서만 답한다.
+export async function answerTaps({ env, store, configs, taps, graphFor = graphClient, log = console.log, ...rest }) {
+  for (const ev of taps || []) {
+    const payload = ev.message?.quick_reply?.payload || ev.postback?.payload, mid = ev.message?.mid || ev.postback?.mid;
+    const cfg = configs.find(c => c.poll && c.hold === false && c.follow_gate?.payload === payload);
+    if (!cfg || !mid) continue;
+    const own = { ...accountEnv(env, cfg.account), IG_USER_ID: cfg.ig_user_id };
+    if (cfg.sender && !own.IG_DM_SENDER) own.IG_DM_SENDER = cfg.sender;
+    if (!own.IG_DM_TOKEN) continue;
+    const graph = graphFor(own), key = tapKey(mid);
+    if (cfg.tap_only) {                                                           // 시험: 적힌 계정만 바로 답하고, 나머지 손님은 전처럼 읽어서 답한다
+      let name; try { name = await graph.username(ev.sender?.id); } catch (e) { log('igdm 이름 확인 실패, 읽어서 답한다', String(e.message || e)); }
+      if (!cfg.tap_only.includes(name)) continue;
+    }
+    let sent = 0, mine = false;
+    const counted = { ...graph, send: async (...a) => { const r = await graph.send(...a); sent++; return r; }, follows: (...a) => { mine = true; return graph.follows(...a); } };
+    try { await makeIgDm({ ...rest, env: own, store, graph: counted, config: [cfg], log }).onMessaging(ev, cfg.ig_user_id); }
+    catch (e) {
+      log('igdm 버튼 바로 답 실패, 읽어서 다시 해 본다', String(e.message || e));
+      if (mine && !sent) await store.delete(key);
+    }
+  }
 }
 
 // 서버에서 한 바퀴: poll 이 켜진 문구 파일만. 토큰이 없으면 조용히 지나간다. 예약 실행과 알림이 겹쳐도 한 번에 하나만 돈다.

@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { makePoller, payloadForTitle, pollAccounts } from '../netlify/functions/lib/igdm-poll.mjs';
-import { verifySignature, hasKeyword, mediaAllowed, captionHas, makeIgDm, firstDm, finalMessage, joinLines, graphClient, makeIgDmAccounts, accountEnv } from '../netlify/functions/lib/igdm.mjs';
+import { answerTaps, makePoller, payloadForTitle, pollAccounts } from '../netlify/functions/lib/igdm-poll.mjs';
+import { verifySignature, hasKeyword, mediaAllowed, captionHas, makeIgDm, firstDm, finalMessage, joinLines, graphClient, makeIgDmAccounts, accountEnv, tapKey } from '../netlify/functions/lib/igdm.mjs';
 
 const cfg = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village01.json', import.meta.url), 'utf8'));
 const cfg4 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-village04.json', import.meta.url), 'utf8'));
@@ -582,4 +582,70 @@ test('운명서재 직접 읽기: 전부터 되던 대로 me 로 보내고, 두 
   finally { globalThis.fetch = real; }
   assert.equal(urls.filter(u => u.endsWith('/v23.0/me/messages')).length, 4);
   for (const c of [cfg4, geum]) assert.deepEqual([c.sender, c.hold], ['me', false]);
+});
+
+// 2026-12-28 에 같은 디엠을 두 번 보낸 실제 버튼 번호: 앞이 디엠함, 뒤가 알림
+const INBOX = 'aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDc2MTEzODcwMzkxOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTMyMjc1NDA5NTQwNDUxMDozMzE3NDM4Nzk1Njc0ODg4OTAzNjA4OTI2OTE4OTM0NTI4MAZDZD';
+const HOOK = 'bmV3X2lnX2RtX2l0ZAW06MTpJR01lc3NhZA2VJRDoxNzg0MTQ3NjExMzg3MDM5MTozNDAyODIzNjY4NDE3MTAzMDEyNDQyNTkzMjI3NTQwOTU0MDQ1MTA6MzMxNzQzODc5NTY3NDg4ODkwMzYwODkyNjkxODkzNDUyODAZD';
+test('버튼 번호: 알림과 디엠함의 번호가 달라도 같은 버튼이면 같은 표시, 다른 버튼이면 다른 표시', () => {
+  assert.notEqual(INBOX, HOOK);
+  assert.equal(tapKey(INBOX), 'tap/33174387956748889036089269189345280'); assert.equal(tapKey(HOOK), tapKey(INBOX));
+  assert.equal(tapKey('m1'), 'tap/m1'); assert.notEqual(tapKey('m1'), tapKey('m2'));
+});
+
+const geumAll = geum, cfg4All = cfg4;
+function live({ follows = true, only } = {}) {
+  const [geum, cfg4] = [geumAll, cfg4All].map(c => ({ ...c, tap_only: only }));
+  const store = memStore(), s = { t: Date.parse('2026-12-27T12:00:00Z'), out: [], follows, chats: [], fail: 0, gate: null };
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const graph = { caption: async () => '', follows: async () => s.follows, username: async () => { if (s.name instanceof Error) throw s.name; return s.name; }, privateReply: async () => {}, publicReply: async () => {},
+    send: async (id, m) => { await new Promise(r => setTimeout(r, 1)); if (s.fail > 0) { s.fail--; throw Error('boom'); } s.out.push(m); } };
+  const read = { media: async () => [], comments: async () => [], chats: async () => { const c = s.chats; await s.gate; return c; } };
+  const opt = { env: { META_APP_SECRET: SECRET, IG_DM_TOKEN: 'main', IG_DM_TOKEN_MALANG: 'tok' }, store, sleep: async () => {}, log: () => {} };
+  const run = () => pollAccounts({ ...opt, configs: [geum, cfg4], graph, read, now: () => s.t, random: () => 0 });
+  const direct = taps => answerTaps({ ...opt, configs: [mal, geum, cfg4], taps, graphFor: () => graph });
+  const h = makeIgDmAccounts({ ...opt, configs: [cfg4], graphFor: () => graph, wake: { [OWNER]: async taps => { await direct(taps); await run(); } } });
+  const post = b => { const raw = JSON.stringify(b); return h(new Request('https://x.test/hooks/instagram', { method: 'POST', headers: { 'X-Hub-Signature-256': sign(raw) }, body: raw })); };
+  const inbox = (id, ago, title = geum.first_dm.quick_replies[0].title, username = 'guest') => { s.chats = [{ messages: { data: [{ id, message: title, created_time: new Date(s.t - ago).toISOString(), from: { id: 'u1', username } }] } }]; };
+  return { s, store, run, direct, post, inbox };
+}
+const G = geum.follow_gate.payload;
+
+test('운명서재 버튼 시험: 적힌 계정만 바로 답하고, 손님은 전처럼 읽어서 한 번만 답한다', async () => {
+  const x = live({ only: ['ying_nabi'] });
+  x.s.name = 'guest'; await x.direct(tap(G, { mid: HOOK }).entry[0].messaging); assert.equal(x.s.out.length, 0);
+  x.inbox(INBOX, 2e3); await Promise.all([x.post(tap(G, { mid: HOOK })), x.run()]); await x.run(); assert.equal(x.s.out.length, 4);
+  const y = live({ only: ['ying_nabi'] }); y.s.name = 'ying_nabi'; y.inbox(INBOX, 2e3, undefined, 'ying_nabi');
+  await y.run(); assert.equal(y.s.out.length, 0); await y.post(tap(G, { mid: HOOK })); await y.run(); assert.equal(y.s.out.length, 4);
+  const z = live({ only: ['ying_nabi'] }); z.s.name = Error('x'); await z.direct(tap(G, { mid: HOOK }).entry[0].messaging); assert.equal(z.s.out.length, 0);
+});
+
+test('운명서재 버튼: 디엠함에 안 보여도, 읽기가 도는 중이어도 알림을 받자마자 답한다', async () => {
+  const x = live({ follows: false }); x.store.data.set('lock/geumwol01', { at: x.s.t });
+  await x.post(tap(G, { mid: 'a1' })); assert.equal(x.s.out.length, 1); assert.match(x.s.out[0].text, /팔로우하고/);
+  x.s.follows = true; await x.post(tap(G, { mid: 'a2' })); assert.equal(x.s.out.length, 5);
+  await x.post(tap(G, { mid: 'a3', echo: true })); assert.equal(x.s.out.length, 5);
+  await x.direct(tap('MALANG01_OPEN', { mid: 'a4' }).entry[0].messaging); assert.equal(x.s.out.length, 5);   // 말랑은 전처럼 읽어서만
+});
+
+test('운명서재 버튼: 읽기는 방금 누른 버튼에 답하지 않는다. 알림이 안 와서 1분이 지난 것만 답한다', async () => {
+  const x = live(); x.inbox(INBOX, 5e3); await x.run(); assert.equal(x.s.out.length, 0);
+  x.inbox(INBOX, 61e3); await x.run(); await x.run(); assert.equal(x.s.out.length, 4);
+  await x.post(tap(G, { mid: HOOK })); assert.equal(x.s.out.length, 4);                 // 늦게 온 알림에도 다시 보내지 않는다
+});
+
+test('운명서재 버튼: 읽기 두 개와 알림 두 번이 한꺼번에 겹쳐도 네 통 한 번만 (12-28 겹친 상황)', async () => {
+  for (const ago of [2e3, 90e3]) {                                                        // 방금 누른 것도, 1분 넘은 것도
+    const x = live(); x.inbox(INBOX, ago);
+    await Promise.all([x.run(), x.post(tap(G, { mid: HOOK })), x.run(), x.post(tap(G, { mid: HOOK }))]);
+    await x.run(); assert.equal(x.s.out.length, 4, String(ago));
+  }
+  const y = live(); let open; y.s.gate = new Promise(r => { open = r; }); y.inbox(INBOX, 90e3);   // 읽기가 답하기 전 디엠함을 들고 있는 사이 알림이 답함
+  const slow = y.run(); await y.direct(tap(G, { mid: HOOK }).entry[0].messaging); assert.equal(y.s.out.length, 4);
+  open(); await slow; assert.equal(y.s.out.length, 4);
+});
+
+test('운명서재 버튼: 한 통도 못 보냈으면 1분 뒤 읽기가 다시, 중간에 끊겼으면 다시 보내지 않는다', async () => {
+  const x = live(); x.inbox(INBOX, 2e3); x.s.fail = 1; await x.post(tap(G, { mid: HOOK })); assert.equal(x.s.out.length, 0);
+  x.inbox(INBOX, 70e3); await x.run(); assert.equal(x.s.out.length, 4);
 });
