@@ -1,8 +1,8 @@
 // 인스타 댓글 → 디엠 자동 응답 웹훅 (메타가 댓글·디엠 알림을 여기로 보낸다). 설정 방법: docs/ig-comment-dm.md
 // 환경 변수(넷리파이): META_APP_SECRET, IG_VERIFY_TOKEN, IG_DM_TOKEN, SNS_SITE_LINK (+ 고를 수 있는 것 IG_DM_GRAPH, IG_DM_SENDER, IG_DM_PUBLIC_REPLY=off)
-// 말랑사주(@malang.saju)와 운명서재(@unmyeong_saju.kr)는 ig-dm-poll.mjs 가 직접 읽어서 답한다. 여기로 온 알림은 운명서재 버튼에 바로 답하고, 한 번 읽으라고 깨우는 데 쓴다.
+// 말랑사주(@malang.saju)와 운명서재(@unmyeong_saju.kr)는 ig-dm-poll.mjs 가 직접 읽어서 답한다. 여기로 온 알림은 바로 한 번 읽으라고 깨우는 데만 쓴다.
 import { makeIgDmAccounts } from './lib/igdm.mjs';
-import { answerTaps, pollAccounts } from './lib/igdm-poll.mjs';
+import { pollAccounts } from './lib/igdm-poll.mjs';
 import { blobStore } from './lib/blobs.mjs';
 // 릴스마다 문구 파일 하나. 새 릴스는 파일을 만들고 (caption_tag 를 정하고) 아래 목록에 더한다.
 // 댓글이 달린 게시물에 맞는 파일만 쓰고, 맞는 게 없으면 디엠을 보내지 않는다(lib/igdm.mjs 의 캠페인 고르기).
@@ -15,11 +15,7 @@ export const POLLED = [malang01, geumwol01, village04];
 
 export default async req => {
   const env = process.env, store = blobStore('unmyeong-igdm');
-  const wake = Object.fromEntries(POLLED.map(({ ig_user_id: id }) => [id, async taps => {
-    const configs = POLLED.filter(c => c.ig_user_id === id);
-    await answerTaps({ env, store, configs, taps });                                // 누른 버튼은 바로
-    await pollAccounts({ env, store, configs });
-  }]));
+  const wake = Object.fromEntries(POLLED.map(({ ig_user_id: id }) => [id, () => pollAccounts({ env, store, configs: POLLED.filter(c => c.ig_user_id === id) })]));
   return makeIgDmAccounts({ env, store, configs: CAMPAIGNS, wake })(req);
 };
 

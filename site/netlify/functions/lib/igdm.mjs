@@ -41,7 +41,6 @@ export function mediaAllowed(cfg, mediaId) {
 // (메타는 응답이 늦으면 같은 알림을 최대 36시간 다시 보낸다.)
 export async function claim(store, key) {
   if (await store.get(key)) return false;
-  if (store.setNew) return store.setNew(key, { at: new Date().toISOString() });   // 알림과 2분 읽기가 겹쳐도 한쪽만 보낸다
   await store.set(key, { at: new Date().toISOString() });
   return true;
 }
@@ -125,7 +124,7 @@ export function accountEnv(env, account) {
 }
 
 // 알림 묶음(entry)마다 받은 계정을 보고 그 계정의 문구·토큰으로만 답한다.
-// wake: { 계정 번호: 함수(누른 버튼들) }. 직접 읽는 계정(igdm-poll.mjs)의 알림이 오면 누른 버튼을 넘겨주고 바로 한 번 읽어 보라고 깨운다.
+// wake: { 계정 번호: 함수 }. 직접 읽는 계정(igdm-poll.mjs)의 알림이 오면 내용은 쓰지 않고, 바로 한 번 읽어 보라고 깨우기만 한다.
 export function makeIgDmAccounts({ env, store, configs, graphFor = graphClient, wake = {}, ...rest }) {
   const log = rest.log || console.log;
   const names = [...new Set(configs.map(c => c.account || ''))];
@@ -153,8 +152,7 @@ export function makeIgDmAccounts({ env, store, configs, graphFor = graphClient, 
       if (!verifySignature(raw, sig, env.META_APP_SECRET)) { log('igdm 서명이 맞지 않아 버림', '깨우기'); return new Response('bad signature', { status: 401 }); }
       const real = woken.filter(e => (e.changes || []).some(c => c.field === 'comments') || (e.messaging || []).some(m => (m.message && !m.message.is_echo) || m.postback));
       for (const id of new Set(real.map(e => String(e.id)))) {
-        const taps = real.filter(e => String(e.id) === id).flatMap(e => e.messaging || []).filter(m => !m.message?.is_echo && (m.message?.quick_reply?.payload || m.postback?.payload));
-        try { await wake[id](taps); } catch (e) { log('igdm 깨우기 실패', String(e.message || e)); }
+        try { await wake[id](); } catch (e) { log('igdm 깨우기 실패', String(e.message || e)); }
       }
       body.entry = body.entry.filter(e => !woken.includes(e));
       if (!body.entry.length) return new Response('ok');

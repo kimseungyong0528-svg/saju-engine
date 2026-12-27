@@ -70,28 +70,6 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
   };
 }
 
-// 버튼을 누른 알림에 바로 답한다. 알림이 온 순간에는 디엠함을 읽어도 방금 누른 버튼이 없거나 다른 쪽이 읽는 중일 때가 있어서,
-// 읽기만 하면 다음 2분 차례까지 답이 밀렸다(2026-12-28, 2분 3초). 겹쳐 보내기는 tap/ 표시가 막고, 한 통도 못 보냈으면 표시를 지워 읽기가 다시 해 본다.
-// 시험 단계(hold)인 문구는 전처럼 읽어서만 답한다.
-export async function answerTaps({ env, store, configs, taps, graphFor = graphClient, log = console.log, ...rest }) {
-  for (const ev of taps || []) {
-    const payload = ev.message?.quick_reply?.payload || ev.postback?.payload, mid = ev.message?.mid || ev.postback?.mid;
-    const cfg = configs.find(c => c.poll && c.hold === false && c.follow_gate?.payload === payload);
-    if (!cfg || !mid) continue;
-    const own = { ...accountEnv(env, cfg.account), IG_USER_ID: cfg.ig_user_id };
-    if (cfg.sender && !own.IG_DM_SENDER) own.IG_DM_SENDER = cfg.sender;
-    if (!own.IG_DM_TOKEN) continue;
-    const graph = graphFor(own), key = `tap/${mid}`;
-    let sent = 0, mine = false;
-    const counted = { ...graph, send: async (...a) => { const r = await graph.send(...a); sent++; return r; }, follows: (...a) => { mine = true; return graph.follows(...a); } };
-    try { await makeIgDm({ ...rest, env: own, store, graph: counted, config: [cfg], log }).onMessaging(ev, cfg.ig_user_id); }
-    catch (e) {
-      log('igdm 버튼 바로 답 실패, 읽어서 다시 해 본다', String(e.message || e));
-      if (mine && !sent) await store.delete(key);
-    }
-  }
-}
-
 // 서버에서 한 바퀴: poll 이 켜진 문구 파일만. 토큰이 없으면 조용히 지나간다. 예약 실행과 알림이 겹쳐도 한 번에 하나만 돈다.
 export async function pollAccounts({ env, store, configs, now = Date.now, log = console.log, ...rest }) {
   for (const cfg of configs.filter(c => c.poll && c.ig_user_id)) {
