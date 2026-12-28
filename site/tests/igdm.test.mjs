@@ -663,3 +663,22 @@ test('읽기 속도: 댓글이 50개여도 한꺼번에 확인하고, 같은 계
   await Promise.all([go(), go()]); assert.equal(out.length, 3);                          // 두 바퀴가 겹쳐도 다시 보내지 않는다
   await Promise.all(['c0', 'c1', 'c2'].map(k => store.delete(`comment/${k}`))); await go(); assert.equal(out.length, 3);   // 댓글 표시가 없어도 같은 사람에게 디엠은 한 번
 });
+
+// ── 용띠·개띠 릴스: 디엠 없이 답글만 (사장님 2026-12-28 "DM은 안 할 거잖아. 프로필 링크로 옮길 거니까 답글") ──
+const geum3 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-geumwol03.json', import.meta.url), 'utf8'));
+test('용띠·개띠 릴스: 답글 하나만 달고 디엠은 한 통도 안 보낸다. 다른 릴스는 그대로, 실패하면 다시 단다', async () => {
+  assert.deepEqual(geum3.public_replies, ['액땜했다! 🐲🐶\n@unmyeong_saju.kr 눌러서 프로필 링크로 들어와라!']);
+  assert.ok(geum3.reply_only && !geum3.first_dm && !geum3.follow_gate && !geum3.final);
+  const T = Date.parse('2026-12-28T12:00:00Z'), at = '2026-12-28T11:59:00+0000', out = [], store = memStore(); let fail = 1;
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const caps = { r1: `토끼 ${geum.caption_tag}`, r3: `용띠 ${geum3.caption_tag}`, etc: '다른 글' }, c = (id, username, text = '풀린다') => ({ id, text, username, timestamp: at });
+  const graph = { caption: async id => caps[id], follows: async () => assert.fail('팔로우를 볼 일이 없다'), privateReply: async id => { out.push(['dm', id]); }, send: async id => { out.push(['send', id]); },
+    publicReply: async (id, m) => { if (id === 'd2' && fail-- > 0) throw Error('일시 오류'); out.push(['reply', id, m]); } };
+  const read = { media: async () => Object.entries(caps).map(([id, caption]) => ({ id, caption })), chats: async () => [{ messages: { data: [{ id: 'm1', message: '안녕하세요', created_time: at, from: { id: 'ga', username: 'a' } }] } }],
+    comments: async id => (id === 'r3' ? [c('pin', 'unmyeong_saju.kr'), c('d3', 'a', '또 왔다'), c('d2', 'b', '🐶'), c('d1', 'a')] : id === 'r1' ? [c('t1', 'z')] : assert.fail('다른 글은 읽지 않는다')) };
+  const go = () => pollAccounts({ env: { IG_DM_TOKEN: 'main' }, store, configs: [geum, geum3, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0.99, log: () => {} });
+  await go(); await go(); await go();
+  assert.deepEqual(out.filter(o => o[0] === 'dm').map(o => o[1]), ['t1']); assert.equal(out.filter(o => o[0] === 'send').length, 0);
+  assert.deepEqual(out.filter(o => o[0] === 'reply' && o[1][0] === 'd').map(o => o[1]).sort(), ['d1', 'd2', 'd3']);
+  for (const o of out.filter(o => o[0] === 'reply' && o[1][0] === 'd')) assert.equal(o[2], geum3.public_replies[0]);
+});
