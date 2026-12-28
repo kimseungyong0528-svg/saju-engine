@@ -562,6 +562,7 @@ test('운명서재 직접 읽기: 자기 토큰으로 릴스마다 자기 문구
   const go = env => pollAccounts({ env, store, configs: [geum, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: () => {} });
   await go({ IG_DM_TOKEN_MALANG: 'tok' }); assert.equal(out.length, 0);                 // 말랑사주 토큰을 대신 쓰지 않는다
   await go({ IG_DM_TOKEN: 'main' }); await go({ IG_DM_TOKEN: 'main' });
+  out.sort((x, y) => x[0].localeCompare(y[0]));                                        // 릴스끼리 같이 돌아서 다른 손님끼리의 순서는 정해져 있지 않다
   assert.deepEqual(out.map(o => o[0]), ['c1', 'c2']);
   assert.match(out[0][1].text, /금월선녀예요/); assert.match(out[1][1].text, /팔로우 확인해 주세요/);
   const say = (id, message) => [{ messages: { data: [{ id, message, created_time: at, from: { id: 'ga', username: 'a' } }] } }];
