@@ -11,9 +11,10 @@ import malang01 from './lib/igdm-malang01.json' with { type: 'json' };   // 말�
 import geumwol01 from './lib/igdm-geumwol01.json' with { type: 'json' }; // 금월선녀 릴스(운명서재 계정)
 import geumwol02 from './lib/igdm-geumwol02.json' with { type: 'json' }; // 금월선녀 쥐띠·소띠 릴스(운명서재 계정)
 import geumwol03 from './lib/igdm-geumwol03.json' with { type: 'json' }; // 금월선녀 용띠·개띠 릴스: 디엠 없이 답글만(reply_only)
+import geumwol04 from './lib/igdm-geumwol04.json' with { type: 'json' }; // 금월선녀 호랑이띠·말띠 릴스: 버튼 뒤 딱 한 통(막는 방법+사이트 버튼)
 
 export const CAMPAIGNS = [village04];
-export const POLLED = [malang01, geumwol01, geumwol02, geumwol03, village04];
+export const POLLED = [malang01, geumwol01, geumwol02, geumwol03, geumwol04, village04];
 
 // true 로 바꾸면 댓글 읽기를 잠깐 멈춘다(읽는 방식을 바꿀 때). 버튼 답하기(answerTaps)는 계속한다. 멈춘 사이 댓글은 다시 켜면 읽어서 답한다.
 export const PAUSED = false;
