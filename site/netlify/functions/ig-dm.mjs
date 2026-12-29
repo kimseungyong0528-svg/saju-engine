@@ -2,7 +2,8 @@
 // 환경 변수(넷리파이): META_APP_SECRET, IG_VERIFY_TOKEN, IG_DM_TOKEN, SNS_SITE_LINK (+ 고를 수 있는 것 IG_DM_GRAPH, IG_DM_SENDER, IG_DM_PUBLIC_REPLY=off)
 // 말랑사주(@malang.saju)와 운명서재(@unmyeong_saju.kr)는 ig-dm-poll.mjs 가 직접 읽어서 답한다. 여기로 온 알림은 운명서재 버튼에 바로 답하고, 한 번 읽으라고 깨우는 데 쓴다.
 import { makeIgDmAccounts } from './lib/igdm.mjs';
-import { answerTaps, pollAccounts } from './lib/igdm-poll.mjs';
+import { answerTaps, pollAccounts, reader } from './lib/igdm-poll.mjs';
+import { answerDirect, historyReader, pollDirect } from './lib/igdm-direct.mjs';
 import { blobStore } from './lib/blobs.mjs';
 // 릴스마다 문구 파일 하나. 새 릴스는 파일을 만들고 (caption_tag 를 정하고) 아래 목록에 더한다.
 // 댓글이 달린 게시물에 맞는 파일만 쓰고, 맞는 게 없으면 디엠을 보내지 않는다(lib/igdm.mjs 의 캠페인 고르기).
@@ -13,18 +14,32 @@ import geumwol02 from './lib/igdm-geumwol02.json' with { type: 'json' }; // 금�
 import geumwol03 from './lib/igdm-geumwol03.json' with { type: 'json' }; // 금월선녀 용띠·개띠 릴스: 버튼 뒤 딱 한 통. 전에 답글만 받은 댓글에도 디엠을 보낸다(comment_key)
 import geumwol04 from './lib/igdm-geumwol04.json' with { type: 'json' }; // 금월선녀 호랑이띠·말띠 릴스: 버튼 뒤 딱 한 통(막는 방법+사이트 버튼)
 import geumwol05 from './lib/igdm-geumwol05.json' with { type: 'json' }; // 금월선녀 원숭이띠·닭띠 릴스: 버튼 뒤 딱 한 통(막는 방법+사이트 버튼)
+import geumwol06 from './lib/igdm-geumwol06.json' with { type: 'json' }; // 금월선녀 뱀띠·돼지띠 릴스: 댓글엔 답글만("DM으로 네 띠를 보내라"), 디엠은 손님이 먼저
+import geumwol06snake from './lib/igdm-geumwol06-snake.json' with { type: 'json' };   // 손님이 '뱀띠'를 보냈을 때
+import geumwol06pig from './lib/igdm-geumwol06-pig.json' with { type: 'json' };       // 손님이 '돼지띠'를 보냈을 때
+import direct01 from './lib/igdm-direct.json' with { type: 'json' };     // 손님이 먼저 보낸 디엠: 띠별 릴스 목록·되묻는 말
 
 export const CAMPAIGNS = [village04];
-export const POLLED = [malang01, geumwol01, geumwol02, geumwol03, geumwol04, geumwol05, village04];
+export const POLLED = [malang01, geumwol01, geumwol02, geumwol03, geumwol04, geumwol05, geumwol06, geumwol06snake, geumwol06pig, village04];
+export const DIRECT = direct01;
 
 // true 로 바꾸면 댓글 읽기를 잠깐 멈춘다(읽는 방식을 바꿀 때). 버튼 답하기(answerTaps)는 계속한다. 멈춘 사이 댓글은 다시 켜면 읽어서 답한다.
 export const PAUSED = false;
 
+// 알림을 놓친, 손님이 먼저 보낸 디엠(2분마다)
+export async function readDirect({ env, store }) {
+  if (!env.IG_DM_TOKEN) return;
+  try { await pollDirect({ env, store, direct: DIRECT, configs: POLLED, history: historyReader(env, DIRECT.ig_user_id), read: reader({ ...env, IG_USER_ID: DIRECT.ig_user_id }) }); }
+  catch (e) { console.log('igdm 먼저 온 디엠 읽기 실패', String(e.message || e)); }
+}
+
 export default async req => {
   const env = process.env, store = blobStore('unmyeong-igdm');
-  const wake = Object.fromEntries(POLLED.map(({ ig_user_id: id }) => [id, async taps => {
+  const talk = { env, store, direct: DIRECT, configs: POLLED, history: historyReader(env, DIRECT.ig_user_id) };
+  const wake = Object.fromEntries(POLLED.map(({ ig_user_id: id }) => [id, async (taps, texts) => {
     const configs = POLLED.filter(c => c.ig_user_id === id);
     await answerTaps({ env, store, configs, taps });                                // 누른 버튼은 바로
+    if (id === DIRECT.ig_user_id) await answerDirect({ ...talk, texts });               // 손님이 띠를 보냈으면 바로
     if (!PAUSED) await pollAccounts({ env, store, configs });
   }]));
   return makeIgDmAccounts({ env, store, configs: CAMPAIGNS, wake })(req);

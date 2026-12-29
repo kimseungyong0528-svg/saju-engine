@@ -162,7 +162,8 @@ export function makeIgDmAccounts({ env, store, configs, graphFor = graphClient, 
       const real = woken.filter(e => (e.changes || []).some(c => c.field === 'comments') || (e.messaging || []).some(m => (m.message && !m.message.is_echo) || m.postback));
       for (const id of new Set(real.map(e => String(e.id)))) {
         const taps = real.filter(e => String(e.id) === id).flatMap(e => e.messaging || []).filter(m => !m.message?.is_echo && (m.message?.quick_reply?.payload || m.postback?.payload));
-        try { await wake[id](taps); } catch (e) { log('igdm 깨우기 실패', String(e.message || e)); }
+        const texts = real.filter(e => String(e.id) === id).flatMap(e => e.messaging || []).filter(m => m.message?.text && !m.message.is_echo);   // 손님이 쓴 글(igdm-direct.mjs 가 고른다)
+        try { await wake[id](taps, texts); } catch (e) { log('igdm 깨우기 실패', String(e.message || e)); }
       }
       body.entry = body.entry.filter(e => !woken.includes(e));
       if (!body.entry.length) return new Response('ok');

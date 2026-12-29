@@ -1,0 +1,113 @@
+// 손님이 먼저 보낸 디엠(사장님 2026-12-30): 띠·오타를 알아듣고, 띠마다 다른 글 한 통, 문의·대화 중인 손님에겐 끼어들지 않는다.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import crypto from 'node:crypto';
+import { answerDirect, findTti, isInquiry, pollDirect } from '../netlify/functions/lib/igdm-direct.mjs';
+import { answerTaps } from '../netlify/functions/lib/igdm-poll.mjs';
+import { joinLines, makeIgDmAccounts } from '../netlify/functions/lib/igdm.mjs';
+
+process.env.IG_DM_TOKEN ||= '';
+const { POLLED, DIRECT } = await import('../netlify/functions/ig-dm.mjs');
+const by = n => POLLED.find(c => c.campaign === n), snake = by('geumwol06-snake'), pig = by('geumwol06-pig');
+const T = Date.parse(DIRECT.since) + 3600e3;
+
+function live({ follows = true, talked = false, fail = 0 } = {}) {
+  const data = new Map(), s = { out: [], follows, talked, fail, chats: [], data };
+  const store = { get: async k => data.get(k) ?? null, set: async (k, v) => { data.set(k, v); }, delete: async k => { data.delete(k); }, setNew: async (k, v) => (data.has(k) ? false : (data.set(k, v), true)) };
+  const graph = { follows: async () => s.follows, username: async () => 'a', send: async (id, m) => { if (s.fail-- > 0) throw Error('boom'); s.out.push(m); } };
+  const opt = { env: { IG_DM_TOKEN: 'main' }, store, direct: DIRECT, configs: POLLED, graphFor: () => graph, history: async () => s.talked, sleep: async () => {}, now: () => T, log: () => {} };
+  let n = 0;
+  s.ev = (text, mid = `m${++n}`, who = 'u1') => ({ sender: { id: who }, message: { mid, text } });
+  s.say = (text, mid, who) => answerDirect({ ...opt, texts: [s.ev(text, mid, who)] });
+  s.answer = ev => answerDirect({ ...opt, texts: [ev] });
+  s.tap = (payload, mid = `t${++n}`) => answerTaps({ env: opt.env, store, configs: POLLED, graphFor: () => graph, sleep: async () => {}, log: () => {}, taps: [{ sender: { id: 'u1' }, message: { mid, quick_reply: { payload } } }] });
+  s.poll = () => pollDirect({ ...opt, read: { chats: async () => s.chats } });
+  s.body = i => s.out[i].text || s.out[i].attachment.payload.text;
+  return s;
+}
+
+test('띠 알아듣기: 오타·이모지·인사말이 섞여도 맞는 띠', () => {
+  const ok = {
+    뱀: ['뱀', '뱀띠', '뱀띠요', '뱀 띠', '뱀띠입니다!!', '배띠', '뱜띠', '벰띠', '뱀뛰', '뱀티', '뱀디요', '밤띠', '뱁띠', '🐍', '안녕하세요 저는 뱀띠예요', '영상 보고 왔어요 뱀띠입니다 방법 알려주세요', '뱀띠'.normalize('NFD'), 'qoaEl', '89년생 뱀띠'],
+    돼지: ['돼지', '돼지띠', '돼지띠요~', '되지띠', '대지띠', '돼띠', '되지', '돼지뛰', '돼지티', '데지띠', '돠지띠', '돼쥐띠', '되쥐띠', '됴지띠', '뒈지띠', '돼찌띠', '🐷', '🐖 띠', '선녀님 돼지띠에요', 'ehowlEl'],
+    쥐: ['쥐', '쥐띠', '지띠', '저는 지띠요', '🐭'], 소: ['소', '소띠', '소띠요', '🐮'], 호랑이: ['호랑이', '호랑이띠', '범띠', '호랭이띠', '🐯'], 토끼: ['토끼', '토끼띠', '토기띠', '도끼띠', '🐰'],
+    용: ['용', '용띠', '용띠용', '🐲'], 말: ['말', '말띠', '말띠에요', '🐴'], 양: ['양', '양띠', '🐑'], 원숭이: ['원숭이', '원숭이띠', '윈숭이띠', '잔나비띠', '🐵'], 닭: ['닭', '닭띠', '닥띠', '달띠', '🐔'], 개: ['개', '개띠', '게띠', '강아지띠', '🐶'],
+  };
+  for (const [tti, list] of Object.entries(ok)) for (const s of list) assert.deepEqual(findTti(s), [tti], s);
+  for (const s of ['풀린다', '안녕하세요', '감사합니다', '무슨 띠예요?', '제 띠요', '정말 고마워요', '이거 어떻게 해요', '말씀 잘 들었어요', '용기 얻고 가요', '어쩌지 때문에', '개인적으로 궁금해요', '소름 돋았어요', '머리띠', '양말 추천', '팔로우했어요', '네', '안 되지요', '', null]) assert.deepEqual(findTti(s), [], String(s));
+  assert.deepEqual(new Set(findTti('저는 뱀띠고 남편은 돼지띠요')), new Set(['뱀', '돼지']));
+  assert.deepEqual(new Set(findTti('쥐띠 돼지띠')), new Set(['쥐', '돼지']));
+  for (const s of ['주문 문의드려요', '환불해 주세요', '뱀띠인데 결제가 안 돼요', '문의']) assert.equal(isInquiry(s), true, s);
+  for (const s of ['뱀띠', '풀린다', '돼지띠요']) assert.equal(isInquiry(s), false, s);
+});
+
+test('뱀띠·돼지띠: 띠마다 자기 글 딱 한 통, 겁살·망신살이 섞이지 않는다', async () => {
+  for (const [word, mine, own, not] of [['배띠요', snake, '겁살', /망신살|돼지띠/], ['되지띠', pig, '망신살', /겁살|뱀띠/]]) {
+    const s = live(); await s.say(word);
+    assert.equal(s.out.length, 1); const p = s.out[0].attachment.payload;
+    assert.equal(p.text, joinLines(mine.final.text)); assert.ok(p.text.includes(own)); assert.doesNotMatch(p.text, not);
+    assert.ok(p.text.length >= 500 && p.text.length <= 640, String(p.text.length));
+    assert.equal(p.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-06');
+    assert.doesNotMatch(p.text, /했다면|조심할 날/);
+    await s.say(word); await s.say(`${word} 띠`); assert.equal(s.out.length, 1);                   // 연달아 보내도 하루 한 번
+  }
+});
+
+test('팔로우 안 했으면 안내 → 버튼을 누르거나 띠를 다시 보내면 자기 글', async () => {
+  const s = live({ follows: false }); await s.say('돼지띠');
+  assert.equal(s.out.length, 1); assert.match(s.body(0), /아직 팔로우가 안 보여요/); assert.equal(s.out[0].quick_replies[0].title, '팔로우했어요 🐷');
+  s.follows = true; await s.tap(s.out[0].quick_replies[0].payload); assert.equal(s.body(1), joinLines(pig.final.text)); assert.equal(s.out.length, 2);
+  const b = live({ follows: false }); await b.say('뱀띠'); b.follows = true; await b.say('뱀띠'); assert.equal(b.body(1), joinLines(snake.final.text));
+});
+
+test('띠가 없으면 열두 띠 버튼 한 번, 고르면 그 띠 글. 두 띠면 고르게 한다', async () => {
+  const s = live(); await s.say('안녕하세요'); await s.say('저기요');
+  assert.equal(s.out.length, 1); assert.equal(s.out[0].quick_replies.length, 12); for (const q of s.out[0].quick_replies) assert.ok([...q.title].length <= 20);
+  await s.say('🐍 뱀띠'); assert.equal(s.body(1), joinLines(snake.final.text));
+  for (const [t, title] of Object.entries(DIRECT.titles)) assert.deepEqual(findTti(title), [t]);
+  const b = live(); await b.say('뱀띠랑 돼지띠요'); assert.deepEqual(b.out[0].quick_replies.map(q => q.title).sort(), ['🐍 뱀띠', '🐷 돼지띠'].sort());
+});
+
+test('끼어들지 않기: 문의, 우리와 대화하던 손님의 다른 말, 우리가 보낸 글, 긴 사연', async () => {
+  const s = live({ talked: true });
+  for (const x of ['주문 문의요', '뱀띠인데 환불돼요?', '감사합니다', '네 알겠어요', '뱀띠 '.repeat(40)]) await s.say(x);
+  await answerDirect({ env: { IG_DM_TOKEN: 'x' }, store: {}, direct: DIRECT, configs: POLLED, graphFor: () => assert.fail, texts: [{ sender: { id: DIRECT.ig_user_id }, message: { mid: 'a', text: '뱀띠' } }, { sender: { id: 'u' }, message: { mid: 'b', text: '뱀띠', is_echo: true } }] });
+  assert.equal(s.out.length, 0);
+  await s.say('돼지띠'); assert.equal(s.out.length, 1);                                            // 대화하던 손님이라도 띠를 보내면 답한다
+});
+
+test('다른 띠는 그 띠 릴스 글, 양띠는 곧 올린다는 말', async () => {
+  for (const [t, reels] of Object.entries(DIRECT.reels)) {
+    for (const r of reels) { const c = by(r.campaign); assert.ok(c?.follow_gate, r.campaign); assert.ok([...r.label].length <= 20); }
+    const s = live(); await s.say(DIRECT.titles[t]); assert.ok(s.out.length >= 1, t);
+    if (reels[0]) assert.equal(s.out.at(-1).attachment.payload.text, joinLines(by(reels[0].campaign).final.text)); else assert.match(s.body(0), /양띠 이야기는 곧/);
+  }
+});
+
+test('알림이 두 번 와도, 읽기와 겹쳐도 한 통. 못 보냈으면 읽기가 다시. 켜기 전·방금 온 글은 읽기가 안 건드린다', async () => {
+  const chat = (id, text, ago) => ({ messages: { data: [{ id, message: text, created_time: new Date(T - ago).toISOString(), from: { id: 'u1', username: 'a' } }] } });
+  const s = live(); await Promise.all([s.say('뱀띠', 'x1'), s.say('뱀띠', 'x1')]); s.chats = [chat('x1', '뱀띠', 90e3)]; await s.poll(); assert.equal(s.out.length, 1);
+  const f = live({ fail: 1 }); await f.say('뱀띠', 'y1'); assert.equal(f.out.length, 0); f.chats = [chat('y1', '뱀띠', 90e3)]; await f.poll(); await f.poll(); assert.equal(f.out.length, 1);
+  const o = live(); o.chats = [chat('z1', '뱀띠', 2 * 3600e3), chat('z2', '뱀띠', 10e3)]; await o.poll(); assert.equal(o.out.length, 0);
+});
+
+test('뱀띠·돼지띠 릴스 댓글: 디엠 없이 답글만, 다섯 개 모두 DM 으로 띠를 보내라는 말', () => {
+  const c = by('geumwol06'); assert.equal(c.reply_only, true); assert.equal(c.public_replies.length, 5); assert.ok(!c.first_dm);
+  for (const r of c.public_replies) { assert.match(r, /메시지/); assert.match(r, /띠/); assert.doesNotMatch(r, /보냈다|갔다|스팸/); }
+});
+
+test('한 통 안의 방법이 다른 릴스와 안 겹친다', () => {
+  const dir = new URL('../netlify/functions/lib/', import.meta.url);
+  const rest = readdirSync(dir).filter(f => /^igdm-geumwol0[1-5]/.test(f)).map(f => readFileSync(new URL(f, dir), 'utf8')).join('');
+  for (const w of ['이름표', '떡이나 빵', '노란 끈', '사탕', '단추', '양말']) assert.ok(!rest.includes(w), w);
+});
+
+test('실제 알림 모양: 손님 글은 바로 넘어오고, 되물은 띠 버튼도 바로 답한다. 우리 글은 안 넘어온다', async () => {
+  const s = live(), got = [], id = DIRECT.ig_user_id;
+  const h = makeIgDmAccounts({ env: { META_APP_SECRET: 'x' }, store: {}, configs: [], wake: { [id]: async (taps, texts) => { got.push(texts); for (const t of texts) await s.answer(t); } }, log: () => {} });
+  const post = message => { const raw = JSON.stringify({ object: 'instagram', entry: [{ id, messaging: [{ sender: { id: 'u1' }, recipient: { id }, message }] }] }); return h(new Request('https://x.test/h', { method: 'POST', headers: { 'X-Hub-Signature-256': 'sha256=' + crypto.createHmac('sha256', 'x').update(raw).digest('hex') }, body: raw })); };
+  await post({ mid: 'a', text: '안녕하세요' }); assert.equal(s.out[0].quick_replies.length, 12);
+  await post({ mid: 'b', text: '🐷 돼지띠', quick_reply: { payload: s.out[0].quick_replies[11].payload } }); assert.equal(s.body(1), joinLines(pig.final.text));
+  await post({ mid: 'c', text: '뱀띠', is_echo: true }); await post({ mid: 'd', text: '지금 바로 확인하기 🐵🐔', quick_reply: { payload: 'GEUMWOL05_OPEN' } }); assert.equal(s.out.length, 2);
+});

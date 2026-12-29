@@ -2,8 +2,11 @@
 // 환경 변수(넷리파이): IG_DM_TOKEN_MALANG(말랑사주), IG_DM_TOKEN(운명서재). 없는 계정은 아무것도 하지 않는다.
 import { pollAccounts } from './lib/igdm-poll.mjs';
 import { blobStore } from './lib/blobs.mjs';
-import { PAUSED, POLLED } from './ig-dm.mjs';
+import { PAUSED, POLLED, readDirect } from './ig-dm.mjs';
 
-export default async () => PAUSED ? console.log('igdm 읽기 멈춤') : pollAccounts({ env: process.env, store: blobStore('unmyeong-igdm'), configs: POLLED });
+export default async () => {
+  const env = process.env, store = blobStore('unmyeong-igdm');
+  await Promise.all([PAUSED ? console.log('igdm 읽기 멈춤') : pollAccounts({ env, store, configs: POLLED }), readDirect({ env, store })]);
+};
 
 export const config = { schedule: '*/2 * * * *' };
