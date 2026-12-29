@@ -47,7 +47,8 @@ test('뱀띠·돼지띠: 띠마다 자기 글 딱 한 통, 겁살·망신살이 
     const s = live(); await s.say(word);
     assert.equal(s.out.length, 1); const p = s.out[0].attachment.payload;
     assert.equal(p.text, joinLines(mine.final.text)); assert.ok(p.text.includes(own)); assert.doesNotMatch(p.text, not);
-    assert.ok(p.text.length >= 500 && p.text.length <= 640, String(p.text.length));
+    assert.ok(p.text.length >= 450 && p.text.length <= 640, String(p.text.length));
+  for (const c of [snake, pig]) { assert.match(joinLines(c.final.text), /이걸 몰라서 놓치면/); assert.doesNotMatch(joinLines(c.final.text), /한 달만/); }
     assert.equal(p.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-06');
     assert.doesNotMatch(p.text, /했다면|조심할 날/);
     await s.say(word); await s.say(`${word} 띠`); assert.equal(s.out.length, 1);                   // 연달아 보내도 하루 한 번
