@@ -708,3 +708,29 @@ test('호랑이띠·말띠 릴스: 첫 디엠 → (팔로우 안내) → 막는 
   assert.equal(out.length, 3);                                                                // 고맙다는 글도 따로 없이 딱 한 통
   assert.equal(out[2][1].attachment.payload.text, one); assert.equal(out[2][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-04');
 });
+
+// ── 원숭이띠·닭띠 릴스: 버튼 뒤에는 딱 한 통 (사장님 2026-12-29 "앞으로 이렇게 하자": 조심할 날 빼고, 막는 방법 + 사이트 버튼을 한 개로, 500~600자) ──
+const geum5 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-geumwol05.json', import.meta.url), 'utf8'));
+test('원숭이띠·닭띠 릴스: 첫 디엠 → (팔로우 안내) → 막는 방법과 사이트 버튼이 붙은 한 통. 다른 릴스 버튼과 안 섞인다', async () => {
+  const { POLLED } = await import('../netlify/functions/ig-dm.mjs'); assert.ok(POLLED.some(c => c.campaign === 'geumwol05'));
+  const one = joinLines(geum5.final.text);
+  assert.ok(one.length >= 500 && one.length <= 640, `한 통 글자 수 ${one.length}`);           // 메타 버튼 글 제한 640자
+  for (const w of ['초록 잎', '마른 수건', '동전 하나', '흙이 쇠를', '생년월일만 넣어도']) assert.ok(one.includes(w), w);
+  assert.deepEqual(geum5.follow_gate.content, []); assert.ok(!geum5.follow_gate.thanks);
+  assert.doesNotMatch(JSON.stringify(geum5), /조심할 날|소의 날|호랑이|말띠|토끼|쥐띠|소띠|용띠|개띠/);
+  for (const x of [geum5.first_dm.text, geum5.follow_gate.not_following.text, geum5.final.text_no_link]) assert.ok(Buffer.byteLength(joinLines(x)) <= 1000);
+  for (const t of [geum5.first_dm.quick_replies[0].title, geum5.follow_gate.not_following.quick_replies[0].title, geum5.final.button_title]) assert.ok([...t].length <= 20, t);
+  const geum2 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-geumwol02.json', import.meta.url), 'utf8'));
+  const T = Date.parse('2026-12-29T12:00:00Z'), at = '2026-12-29T11:59:00+0000', out = [], store = memStore(); let follows = false, chats = [];
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const caps = { r5: `원숭이띠 닭띠 ${geum5.caption_tag}`, r2: `쥐띠 ${geum2.caption_tag}` };
+  const graph = { caption: async id => caps[id], follows: async () => follows, privateReply: async (id, m) => { out.push([id, m]); }, publicReply: async () => {}, send: async (id, m) => { out.push([id, m]); } };
+  const read = { media: async () => Object.entries(caps).map(([id, caption]) => ({ id, caption })), chats: async () => chats, comments: async id => (id === 'r5' ? [{ id: 'c1', text: '풀린다', username: 'a', timestamp: at }] : []) };
+  const go = () => pollAccounts({ env: { IG_DM_TOKEN: 'main' }, store, configs: [geum2, geum5, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: () => {} });
+  const say = (id, message) => [{ messages: { data: [{ id, message, created_time: at, from: { id: 'ga', username: 'a' } }] } }];
+  await go(); await go(); assert.equal(out.length, 1); assert.match(out[0][1].text, /나쁜 운 막는 방법/);
+  chats = say('m1', geum5.first_dm.quick_replies[0].title); await go(); assert.equal(out.length, 2); assert.match(out[1][1].text, /팔로우하고/);
+  follows = true; chats = say('m2', geum5.follow_gate.not_following.quick_replies[0].title); await go(); await go();
+  assert.equal(out.length, 3);                                                                // 고맙다는 글도 따로 없이 딱 한 통
+  assert.equal(out[2][1].attachment.payload.text, one); assert.equal(out[2][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-05');
+});
