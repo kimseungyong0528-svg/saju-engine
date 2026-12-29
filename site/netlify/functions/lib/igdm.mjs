@@ -217,11 +217,12 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
     if (!cfg || !hasKeyword(v.text, cfg.keyword)) return log('igdm 이 게시물에 맞는 문구가 없어 안 보냄', { comment: id, media });
     // 우리 공개 답글·고정 댓글에 키워드가 들어 있어도 답글이 답글을 부르지 않게, 계정 이름으로 한 번 더 거른다.
     if (cfg.username && v.from?.username === cfg.username) return;
-    if (!(await claim(store, `comment/${id}`))) return log('igdm 이미 답한 댓글', id);
+    const mark = `${cfg.comment_key || 'comment'}/${id}`;                 // comment_key: 답글만 달던 릴스를 디엠으로 바꿀 때, 전에 답글만 받은 댓글도 새 표시로 한 번 더 본다
+    if (!(await claim(store, mark))) return log('igdm 이미 답한 댓글', id);
     // reply_only: 디엠은 보내지 않고 공개 답글만 단다 (사장님 2026-12-28: 프로필 링크로 보내는 릴스). 못 달았으면 표시를 지워 다음에 다시 단다.
     if (cfg.reply_only) {
       try { await publicReply(cfg, id, true); }
-      catch (e) { await store.delete(`comment/${id}`); throw e; }
+      catch (e) { await store.delete(mark); throw e; }
       return;
     }
     // 같은 사람은 게시물마다 한 번 (사장님 2026-12-18): 같은 게시물에 여러 번 달아도 한 번, 다른 게시물에 달면 또 보낸다.
@@ -236,7 +237,7 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
       log('igdm 첫 디엠 보냄', { comment: id, media, campaign: cfg.campaign });
     } catch (e) {
       // 못 보냈으면 표시를 지워서, 같은 알림이 다시 오거나 같은 사람이 다시 댓글을 달면 한 번 더 해 본다.
-      await store.delete(`comment/${id}`);
+      await store.delete(mark);
       if (userKey) await store.delete(userKey);
       throw e;
     }

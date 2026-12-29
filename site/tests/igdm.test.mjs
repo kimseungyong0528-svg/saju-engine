@@ -664,23 +664,59 @@ test('읽기 속도: 댓글이 50개여도 한꺼번에 확인하고, 같은 계
   await Promise.all(['c0', 'c1', 'c2'].map(k => store.delete(`comment/${k}`))); await go(); assert.equal(out.length, 3);   // 댓글 표시가 없어도 같은 사람에게 디엠은 한 번
 });
 
-// ── 용띠·개띠 릴스: 디엠 없이 답글만 (사장님 2026-12-28 "DM은 안 할 거잖아. 프로필 링크로 옮길 거니까 답글") ──
+// ── 답글만 다는 릴스(reply_only) ──
 const geum3 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-geumwol03.json', import.meta.url), 'utf8'));
-test('용띠·개띠 릴스: 답글 하나만 달고 디엠은 한 통도 안 보낸다. 다른 릴스는 그대로, 실패하면 다시 단다', async () => {
-  assert.deepEqual(geum3.public_replies, ['액땜했다! 🐲🐶\n@unmyeong_saju.kr 눌러서 프로필 링크로 들어와라!']);
-  assert.ok(geum3.reply_only && !geum3.first_dm && !geum3.follow_gate && !geum3.final);
+test('답글만 다는 릴스: 답글 하나만 달고 디엠은 한 통도 안 보낸다. 다른 릴스는 그대로, 실패하면 다시 단다', async () => {
+  const only = { campaign: 'only', username: geum3.username, ig_user_id: geum3.ig_user_id, poll: true, hold: false, reply_only: true, keyword: '*', caption_tag: '#답글만', public_replies: ['들어와라!'] };
   const T = Date.parse('2026-12-28T12:00:00Z'), at = '2026-12-28T11:59:00+0000', out = [], store = memStore(); let fail = 1;
   store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
-  const caps = { r1: `토끼 ${geum.caption_tag}`, r3: `용띠 ${geum3.caption_tag}`, etc: '다른 글' }, c = (id, username, text = '풀린다') => ({ id, text, username, timestamp: at });
+  const caps = { r1: `토끼 ${geum.caption_tag}`, r3: `용띠 ${only.caption_tag}`, etc: '다른 글' }, c = (id, username, text = '풀린다') => ({ id, text, username, timestamp: at });
   const graph = { caption: async id => caps[id], follows: async () => assert.fail('팔로우를 볼 일이 없다'), privateReply: async id => { out.push(['dm', id]); }, send: async id => { out.push(['send', id]); },
     publicReply: async (id, m) => { if (id === 'd2' && fail-- > 0) throw Error('일시 오류'); out.push(['reply', id, m]); } };
   const read = { media: async () => Object.entries(caps).map(([id, caption]) => ({ id, caption })), chats: async () => [{ messages: { data: [{ id: 'm1', message: '안녕하세요', created_time: at, from: { id: 'ga', username: 'a' } }] } }],
     comments: async id => (id === 'r3' ? [c('pin', 'unmyeong_saju.kr'), c('d3', 'a', '또 왔다'), c('d2', 'b', '🐶'), c('d1', 'a')] : id === 'r1' ? [c('t1', 'z')] : assert.fail('다른 글은 읽지 않는다')) };
-  const go = () => pollAccounts({ env: { IG_DM_TOKEN: 'main' }, store, configs: [geum, geum3, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0.99, log: () => {} });
+  const go = () => pollAccounts({ env: { IG_DM_TOKEN: 'main' }, store, configs: [geum, only, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0.99, log: () => {} });
   await go(); await go(); await go();
   assert.deepEqual(out.filter(o => o[0] === 'dm').map(o => o[1]), ['t1']); assert.equal(out.filter(o => o[0] === 'send').length, 0);
   assert.deepEqual(out.filter(o => o[0] === 'reply' && o[1][0] === 'd').map(o => o[1]).sort(), ['d1', 'd2', 'd3']);
-  for (const o of out.filter(o => o[0] === 'reply' && o[1][0] === 'd')) assert.equal(o[2], geum3.public_replies[0]);
+  for (const o of out.filter(o => o[0] === 'reply' && o[1][0] === 'd')) assert.equal(o[2], only.public_replies[0]);
+});
+
+// ── 용띠·개띠 릴스: 버튼 뒤에는 딱 한 통 (사장님 2026-12-29 "DM 가게 해야지": 답글만 달던 것을 디엠으로) ──
+test('용띠·개띠 릴스: 첫 디엠 → (팔로우 안내) → 막는 방법과 사이트 버튼이 붙은 한 통. 다른 릴스 버튼과 안 섞인다', async () => {
+  const { POLLED } = await import('../netlify/functions/ig-dm.mjs'); assert.ok(POLLED.some(c => c.campaign === 'geumwol03'));
+  const one = joinLines(geum3.final.text);
+  assert.ok(one.length >= 500 && one.length <= 640, `한 통 글자 수 ${one.length}`);           // 메타 버튼 글 제한 640자
+  for (const w of ['쌀 한 줌', '귤껍질', '새 건전지', '흙의 띠', '생년월일만 넣어도']) assert.ok(one.includes(w), w);
+  assert.deepEqual(geum3.follow_gate.content, []); assert.ok(!geum3.follow_gate.thanks);
+  assert.doesNotMatch(JSON.stringify(geum3), /조심할 날|소의 날|호랑이|말띠|토끼|쥐띠|소띠|원숭이|닭띠/);
+  for (const x of [geum3.first_dm.text, geum3.follow_gate.not_following.text, geum3.final.text_no_link]) assert.ok(Buffer.byteLength(joinLines(x)) <= 1000);
+  for (const t of [geum3.first_dm.quick_replies[0].title, geum3.follow_gate.not_following.quick_replies[0].title, geum3.final.button_title]) assert.ok([...t].length <= 20, t);
+  const geum2 = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-geumwol02.json', import.meta.url), 'utf8'));
+  const T = Date.parse('2026-12-29T12:00:00Z'), at = '2026-12-29T11:59:00+0000', out = [], store = memStore(); let follows = false, chats = [];
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const caps = { r3: `용띠 개띠 ${geum3.caption_tag}`, r2: `쥐띠 ${geum2.caption_tag}` };
+  const graph = { caption: async id => caps[id], follows: async () => follows, privateReply: async (id, m) => { out.push([id, m]); }, publicReply: async () => {}, send: async (id, m) => { out.push([id, m]); } };
+  const read = { media: async () => Object.entries(caps).map(([id, caption]) => ({ id, caption })), chats: async () => chats, comments: async id => (id === 'r3' ? [{ id: 'c1', text: '풀린다', username: 'a', timestamp: at }] : []) };
+  const go = () => pollAccounts({ env: { IG_DM_TOKEN: 'main' }, store, configs: [geum2, geum3, cfg4], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: () => {} });
+  const say = (id, message) => [{ messages: { data: [{ id, message, created_time: at, from: { id: 'ga', username: 'a' } }] } }];
+  await go(); await go(); assert.equal(out.length, 1); assert.match(out[0][1].text, /나쁜 운 막는 방법/);
+  chats = say('m1', geum3.first_dm.quick_replies[0].title); await go(); assert.equal(out.length, 2); assert.match(out[1][1].text, /팔로우하고/);
+  follows = true; chats = say('m2', geum3.follow_gate.not_following.quick_replies[0].title); await go(); await go();
+  assert.equal(out.length, 3);                                                                // 고맙다는 글도 따로 없이 딱 한 통
+  assert.equal(out[2][1].attachment.payload.text, one); assert.equal(out[2][1].attachment.payload.buttons[0].url, 'https://unmyeong-saju.com/p/newyear/?from=geumwol-03');
+});
+
+test('용띠·개띠 릴스: 전에 답글만 받은 댓글에도 디엠이 한꺼번에 한 번씩, 같은 사람은 한 번, 하나가 실패해도 나머지는 가고 다음에 다시', async () => {
+  const T = Date.parse('2026-12-29T12:00:00Z'), at = '2026-12-28T13:00:00+0000', dm = [], store = memStore(); let fail = 1;
+  store.setNew = async (k, v) => (store.data.has(k) ? false : (store.data.set(k, v), true));
+  const list = Array.from({ length: 8 }, (_, i) => ({ id: `c${i}`, text: '풀린다', username: i === 7 ? 'u0' : `u${i}`, timestamp: at }));
+  for (const c of list) store.data.set(`comment/${c.id}`, { at });                              // 전에 답글만 달고 남긴 표시
+  const graph = { caption: async () => geum3.caption_tag, follows: async () => true, privateReply: async id => { if (id === 'c4' && fail-- > 0) throw Error('일시 오류'); dm.push(id); }, publicReply: async () => {}, send: async () => {} };
+  const read = { media: async () => [{ id: 'r3', caption: geum3.caption_tag }], chats: async () => [], comments: async () => [...list] };
+  const go = () => pollAccounts({ env: { IG_DM_TOKEN: 'main' }, store, configs: [geum3], graph, read, now: () => T, sleep: async () => {}, random: () => 0, log: () => {} });
+  await go(); assert.equal(dm.length, 6); await go(); assert.equal(dm.length, 7);
+  await go(); await go(); await go(); assert.equal(dm.length, 7); assert.equal(new Set(dm).size, 7);
 });
 
 // ── 호랑이띠·말띠 릴스: 버튼 뒤에는 딱 한 통 (사장님 2026-12-29 "앞으로 이렇게 하자": 조심할 날 빼고, 막는 방법 + 사이트 버튼을 한 개로, 500~600자) ──

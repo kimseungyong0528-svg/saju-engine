@@ -47,17 +47,20 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
       const mine = configs.filter(c => (c.media_ids || []).includes(String(m.id)) || captionHas(m.caption, c.caption_tag));
       if (!mine.length) continue;
       const list = (await read.comments(m.id)).reverse();                      // 오래된 댓글부터
-      const seen = new Set((await Promise.all(list.map(async c => (await store.get(`comment/${c.id}`)) && c.id))).filter(Boolean));   // 이미 답한 댓글은 한꺼번에 확인(하나씩 보면 댓글이 늘수록 느려진다)
+      const mark = mine[0].comment_key || 'comment'; const jobs = [];   // at_once: 밀린 댓글에 한꺼번에 답한다. 하나씩 하면 서버 제한 30초에 끊긴다 (사장님 2026-12-29 "다 보내 지금 한꺼번에")
+      const seen = new Set((await Promise.all(list.map(async c => (await store.get(`${mark}/${c.id}`)) && c.id))).filter(Boolean));   // 이미 답한 댓글은 한꺼번에 확인(하나씩 보면 댓글이 늘수록 느려진다)
       for (const c of list) {
-        const username = c.username || c.from?.username, at = Date.parse(c.timestamp), key = `comment/${c.id}`;
+        const username = c.username || c.from?.username, at = Date.parse(c.timestamp), key = `${mark}/${c.id}`;
         if (configs.some(x => x.username === username) || !only(username) || at < since || now() - at > 7 * DAY) continue;
         if (!mine.some(x => hasKeyword(c.text, x.keyword)) || left <= 0 || seen.has(c.id) || await spent(key)) continue;
-        try {
+        const answer = async () => { try {
           await h.onComment({ id: c.id, text: c.text, from: { id: c.from?.id || (username && `@${username}`), username }, media: { id: m.id } }, me);
           if (!open) { left--; await store.set(trialKey, { n: trial - left }); }
         }
-        catch (e) { await failed(key, e, '첫 디엠'); }
+        catch (e) { await failed(key, e, '첫 디엠'); } };
+        if (open && mine[0].at_once) jobs.push(answer()); else await answer();
       }
+      await Promise.all(jobs);
     }
     for (const chat of await read.chats()) {
       const last = (chat.messages?.data || [])[0];                             // 가장 새 글이 손님의 버튼일 때만 답한다

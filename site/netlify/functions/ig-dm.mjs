@@ -10,7 +10,7 @@ import village04 from './lib/igdm-village04.json' with { type: 'json' };
 import malang01 from './lib/igdm-malang01.json' with { type: 'json' };   // 말랑사주 계정
 import geumwol01 from './lib/igdm-geumwol01.json' with { type: 'json' }; // 금월선녀 릴스(운명서재 계정)
 import geumwol02 from './lib/igdm-geumwol02.json' with { type: 'json' }; // 금월선녀 쥐띠·소띠 릴스(운명서재 계정)
-import geumwol03 from './lib/igdm-geumwol03.json' with { type: 'json' }; // 금월선녀 용띠·개띠 릴스: 디엠 없이 답글만(reply_only)
+import geumwol03 from './lib/igdm-geumwol03.json' with { type: 'json' }; // 금월선녀 용띠·개띠 릴스: 버튼 뒤 딱 한 통. 전에 답글만 받은 댓글에도 디엠을 보낸다(comment_key)
 import geumwol04 from './lib/igdm-geumwol04.json' with { type: 'json' }; // 금월선녀 호랑이띠·말띠 릴스: 버튼 뒤 딱 한 통(막는 방법+사이트 버튼)
 import geumwol05 from './lib/igdm-geumwol05.json' with { type: 'json' }; // 금월선녀 원숭이띠·닭띠 릴스: 버튼 뒤 딱 한 통(막는 방법+사이트 버튼)
 
