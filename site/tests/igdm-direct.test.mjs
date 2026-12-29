@@ -12,11 +12,11 @@ const { POLLED, DIRECT } = await import('../netlify/functions/ig-dm.mjs');
 const by = n => POLLED.find(c => c.campaign === n), snake = by('geumwol06-snake'), pig = by('geumwol06-pig');
 const T = Date.parse(DIRECT.since) + 3600e3;
 
-function live({ follows = true, talked = false, fail = 0 } = {}) {
+function live({ follows = true, talked = false, fail = 0, direct = DIRECT } = {}) {
   const data = new Map(), s = { out: [], follows, talked, fail, chats: [], data };
   const store = { get: async k => data.get(k) ?? null, set: async (k, v) => { data.set(k, v); }, delete: async k => { data.delete(k); }, setNew: async (k, v) => (data.has(k) ? false : (data.set(k, v), true)) };
   const graph = { follows: async () => s.follows, username: async () => 'a', send: async (id, m) => { if (s.fail-- > 0) throw Error('boom'); s.out.push(m); } };
-  const opt = { env: { IG_DM_TOKEN: 'main' }, store, direct: DIRECT, configs: POLLED, graphFor: () => graph, history: async () => s.talked, sleep: async () => {}, now: () => T, log: () => {} };
+  const opt = { env: { IG_DM_TOKEN: 'main' }, store, direct, configs: POLLED, graphFor: () => graph, history: async () => s.talked, sleep: async () => {}, now: () => T, log: () => {} };
   let n = 0;
   s.ev = (text, mid = `m${++n}`, who = 'u1') => ({ sender: { id: who }, message: { mid, text } });
   s.say = (text, mid, who) => answerDirect({ ...opt, texts: [s.ev(text, mid, who)] });
@@ -62,17 +62,30 @@ test('먼저 DM 을 보내면 팔로우를 안 했어도 똑같이 답한다. �
   const c = live({ follows: false }); await c.tap('GEUMWOL04_OPEN'); assert.match(c.body(0), /아직 팔로우가 안 보여요/);   // 댓글로 온 손님은 전과 같다
 });
 
-test('호랑이띠·토끼띠: 어떤 영상인지 묻고, 고른 글 한 통. 팔로우 없이, 알림을 놓쳐 글자로 읽혀도', async () => {
+test('호랑이띠·토끼띠 오타: 많이 틀려도 알아듣고, 비슷한 다른 말은 건드리지 않는다', () => {
+  const ok = { 호랑이: '호랑이 호랑이띠 호랑이띠요 호랑이 호랑이띄 호랑이뛰 호랑이티 호랑이디 호랑이때 호랑이따 호랑이띠여 호랑띠 호랑이 호랑 호랑이요 호랭이 호랭이띠 호렁이띠 호링이띠 호란이띠 호라이띠 호량이띠 호롱이띠 호랑아띠 호랑미띠 호랑잉띠 호낭이띠 호앙이띠 후랑이띠 허랑이띠 호랗이띠 홀앙이띠 홀랑이띠 호땅이띠 호당이띠 호항이띠 효랑이띠 호랑ㅇ띠 호랑ㅣ띠 ㅎ랑이띠 호이띠 호랑이ㄸ 호랑이ㄸㅣ 범띠 범띠요 범티 범 범이띠 범디 🐯 🐅 ghfkddl ghfkddlEl qjaEl 저는호랑이띠에요 86년생호랑이띠 86호랑이 타이거띠 호랑이입니다 호랭이요 흐랑이띠 호렝이띠 호랑이띠에용 호랑이띠임다 오랑이띠 호라잉띠 랑이띠 호랑이띠랍니다', 토끼: '토끼 토끼띠 토끼띠요 토끼 토끼띄 토끼뛰 토끼티 토끼디 토끼때 토끼따 토끼여 토끼요 토기 토기띠 토까띠 토끼끼 토깨띠 토깽이띠 토깽이 토껴띠 토키띠 토키 토꺼띠 토께띠 토꾸띠 토띠 톡끼띠 톳끼띠 톡기띠 돋끼띠 도끼띠 도기띠 도끼 또끼띠 또기띠 투끼띠 터끼띠 토ㄲㅣ띠 토끼ㄸ 토끼ㄸㅣ 토키티 토끼미 토끼이띠 토끼기 톤끼띠 통끼띠 토끠띠 토끄띠 토개띠 토게띠 토끼띠랍니다 토낑띠 퇴끼띠 퇴끼 퉤끼띠 포끼띠 🐰 🐇 xhRl xhRlEl xhRldy 저토끼띠요 87년생토끼띠 87토끼 토끼입니다 토끼띠임다 묘띠 토끼띠에용 토꺄띠 토끼삐' };
+  for (const [tti, list] of Object.entries(ok)) for (const s of list.split(' ')) assert.deepEqual(findTti(s), [tti], s);
+  for (const s of ['깨띠', '개띠', '게띠']) assert.deepEqual(findTti(s), ['개'], s);
+  for (const s of '노랑이 사랑이 신랑이 자랑이에요 토요일 토마토 도깨비 도착했어요 범인 호감 호박 후기 후라이 허리띠 오늘 포기했어요 톡주세요 터키여행 통기타 퇴근 재회 묘해요 도끼로 또기다려요 노란띠 태권도띠'.split(' ')) assert.deepEqual(findTti(s), [], s);
+});
+
+test('호랑이띠·토끼띠: 묻지 않고 바로 재물복 글 한 통. 팔로우 없이', async () => {
   for (const [word, camp, own, not] of [['호랑이띠', 'geumwol07-tiger', /입춘대길/, /토끼|복조리/], ['토끼띠', 'geumwol07-rabbit', /복조리/, /호랑이|입춘대길/]]) {
     const cfg = by(camp), text = joinLines(cfg.final.text);
     const s = live({ follows: false }); await s.say(word);
-    assert.equal(s.out.length, 1); const q = s.out[0].quick_replies; assert.equal(q.length, 2); assert.match(q[0].title, /2027 재물복/);
-    await s.tap(q[0].payload); assert.equal(s.out.length, 2); assert.equal(s.body(1), text);
-    const p = live({ follows: false, talked: true }); await p.say(word); await p.say(q[0].title); assert.equal(p.out.length, 2); assert.equal(p.body(1), text);
-    const o = live({ follows: false }); await o.say(word); await o.tap(q[1].payload); assert.ok(o.out.length >= 2); for (const m of o.out) assert.doesNotMatch(JSON.stringify(m), /팔로우/);
+    assert.equal(s.out.length, 1); assert.equal(s.body(0), text); assert.equal(s.out[0].quick_replies, undefined);
     assert.match(text, own); assert.doesNotMatch(text, not); assert.doesNotMatch(text, /했다면|조심할 날/);
     assert.ok(text.length >= 500 && text.length <= 640, String(text.length)); assert.equal(cfg.final.url, 'https://unmyeong-saju.com/p/wealth/?from=geumwol-07'); assert.match(text, /금월선녀의 재물사주/); assert.doesNotMatch(text, /신년운세|돈 기운/);
   }
+});
+
+test('한 띠에 릴스를 둘 적어 두면: 어떤 영상인지 묻고, 고른 글 한 통. 알림을 놓쳐 글자로 읽혀도', async () => {
+  const direct = { ...DIRECT, reels: { ...DIRECT.reels, 호랑이: [{ campaign: 'geumwol07-tiger', label: '🐯 2027 재물복' }, { campaign: 'geumwol04', label: '나쁜 운 신호 3가지' }] } }, text = joinLines(by('geumwol07-tiger').final.text);
+  const s = live({ follows: false, direct }); await s.say('호랑이띠');
+  assert.equal(s.out.length, 1); const q = s.out[0].quick_replies; assert.equal(q.length, 2);
+  await s.tap(q[0].payload); assert.equal(s.out.length, 2); assert.equal(s.body(1), text);
+  const p = live({ follows: false, talked: true, direct }); await p.say('호랑이띠'); await p.say(q[0].title); assert.equal(p.out.length, 2); assert.equal(p.body(1), text);
+  const o = live({ follows: false, direct }); await o.say('호랑이띠'); await o.tap(q[1].payload); assert.ok(o.out.length >= 2); for (const m of o.out) assert.doesNotMatch(JSON.stringify(m), /팔로우/);
 });
 
 test('띠가 없으면 열두 띠 버튼 한 번, 고르면 그 띠 글. 두 띠면 고르게 한다', async () => {
