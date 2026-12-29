@@ -269,7 +269,8 @@ export function makeIgDm({ env, store, graph, config, sleep = ms => new Promise(
     if (mid && !(await claim(store, tapKey(mid)))) return log('igdm 이미 답한 버튼', mid);
     if (isGate) {
       let ok, sure = true;
-      try { ok = await graph.follows(who); }
+      if (await store.get(`direct/free/${who}`)) { ok = true; sure = false; }     // 먼저 DM 을 보낸 손님은 팔로우를 묻지 않는다(사장님 2026-12-30)
+      else try { ok = await graph.follows(who); }
       catch (e) {
         // 확인이 안 되면(권한·토큰 문제) 손님을 막지 않고 보낸다. 기록을 보고 고친다.
         log('igdm 팔로우 확인 실패, 확인 없이 보냄', String(e.message || e));

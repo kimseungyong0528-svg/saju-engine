@@ -17,10 +17,13 @@ import geumwol05 from './lib/igdm-geumwol05.json' with { type: 'json' }; // 금�
 import geumwol06 from './lib/igdm-geumwol06.json' with { type: 'json' }; // 금월선녀 뱀띠·돼지띠 릴스: 댓글엔 답글만("DM으로 네 띠를 보내라"), 디엠은 손님이 먼저
 import geumwol06snake from './lib/igdm-geumwol06-snake.json' with { type: 'json' };   // 손님이 '뱀띠'를 보냈을 때
 import geumwol06pig from './lib/igdm-geumwol06-pig.json' with { type: 'json' };       // 손님이 '돼지띠'를 보냈을 때
+import geumwol07 from './lib/igdm-geumwol07.json' with { type: 'json' }; // 금월선녀 2027 재물운(호랑이띠·토끼띠) 릴스: 댓글엔 답글만, 디엠은 손님이 먼저
+import geumwol07tiger from './lib/igdm-geumwol07-tiger.json' with { type: 'json' };   // 손님이 '호랑이띠'를 보냈을 때
+import geumwol07rabbit from './lib/igdm-geumwol07-rabbit.json' with { type: 'json' }; // 손님이 '토끼띠'를 보냈을 때
 import direct01 from './lib/igdm-direct.json' with { type: 'json' };     // 손님이 먼저 보낸 디엠: 띠별 릴스 목록·되묻는 말
 
 export const CAMPAIGNS = [village04];
-export const POLLED = [malang01, geumwol01, geumwol02, geumwol03, geumwol04, geumwol05, geumwol06, geumwol06snake, geumwol06pig, village04];
+export const POLLED = [malang01, geumwol01, geumwol02, geumwol03, geumwol04, geumwol05, geumwol06, geumwol06snake, geumwol06pig, geumwol07, geumwol07tiger, geumwol07rabbit, village04];
 export const DIRECT = direct01;
 
 // true 로 바꾸면 댓글 읽기를 잠깐 멈춘다(읽는 방식을 바꿀 때). 버튼 답하기(answerTaps)는 계속한다. 멈춘 사이 댓글은 다시 켜면 읽어서 답한다.

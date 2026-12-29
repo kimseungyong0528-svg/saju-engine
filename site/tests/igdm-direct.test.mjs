@@ -54,11 +54,25 @@ test('뱀띠·돼지띠: 띠마다 자기 글 딱 한 통, 겁살·망신살이 
   }
 });
 
-test('팔로우 안 했으면 안내 → 버튼을 누르거나 띠를 다시 보내면 자기 글', async () => {
-  const s = live({ follows: false }); await s.say('돼지띠');
-  assert.equal(s.out.length, 1); assert.match(s.body(0), /아직 팔로우가 안 보여요/); assert.equal(s.out[0].quick_replies[0].title, '팔로우했어요 🐷');
-  s.follows = true; await s.tap(s.out[0].quick_replies[0].payload); assert.equal(s.body(1), joinLines(pig.final.text)); assert.equal(s.out.length, 2);
-  const b = live({ follows: false }); await b.say('뱀띠'); b.follows = true; await b.say('뱀띠'); assert.equal(b.body(1), joinLines(snake.final.text));
+test('먼저 DM 을 보내면 팔로우를 안 했어도 똑같이 답한다. 팔로우 말도, 고맙다는 말도 안 붙는다', async () => {
+  for (const [word, mine] of [['돼지띠', pig], ['뱀띠', snake], ['베띠', snake], ['뱸띠요', snake]]) {
+    const s = live({ follows: false }); await s.say(word); assert.equal(s.out.length, 1); assert.equal(s.body(0), joinLines(mine.final.text));
+  }
+  const k = live({ follows: false }); await k.say('쥐띠'); assert.ok(k.out.length >= 1); for (const m of k.out) assert.doesNotMatch(JSON.stringify(m), /팔로우/);
+  const c = live({ follows: false }); await c.tap('GEUMWOL04_OPEN'); assert.match(c.body(0), /아직 팔로우가 안 보여요/);   // 댓글로 온 손님은 전과 같다
+});
+
+test('호랑이띠·토끼띠: 어떤 영상인지 묻고, 고른 글 한 통. 팔로우 없이, 알림을 놓쳐 글자로 읽혀도', async () => {
+  for (const [word, camp, own, not] of [['호랑이띠', 'geumwol07-tiger', /입춘대길/, /토끼|복조리/], ['토끼띠', 'geumwol07-rabbit', /복조리/, /호랑이|입춘대길/]]) {
+    const cfg = by(camp), text = joinLines(cfg.final.text);
+    const s = live({ follows: false }); await s.say(word);
+    assert.equal(s.out.length, 1); const q = s.out[0].quick_replies; assert.equal(q.length, 2); assert.match(q[0].title, /2027 재물복/);
+    await s.tap(q[0].payload); assert.equal(s.out.length, 2); assert.equal(s.body(1), text);
+    const p = live({ follows: false, talked: true }); await p.say(word); await p.say(q[0].title); assert.equal(p.out.length, 2); assert.equal(p.body(1), text);
+    const o = live({ follows: false }); await o.say(word); await o.tap(q[1].payload); assert.ok(o.out.length >= 2); for (const m of o.out) assert.doesNotMatch(JSON.stringify(m), /팔로우/);
+    assert.match(text, own); assert.doesNotMatch(text, not); assert.doesNotMatch(text, /했다면|조심할 날/);
+    assert.ok(text.length >= 500 && text.length <= 640, String(text.length)); assert.equal(cfg.final.url, 'https://unmyeong-saju.com/p/wealth/?from=geumwol-07'); assert.match(text, /금월선녀의 재물사주/); assert.doesNotMatch(text, /신년운세|돈 기운/);
+  }
 });
 
 test('띠가 없으면 열두 띠 버튼 한 번, 고르면 그 띠 글. 두 띠면 고르게 한다', async () => {
@@ -81,7 +95,7 @@ test('다른 띠는 그 띠 릴스 글, 양띠는 곧 올린다는 말', async (
   for (const [t, reels] of Object.entries(DIRECT.reels)) {
     for (const r of reels) { const c = by(r.campaign); assert.ok(c?.follow_gate, r.campaign); assert.ok([...r.label].length <= 20); }
     const s = live(); await s.say(DIRECT.titles[t]); assert.ok(s.out.length >= 1, t);
-    if (reels[0]) assert.equal(s.out.at(-1).attachment.payload.text, joinLines(by(reels[0].campaign).final.text)); else assert.match(s.body(0), /양띠 이야기는 곧/);
+    if (reels[1]) assert.deepEqual(s.out[0].quick_replies.map(q => q.title), reels.map(r => r.label)); else if (reels[0]) assert.equal(s.out.at(-1).attachment.payload.text, joinLines(by(reels[0].campaign).final.text)); else assert.match(s.body(0), /양띠 이야기는 곧/);
   }
 });
 
@@ -92,15 +106,18 @@ test('알림이 두 번 와도, 읽기와 겹쳐도 한 통. 못 보냈으면 �
   const o = live(); o.chats = [chat('z1', '뱀띠', 2 * 3600e3), chat('z2', '뱀띠', 10e3)]; await o.poll(); assert.equal(o.out.length, 0);
 });
 
-test('뱀띠·돼지띠 릴스 댓글: 디엠 없이 답글만, 다섯 개 모두 DM 으로 띠를 보내라는 말', () => {
-  const c = by('geumwol06'); assert.equal(c.reply_only, true); assert.equal(c.public_replies.length, 5); assert.ok(!c.first_dm);
+test('뱀띠·돼지띠, 재물운 릴스 댓글: 디엠 없이 답글만, 다섯 개 모두 DM 으로 띠를 보내라는 말', () => {
+  for (const c of [by('geumwol06'), by('geumwol07')]) { assert.equal(c.reply_only, true); assert.equal(c.public_replies.length, 5); assert.ok(!c.first_dm);
   for (const r of c.public_replies) { assert.match(r, /메시지/); assert.match(r, /띠/); assert.doesNotMatch(r, /보냈다|갔다|스팸/); }
+  }
 });
 
 test('한 통 안의 방법이 다른 릴스와 안 겹친다', () => {
   const dir = new URL('../netlify/functions/lib/', import.meta.url);
   const rest = readdirSync(dir).filter(f => /^igdm-geumwol0[1-5]/.test(f)).map(f => readFileSync(new URL(f, dir), 'utf8')).join('');
   for (const w of ['이름표', '떡이나 빵', '노란 끈', '사탕', '단추', '양말']) assert.ok(!rest.includes(w), w);
+  const rest6 = rest + readdirSync(dir).filter(f => /^igdm-geumwol06/.test(f)).map(f => readFileSync(new URL(f, dir), 'utf8')).join('');
+  for (const w of ['입춘대길', '값 매기기', '돈벌이', '복조리', '세 사람', '몫부터']) assert.ok(!rest6.includes(w), w);
 });
 
 test('실제 알림 모양: 손님 글은 바로 넘어오고, 되물은 띠 버튼도 바로 답한다. 우리 글은 안 넘어온다', async () => {

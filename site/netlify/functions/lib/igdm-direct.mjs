@@ -1,5 +1,5 @@
 // 손님이 먼저 보낸 디엠에 답한다 (사장님 2026-12-30: 우리가 먼저 보내는 디엠이 스팸으로 빠져서, 손님이 DM 으로 자기 띠를 보내게).
-// "뱀띠"·"배띠요"·🐍 처럼 띠를 알아들으면 → 팔로우 확인 → 그 띠 릴스의 글. 띠가 없으면 열두 띠 버튼을 한 번만.
+// "뱀띠"·"배띠요"·🐍 처럼 띠를 알아들으면 → 팔로우를 묻지 않고(사장님 2026-12-30) 그 띠 릴스의 글. 띠가 없으면 열두 띠 버튼을 한 번만.
 // 주문·환불 같은 문의와 이미 대화하던 손님의 다른 말에는 답하지 않는다(사장님이 직접). 문구와 띠별 릴스 목록은 igdm-direct.json.
 import { accountEnv, claim, graphClient, joinLines, makeIgDm, tapKey, withButtons } from './igdm.mjs';
 import { payloadForTitle } from './igdm-poll.mjs';
@@ -11,7 +11,7 @@ export const isTyped = ev => !!ev.message?.text && !ev.message.is_echo && (!ev.m
 const WORDS = {
   돼지: { strong: '돼지|돠지|뙈지|돼쥐|퇘지|🐷|🐖|🐽|🐗|ehowlel', weak: '되지|대지|데지|됴지|뒈지|둬지|도지|돼찌|되찌|돼디|돼|되|돼자|되쥐|대쥐', alone: '되지|대지|데지' },   // '쥐·지띠'보다 먼저 본다
   개: { strong: '강아지|멍멍|🐶|🐕|🐩', weak: '개|게|걔|깨', alone: '개' },   // '강아지띠'의 '지띠'가 쥐로 읽히지 않게 쥐보다 먼저
-  뱀: { strong: '뱀|뱜|벰|🐍|qoael', weak: '배|밤|뱁|뱅|백|범뱀|비암', alone: '뱁|비암' },
+  뱀: { strong: '뱀|뱜|벰|🐍|qoael', weak: '배|베|뱸|밤|뱁|뱅|백|범뱀|비암', alone: '뱁|비암' },
   쥐: { strong: '쥐|(?<![가-힣])지띠|🐭|🐀|🐁|🐹', weak: '쥬|줘|취', alone: '지띠' },
   소: { strong: '🐮|🐂|🐄|🐃|황소', weak: '소|쇼', alone: '소' },
   호랑이: { strong: '호랑|호랭|호량|호렁|🐯|🐅', weak: '호|범', alone: '범' },
@@ -61,13 +61,20 @@ export async function answerDirect({ env, store, direct, configs, texts, graphFo
     if (payloadForTitle(configs, text) || isInquiry(text)) continue;             // 버튼 글자는 버튼 답하기가 맡는다
     const key = tapKey(mid);
     if (!(await claim(store, key))) continue;                                    // 알림과 읽기가 겹쳐도 한쪽만
-    const marks = []; let sent = 0, followed = true;
-    const graph = { ...base, send: async (...a) => { const r = await base.send(...a); sent++; return r; }, follows: async (...a) => (followed = await base.follows(...a)) };
+    const marks = []; let sent = 0;
+    const graph = { ...base, send: async (...a) => { const r = await base.send(...a); sent++; return r; } };
     const mark = async k => { const ok = await once(k); if (ok) marks.push(k); return ok; };
     try {
-      const tti = findTti(text);
+      const open = async campaign => {                                             // 이 릴스의 글을 바로 보낸다
+        const cfg = configs.find(c => c.campaign === campaign);
+        await makeIgDm({ ...rest, env: own, store, graph, config: [cfg], log }).onMessaging({ sender: { id: who }, message: { quick_reply: { payload: cfg.follow_gate.payload } } }, direct.ig_user_id);
+      };
+      const chosen = Object.values(direct.reels).flat().find(r => r.label === text.trim());   // "어떤 영상" 버튼 알림을 놓쳐서 글자로 읽힌 것
+      const tti = chosen ? [] : findTti(text);
       const button = t => ({ title: direct.titles[t], payload: `TTI_${Object.keys(direct.titles).indexOf(t)}` });
-      if (tti.length > 1) {
+      if (chosen || tti.length) await store.set(`direct/free/${who}`, { at: new Date(now()).toISOString() });
+      if (chosen) await open(chosen.campaign);
+      else if (tti.length > 1) {
         if (await mark(`direct/pick/${who}`)) await graph.send(who, quick(direct.pick, tti.map(button)));
       } else if (!tti.length) {
         if (!/풀린다/.test(clean(text)) && await history(who, graph)) continue;    // 이미 우리와 대화하던 손님의 다른 말
@@ -81,12 +88,10 @@ export async function answerDirect({ env, store, direct, configs, texts, graphFo
         } else if (reels.length > 1) {
           await graph.send(who, quick(direct.which, reels.slice(0, 3).map(r => ({ title: r.label, payload: configs.find(c => c.campaign === r.campaign).follow_gate.payload }))));
         } else {
-          const cfg = configs.find(c => c.campaign === reels[0].campaign);
-          await makeIgDm({ ...rest, env: own, store, graph, config: [cfg], log }).onMessaging({ sender: { id: who }, message: { quick_reply: { payload: cfg.follow_gate.payload } } }, direct.ig_user_id);
-          if (!followed) for (const k of marks) await store.delete(k);            // 팔로우 안내만 받았으면 다시 보내도 답한다
+          await open(reels[0].campaign);
         }
       }
-      log('igdm 먼저 온 디엠에 답함', { tti: tti.join(',') || '없음', sent, followed });
+      log('igdm 먼저 온 디엠에 답함', { tti: tti.join(',') || '없음', sent });
     } catch (e) {
       log('igdm 먼저 온 디엠 답 실패', String(e.message || e));
       if (!sent) { for (const k of marks) await store.delete(k); await store.delete(key); await store.set(`fail/${key}`, { n: ((await store.get(`fail/${key}`))?.n || 0) + 1, error: String(e.message || e) }); }

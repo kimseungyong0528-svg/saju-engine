@@ -33,6 +33,10 @@
     ],
     "호랑이": [
       {
+        "campaign": "geumwol07-tiger",
+        "label": "🐯 2027 재물복"
+      },
+      {
         "campaign": "geumwol04",
         "label": "나쁜 운 신호 3가지"
       }
@@ -44,6 +48,10 @@
       }
     ],
     "토끼": [
+      {
+        "campaign": "geumwol07-rabbit",
+        "label": "🐰 2027 재물복"
+      },
       {
         "campaign": "geumwol01",
         "label": "설 전 금지 3가지"
