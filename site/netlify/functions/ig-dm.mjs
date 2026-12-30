@@ -20,10 +20,11 @@ import geumwol06pig from './lib/igdm-geumwol06-pig.json' with { type: 'json' }; 
 import geumwol07 from './lib/igdm-geumwol07.json' with { type: 'json' }; // 금월선녀 2027 재물운(호랑이띠·토끼띠) 릴스(새 계정, 전 말랑사주): 댓글엔 답글만, 디엠은 손님이 먼저
 import geumwol07tiger from './lib/igdm-geumwol07-tiger.json' with { type: 'json' };   // 손님이 '호랑이띠'를 보냈을 때
 import geumwol07rabbit from './lib/igdm-geumwol07-rabbit.json' with { type: 'json' }; // 손님이 '토끼띠'를 보냈을 때
+import geumwol08 from './lib/igdm-geumwol08.json' with { type: 'json' }; // 금월선녀 2027 재물운 프로필 링크 편(운명서재 계정): 댓글엔 "프로필 링크로 와라" 답글만
 import direct01 from './lib/igdm-direct.json' with { type: 'json' };     // 손님이 먼저 보낸 디엠: 띠별 릴스 목록·되묻는 말
 
 export const CAMPAIGNS = [village04];
-export const POLLED = [malang01, geumwol01, geumwol02, geumwol03, geumwol04, geumwol05, geumwol06, geumwol06snake, geumwol06pig, geumwol07, geumwol07tiger, geumwol07rabbit, village04];
+export const POLLED = [malang01, geumwol01, geumwol02, geumwol03, geumwol04, geumwol05, geumwol06, geumwol06snake, geumwol06pig, geumwol07, geumwol07tiger, geumwol07rabbit, geumwol08, village04];
 export const DIRECT = direct01;
 // 금월선녀 새 계정(전 말랑사주, 사장님 2026-12-30): 운명서재와 같은 글로 답한다. 토큰은 IG_DM_TOKEN_MALANG.
 export const DIRECT_MALANG = { ...direct01, campaign: 'direct02', account: 'malang', username: malang01.username, ig_user_id: malang01.ig_user_id, sender: malang01.ig_user_id, since: '2026-12-30T07:50:22Z' };

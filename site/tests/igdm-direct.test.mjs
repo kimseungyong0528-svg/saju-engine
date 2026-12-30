@@ -126,6 +126,12 @@ test('뱀띠·돼지띠, 재물운 릴스 댓글: 디엠 없이 답글만, 다�
   }
 });
 
+test('재물운 프로필 링크 편(운명서재): 디엠 없이 답글만, 다섯 개 모두 프로필 링크로 오라는 말. 태그가 새 계정 편과 안 섞인다', () => {
+  const c = by('geumwol08'), old = by('geumwol07'); assert.equal(c.ig_user_id, DIRECT.ig_user_id); assert.equal(c.username, 'unmyeong_saju.kr'); assert.equal(c.reply_only, true); assert.ok(!c.first_dm && !c.account);
+  assert.equal(c.public_replies.length, 5); for (const r of c.public_replies) { assert.match(r, /링크/); assert.match(r, /프로필/); assert.doesNotMatch(r, /DM|디엠|메시지/); }
+  assert.ok(!c.caption_tag.includes(old.caption_tag) && !old.caption_tag.includes(c.caption_tag));
+});
+
 test('한 통 안의 방법이 다른 릴스와 안 겹친다', () => {
   const dir = new URL('../netlify/functions/lib/', import.meta.url);
   const rest = readdirSync(dir).filter(f => /^igdm-geumwol0[1-5]/.test(f)).map(f => readFileSync(new URL(f, dir), 'utf8')).join('');
