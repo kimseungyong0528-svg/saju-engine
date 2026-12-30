@@ -142,3 +142,30 @@ test('실제 알림 모양: 손님 글은 바로 넘어오고, 되물은 띠 버
   await post({ mid: 'b', text: '🐷 돼지띠', quick_reply: { payload: s.out[0].quick_replies[11].payload } }); assert.equal(s.body(1), joinLines(pig.final.text));
   await post({ mid: 'c', text: '뱀띠', is_echo: true }); await post({ mid: 'd', text: '지금 바로 확인하기 🐵🐔', quick_reply: { payload: 'GEUMWOL05_OPEN' } }); assert.equal(s.out.length, 2);
 });
+
+test('새 계정(전 말랑사주): 운명서재와 같은 글, 자기 토큰으로만. 토큰이 없으면 아무것도 안 보낸다', async () => {
+  const { DIRECTS, DIRECT_MALANG: m } = await import('../netlify/functions/ig-dm.mjs');
+  assert.equal(DIRECTS.length, 2); assert.notEqual(m.ig_user_id, DIRECT.ig_user_id); assert.deepEqual(m.reels, DIRECT.reels);
+  const run = async (env, texts) => {
+    const data = new Map(), out = [], used = [];
+    const store = { get: async k => data.get(k) ?? null, set: async (k, v) => { data.set(k, v); }, delete: async k => { data.delete(k); }, setNew: async (k, v) => (data.has(k) ? false : (data.set(k, v), true)) };
+    const graphFor = own => { used.push([own.IG_DM_TOKEN, own.IG_DM_SENDER]); return { follows: async () => false, send: async (id, x) => { out.push(x); } }; };
+    await answerDirect({ env, store, direct: m, configs: POLLED, graphFor, history: async () => false, sleep: async () => {}, log: () => {}, texts: texts.map((text, i) => ({ sender: { id: 'c1' }, message: { mid: `q${i}`, text } })) });
+    return { out, used };
+  };
+  for (const [w, c] of [['호랑이띠', 'geumwol07-tiger'], ['토끼띠요', 'geumwol07-rabbit'], ['뱀띠', 'geumwol06-snake']]) {
+    const r = await run({ IG_DM_TOKEN: 'main', IG_DM_TOKEN_MALANG: 'mal' }, [w]);
+    assert.deepEqual(r.used, [['mal', m.ig_user_id]]); assert.equal(r.out.length, 1); assert.equal(r.out[0].attachment.payload.text, joinLines(by(c).final.text));
+  }
+  assert.equal((await run({ IG_DM_TOKEN: 'main' }, ['호랑이띠'])).out.length, 0);
+  assert.equal(by('geumwol07').ig_user_id, m.ig_user_id); assert.equal(by('geumwol07').account, 'malang');
+});
+
+test('아이디를 바꿔도 우리 고정 댓글에는 답글을 달지 않는다', async () => {
+  const { makePoller } = await import('../netlify/functions/lib/igdm-poll.mjs');
+  const data = new Map(), out = [], c = by('geumwol07'), at = new Date(T - 60e3).toISOString();
+  const store = { get: async k => data.get(k) ?? null, set: async (k, v) => { data.set(k, v); }, delete: async k => { data.delete(k); }, setNew: async (k, v) => (data.has(k) ? false : (data.set(k, v), true)) };
+  const read = { name: async () => 'new.id', media: async () => [{ id: 'p', caption: c.caption_tag }], chats: async () => [], comments: async () => [{ id: '1', text: '띠를 보내라', username: 'new.id', timestamp: at }, { id: '2', text: '호랑이띠', username: 'guest', timestamp: at }] };
+  await makePoller({ env: { IG_DM_TOKEN: 'x', IG_USER_ID: c.ig_user_id }, store, configs: [c], read, now: () => T, log: () => {}, graph: { caption: async () => c.caption_tag, publicReply: async id => { out.push(id); } } })();
+  assert.deepEqual(out, ['2']);
+});

@@ -23,6 +23,7 @@ export function reader(env, fetchImpl = fetch) {
   return {
     media: () => get(`${me}/media?fields=id,caption&limit=100`),                       // 최근 게시물 100개까지 (사장님 2026-12-28, 전에는 25개)
     comments: id => get(`${id}/comments?fields=id,text,username,timestamp,from&limit=50`),
+    name: async () => { const r = await fetchImpl(`${host}/${me}?fields=username`, { headers: { Authorization: `Bearer ${env.IG_DM_TOKEN}` } }); return r.ok ? (await r.json()).username : null; },
     chats: () => get(`${me}/conversations?platform=instagram&fields=updated_time,messages.limit(5){id,created_time,from,message}&limit=25`),
   };
 }
@@ -47,11 +48,12 @@ export function makePoller({ env, store, configs, graph = graphClient({ ...env, 
       const mine = configs.filter(c => (c.media_ids || []).includes(String(m.id)) || captionHas(m.caption, c.caption_tag));
       if (!mine.length) continue;
       const list = (await read.comments(m.id)).reverse();                      // 오래된 댓글부터
+      const us = await Promise.resolve(read.name?.()).catch(() => null);                 // 지금 우리 아이디: 아이디를 바꿔도 우리 고정 댓글에 답하지 않는다
       const mark = mine[0].comment_key || 'comment'; const jobs = [];   // at_once: 밀린 댓글에 한꺼번에 답한다. 하나씩 하면 서버 제한 30초에 끊긴다 (사장님 2026-12-29 "다 보내 지금 한꺼번에")
       const seen = new Set((await Promise.all(list.map(async c => (await store.get(`${mark}/${c.id}`)) && c.id))).filter(Boolean));   // 이미 답한 댓글은 한꺼번에 확인(하나씩 보면 댓글이 늘수록 느려진다)
       for (const c of list) {
         const username = c.username || c.from?.username, at = Date.parse(c.timestamp), key = `${mark}/${c.id}`;
-        if (configs.some(x => x.username === username) || !only(username) || at < since || now() - at > 7 * DAY) continue;
+        if (configs.some(x => x.username === username) || (us && us === username) || !only(username) || at < since || now() - at > 7 * DAY) continue;
         if (!mine.some(x => hasKeyword(c.text, x.keyword)) || left <= 0 || seen.has(c.id) || await spent(key)) continue;
         const answer = async () => { try {
           await h.onComment({ id: c.id, text: c.text, from: { id: c.from?.id || (username && `@${username}`), username }, media: { id: m.id } }, me);
@@ -112,7 +114,7 @@ export async function pollAccounts({ configs, now = Date.now, log = console.log,
 }
 
 async function pollAccount({ env, store, configs, now, log, read, ...rest }) {
-  let media, chats;
+  let media, chats, name;
   const one = async cfg => {
     const own = { ...accountEnv(env, cfg.account), IG_USER_ID: cfg.ig_user_id };
     if (cfg.sender && !own.IG_DM_SENDER) own.IG_DM_SENDER = cfg.sender;            // 운명서재는 전부터 'me' 로 보내서 됐다
@@ -125,7 +127,7 @@ async function pollAccount({ env, store, configs, now, log, read, ...rest }) {
       if (!(await store.setNew(lock, mine))) return;
     }
     const base = read || reader(own);
-    const shared = { ...base, media: () => (media ||= base.media()), chats: () => (chats ||= base.chats()) };
+    const shared = { ...base, media: () => (media ||= base.media()), chats: () => (chats ||= base.chats()), name: () => (name ||= base.name?.()) };
     try { await makePoller({ hold: cfg.hold !== false, ...rest, read: shared, env: own, store, configs: [cfg], now, log })(); }
     catch (e) { log(`igdm ${cfg.account || cfg.campaign} 읽기 실패`, String(e.message || e)); }
     finally { await store.delete(lock); }
