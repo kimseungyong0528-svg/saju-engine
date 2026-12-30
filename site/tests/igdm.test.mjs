@@ -352,7 +352,7 @@ test('#4 어떤 댓글이든 디엠: 이모지·글자 없는 댓글도, 같은 
   assert.equal(hasKeyword('아무 말', '사주'), false);
 });
 
-// ── 말랑사주(@malang.saju) 계정: 계정마다 토큰·문구를 따로 쓴다 ──
+// ── 말랑사주(@unmyeong.saju.kr) 계정: 계정마다 토큰·문구를 따로 쓴다 ──
 const mal = JSON.parse(readFileSync(new URL('../netlify/functions/lib/igdm-malang01.json', import.meta.url), 'utf8'));
 const MAL = '17840000000000099';
 function setup2({ env = {}, secret = SECRET, follows = true } = {}) {
@@ -399,7 +399,7 @@ test('말랑: 팔로우 안 했으면 팔로우 안내만, 확인이 안 되면 
   const no = setup2({ follows: false });
   await no.post(mEntry(tap('MALANG01_OPEN')));
   assert.equal(no.dms().length, 1);
-  assert.match(no.dms()[0].body.message.text, /@malang\.saju 팔로우하고/);
+  assert.match(no.dms()[0].body.message.text, /@unmyeong\.saju\.kr 팔로우하고/);
   assert.equal(no.dms()[0].body.message.quick_replies[0].title, '팔로우했어 🐑');
   const err = setup2({ follows: null });
   await err.post(mEntry(tap('MALANG01_OPEN')));
@@ -410,7 +410,7 @@ test('말랑: 팔로우 안 했으면 팔로우 안내만, 확인이 안 되면 
 test('말랑: 우리 답글·고정 댓글에 2027 이 있어도 답하지 않는다(끝없는 답글 막기)', async () => {
   const t = setup2();
   const b = mEntry(comment('c9', mal.public_replies[1], { from: 'scoped-id', media: 'mreel' }));
-  b.entry[0].changes[0].value.from.username = 'malang.saju';
+  b.entry[0].changes[0].value.from.username = 'unmyeong.saju.kr';
   await t.post(b);
   assert.equal(t.dms().length, 0);
   assert.equal(t.seen.filter(s => s.url.endsWith('/replies')).length, 0);
@@ -469,11 +469,11 @@ function poll({ comments = [], chats = [], follows = true, sendFail = 0, only } 
   return { run, calls, state };
 }
 const pc = (id, text, username = 'guest', timestamp = '2026-12-26T11:59:00+0000') => ({ id, text, username, timestamp, from: { id: `id-${username}`, username } });
-const chat = (id, message, from = 'guest', created_time = '2026-12-26T11:59:00+0000') => ({ messages: { data: [{ id, message, created_time, from: { id: from === 'malang.saju' ? MAL : `id-${from}`, username: from } }] } });
+const chat = (id, message, from = 'guest', created_time = '2026-12-26T11:59:00+0000') => ({ messages: { data: [{ id, message, created_time, from: { id: from === 'unmyeong.saju.kr' ? MAL : `id-${from}`, username: from } }] } });
 
 test('직접 읽기: 어떤 댓글이든 첫 디엠 한 번, 여러 번 돌아도 한 번. 우리 댓글·7일 지난 댓글은 넘어간다', async () => {
   assert.equal(mal.keyword, '*');                                                  // 사장님 2026-12-26: 아무 댓글이나
-  const t = poll({ comments: [pc('c5', ''), pc('c4', '2027', 'old', '2026-12-10T00:00:00+0000'), pc('c3', "댓글에 '2027' 남겨줘!", 'malang.saju'), pc('c2', '예쁘다', 'b'), pc('c1', '2027')] });
+  const t = poll({ comments: [pc('c5', ''), pc('c4', '2027', 'old', '2026-12-10T00:00:00+0000'), pc('c3', "댓글에 '2027' 남겨줘!", 'unmyeong.saju.kr'), pc('c2', '예쁘다', 'b'), pc('c1', '2027')] });
   await t.run(); await t.run();
   // 같은 사람(guest)이 또 달면 디엠은 한 번, 공개 답글만 더
   assert.deepEqual(t.calls.map(c => c.slice(0, 2)), [['first', 'c1'], ['reply', 'c1'], ['first', 'c2'], ['reply', 'c2'], ['reply', 'c5']]);
@@ -486,7 +486,7 @@ test('직접 읽기: 메타가 계정 번호를 안 줘도 같은 사람에게 �
 });
 
 test('직접 읽기: 버튼 누른 디엠만 답한다. 팔로우 안 했으면 안내, 팔로우하고 다시 누르면 네 통', async () => {
-  const t = poll({ chats: [chat('m1', '지금 바로 확인하기'), chat('m2', '안녕하세요 문의요', 'b'), chat('m3', '지금 바로 확인하기', 'malang.saju'), chat('m4', '지금 바로 확인하기', 'old', '2026-12-25T00:00:00+0000')], follows: false });
+  const t = poll({ chats: [chat('m1', '지금 바로 확인하기'), chat('m2', '안녕하세요 문의요', 'b'), chat('m3', '지금 바로 확인하기', 'unmyeong.saju.kr'), chat('m4', '지금 바로 확인하기', 'old', '2026-12-25T00:00:00+0000')], follows: false });
   await t.run(); await t.run();
   assert.equal(t.calls.length, 1);
   assert.match(t.calls[0][2].text, /팔로우가 안 보여/);

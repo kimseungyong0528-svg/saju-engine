@@ -1,6 +1,6 @@
 // 인스타 댓글 → 디엠 자동 응답 웹훅 (메타가 댓글·디엠 알림을 여기로 보낸다). 설정 방법: docs/ig-comment-dm.md
 // 환경 변수(넷리파이): META_APP_SECRET, IG_VERIFY_TOKEN, IG_DM_TOKEN, SNS_SITE_LINK (+ 고를 수 있는 것 IG_DM_GRAPH, IG_DM_SENDER, IG_DM_PUBLIC_REPLY=off)
-// 말랑사주(@malang.saju)와 운명서재(@unmyeong_saju.kr)는 ig-dm-poll.mjs 가 직접 읽어서 답한다. 여기로 온 알림은 운명서재 버튼에 바로 답하고, 한 번 읽으라고 깨우는 데 쓴다.
+// 말랑사주(@unmyeong.saju.kr)와 운명서재(@unmyeong_saju.kr)는 ig-dm-poll.mjs 가 직접 읽어서 답한다. 여기로 온 알림은 운명서재 버튼에 바로 답하고, 한 번 읽으라고 깨우는 데 쓴다.
 import { accountEnv, makeIgDmAccounts } from './lib/igdm.mjs';
 import { answerTaps, pollAccounts, reader } from './lib/igdm-poll.mjs';
 import { answerDirect, historyReader, pollDirect } from './lib/igdm-direct.mjs';

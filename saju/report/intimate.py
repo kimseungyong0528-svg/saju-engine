@@ -266,7 +266,7 @@ def build_outline(f: dict) -> list[dict]:
     q = f["order"]["question"]
     section("11", [
         P("im11_status", "지금 우리 사이에 맞는 조언", opener=True,
-          slot=S("im11_status", f"관계 상태는 '{t['status'] or '알 수 없음'}', 알고 지낸 기간은 '{t['duration'] or '알 수 없음'}'이에요. 이 상황에서 할 일과 하지 말 일을 사주 근거와 함께 구체적으로 써 주세요.", FULL - 120)),
+          slot=S("im11_status", f"관계 상태는 '{t['status'] or '고르지 않음(경우를 나눠 쓰고, 모른다는 말은 쓰지 않기)'}', 알고 지낸 기간은 '{t['duration'] or '고르지 않음(경우를 나눠 쓰고, 모른다는 말은 쓰지 않기)'}'이에요. 이 상황에서 할 일과 하지 말 일을 사주 근거와 함께 구체적으로 써 주세요.", FULL - 120)),
         P("im11_q", "질문에 대한 답", figure="question",
           slot=S("im11_q", (f"고객 질문: \"{q}\". 두 사람 사주 근거를 들어 솔직하고 구체적으로 답해 주세요." if q else
                              "질문이 없으니, 이 관계 상태의 사람이 가장 궁금해할 한 가지에 답해 주세요."), FULL - 200)),

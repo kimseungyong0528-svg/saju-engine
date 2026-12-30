@@ -2880,7 +2880,9 @@ function evaluateIntake(payload={},trusted={}){
  }
  for(const step of FLOWS[product.id].filter(s=>s.type==='choice')){
   const answer=payload.answers?.[step.id];
-  if((step.required&&!answer)||(answer&&!step.options.includes(answer)))return outcome('needs_confirmation','QUESTION_REQUIRED','상품의 질문에 알맞은 답변을 선택해주세요.',{stepId:step.id});
+  // 무료 사주에서 바로 온 손님은 질문을 거치지 않는다(사장님 2026-12-30) → 비어 있으면 받는다.
+  // 결제 화면에서 묶음으로 더 고른 상품은 거기서 질문을 받으므로 예전처럼 답이 있어야 한다(needAnswers).
+  if((trusted.needAnswers&&step.required&&!answer)||(answer&&!step.options.includes(answer)))return outcome('needs_confirmation','QUESTION_REQUIRED','상품의 질문에 알맞은 답변을 선택해주세요.',{stepId:step.id});
  }
  const info={inputAccepted:true,analysisInputs:inputs,uncertainties,productId:product.id,priceKrw:product.price};
  // Coverage must be supplied by the trusted server adapter, bound to this exact input.

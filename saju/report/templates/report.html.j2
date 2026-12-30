@@ -200,7 +200,7 @@
   <tr><th>지금 대운</th><td class="left">{% set d = f.daewoon.periods[[f.daewoon.current_index,0]|max] %}{{ d.age_text }} {{ d.ganzhi }}</td></tr>
   <tr><th>행운</th><td class="left">{{ f.lucky.color }} · {{ f.lucky.numbers }} · {{ f.lucky.direction }}</td></tr></table>
 {%- elif k == "taster_recap" -%}
-  <p>{{ f.person.name }} 님이 {{ product.name }} 리포트를 확인하실 때 입력한 정보로, 여덟 가지 운(연애·인기, 결혼·궁합, 헤어진 인연, 돈 모으기, 직장·이직, 내 사업, 몸의 힘, 2027년 한 해 흐름)을 모두 살폈어요. 그 가운데 {{ f.person.name }} 님 사주에서 가장 좋은 운 3개와 가장 조심할 운 3개를 사이트 화면과 같은 점수 그대로 다시 짚어 드려요.</p>
+  <p>{{ f.person.name }} 님이 {{ product.name }} 리포트를 확인하실 때 입력한 정보로, 여섯 가지 운(연애·인기, 결혼·궁합, 헤어진 인연, 돈 모으기, 2027년 한 해 흐름, 평생의 큰 흐름)을 모두 살폈어요. {{ f.person.name }} 님 사주에서 점수가 높은 좋은 운 3개와 낮은 조심할 운 3개를 사이트 화면과 같은 점수 그대로 다시 짚어 드려요.</p>
   <p>이 책에서 다 담지 못한 운을 보너스로 미리 짚어 드려요. 운마다 그 운을 가장 깊게 풀어 주는 리포트도 함께 알려 드릴게요.</p>
   {% for group, label in [(recap.good, "좋은 운"), (recap.bad, "조심할 운")] %}
   <h3 class="recap-head {{ 'good' if label == '좋은 운' else 'bad' }}">{{ label }} TOP 3</h3>

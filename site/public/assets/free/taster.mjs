@@ -1,4 +1,4 @@
-// 무료 사주 맛보기: 운 8개에 점수를 매기고 좋은 운 3개, 조심할 운 3개를 고른다.
+// 무료 사주 맛보기: 운 6개에 점수를 매기고 좋은 운 3개, 조심할 운 3개를 고른다.
 // 점수는 50점에서 시작해 사주 근거마다 더하고 뺀다. 근거마다 미리 써 둔 글(texts.json)이 붙는다.
 // 결제 리포트도 같은 규칙을 파이썬(saju/taster.py)으로 돌려, 고객이 본 내용과 어긋나지 않게 쓴다.
 // 규칙을 바꾸면 saju/taster.py 도 똑같이 바꾸고 site/tools/make_taster_fixture.py 를 다시 돌린다.
@@ -13,8 +13,10 @@ const ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양',
 const godName = g => `${g}(${HANJA_GOD[g]})`;
 const branchName = b => `${BRANCHES[b]}(${BRANCHES_HANJA[b]})`;
 const Y2027 = { stem: 3, branch: 7 }; // 정미(丁未)
-export const AREA_ORDER = ['newyear', 'romance', 'intimate', 'reunion', 'wealth', 'career', 'business', 'health'];
-const PREFIX = { newyear: 'ny', romance: 'ro', intimate: 'im', reunion: 're', wealth: 'we', career: 'ca', business: 'bu', health: 'he' };
+// 사장님 2026-12-30 "직장 사업 건강은 빼. 무료는 이 6가지 중에서만 순위를 매기는 거야": 지금 파는 6가지만 순위를 매긴다.
+// 직장·사업·건강 규칙(RULES)은 예전 상품 화면에서만 쓴다(areaView·areaParts). saju/taster.py 와 같다.
+export const AREA_ORDER = ['newyear', 'romance', 'intimate', 'reunion', 'wealth', 'lifetime'];
+const PREFIX = { newyear: 'ny', romance: 'ro', intimate: 'im', reunion: 're', wealth: 'we', career: 'ca', business: 'bu', health: 'he', lifetime: 'li' };
 const GROUP_OF = { 비견: '비겁', 겁재: '비겁', 식신: '식상', 상관: '식상', 편재: '재성', 정재: '재성', 편관: '관성', 정관: '관성', 편인: '인성', 정인: '인성' };
 
 // 받침에 맞는 조사: {word|이} → 정관이 / 겁재가
@@ -176,7 +178,32 @@ const RULES = {
     if (f.st <= 30) out.push(['he_weak', -8]);
     return out;
   },
+  // 평생의 큰 흐름: 다섯 기운의 고르기, 나를 받쳐 주는 힘, 천을귀인, 타고난 큰 방향, 네 기둥 안의 충
+  lifetime(f, T) {
+    const out = [];
+    const vals = ELEMENTS.map(e => [e, f.elements[e]]);
+    if (vals.every(([, v]) => v >= 10 && v <= 30)) out.push(['li_balance', 14]);
+    if (f.names.has('천을귀인')) out.push(['li_noble', 12]);
+    if (f.st >= 55 && f.st < 70) out.push(['li_strong', 10]);
+    else if (f.st > 45 && f.st < 55) out.push(['li_center', 10]);
+    const gy = f.an.gyeokguk.name;
+    if (['정재격', '정관격', '정인격', '식신격'].includes(gy)) out.push(['li_gyeok', 6, { gyeok: gy, gyeokMeaning: T.GYEOK_MEANING[gy] }]);
+    const lack = vals.filter(([, v]) => v < 8).sort((a, b) => a[1] - b[1] || ELEMENTS.indexOf(b[0]) - ELEMENTS.indexOf(a[0]));
+    if (lack.length) out.push(['li_lack', lack.length > 1 ? -8 : -5, { lack: lack[0][0], lackWord: T.ELEMENT_WORD[lack[0][0]], lackPct: lack[0][1] }]);
+    const many = vals.filter(([, v]) => v >= 35).sort((a, b) => b[1] - a[1]);
+    if (many.length) out.push(['li_excess', -6, { many: many[0][0], manyWord: T.ELEMENT_WORD[many[0][0]], manyPct: many[0][1] }]);
+    if (f.st <= 30) out.push(['li_weak', -8]);
+    if (f.allRel.has('충')) out.push(['li_clash', -5]);
+    return out;
+  },
 };
+
+// 그 쪽(좋은 운/조심할 운) 근거가 하나도 없을 때 쓰는 글. 반대쪽 근거가 있으면 '…기운이 없습니다'라는 base 글이 거짓이 되므로
+// 해·달에 따라 바뀐다는 turn 글을 쓴다(제1조항). saju/taster.py _fallback 과 같다.
+function fallback(id, sign, reasons, T) {
+  const side = sign > 0 ? 'good' : 'bad', turn = `${PREFIX[id]}_turn_${side}`;
+  return reasons.length && turn in T.REASONS ? turn : `${PREFIX[id]}_base_${side}`;
+}
 
 // 네 기둥 아래 "내 사주 한눈에": 숫자 하나 + 그래서 생활에서 어떤지, 쉬운 말로
 function chartDetail(f, T, name) {
@@ -211,7 +238,7 @@ export function reading(fp, person, T) {
   const bad = areas.filter(a => !good.includes(a)).sort((a, b) => a.score - b.score || a.order - b.order).slice(0, 3);
   const pick = (a, sign) => {
     const own = a.reasons.filter(r => Math.sign(r[1]) === sign).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
-    const [key, , vars = {}] = own[0] || [`${PREFIX[a.id]}_base_${sign > 0 ? 'good' : 'bad'}`];
+    const [key, , vars = {}] = own[0] || [fallback(a.id, sign, a.reasons, T)];
     return { ...T.AREAS[a.id], id: a.id, score: a.score, reason: key, text: fill(T.REASONS[key], { name, ...vars }), hook: fill(T.HOOKS[key], { name, ...vars }) };
   };
   return {
@@ -231,9 +258,11 @@ export function areaView(fp, person, T, id) {
   const hit = [...r.good, ...r.bad].find(a => a.id === id);
   if (hit) return { ...hit, sign: r.good.includes(hit) ? 1 : -1, scores: r.scores, chart: r.chart, pillars: r.pillars };
   const name = (person.name || '').trim() || '고객';
-  const score = r.scores[id], sign = score >= 50 ? 1 : -1;
-  const own = RULES[id](facts(fp, person.sex), T).filter(x => Math.sign(x[1]) === sign).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
-  const [key, , vars = {}] = own[0] || [`${PREFIX[id]}_base_${sign > 0 ? 'good' : 'bad'}`];
+  const reasons = RULES[id](facts(fp, person.sex), T);
+  // 이제 순위를 매기지 않는 운(직장·사업·건강)은 점수를 여기서 계산한다
+  const score = r.scores[id] ?? Math.max(5, Math.min(95, 50 + reasons.reduce((a, x) => a + x[1], 0))), sign = score >= 50 ? 1 : -1;
+  const own = reasons.filter(x => Math.sign(x[1]) === sign).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
+  const [key, , vars = {}] = own[0] || [fallback(id, sign, reasons, T)];
   return { ...T.AREAS[id], id, score, reason: key, text: fill(T.REASONS[key], { name, ...vars }), hook: fill(T.HOOKS[key], { name, ...vars }), sign, scores: r.scores, chart: r.chart, pillars: r.pillars };
 }
 

@@ -4,7 +4,7 @@
 // 규칙을 바꾸면 saju/reveal.py 도 똑같이 바꾸고 site/tools/make_taster_fixture.py 를 다시 돌린다.
 
 import { analyze, branchRelation, branchTenGod, tenGod, elementStrength, chartFromPerson, ELEMENTS, STEMS, BRANCHES, STEMS_HANJA, BRANCHES_HANJA } from './engine.mjs';
-import { reading } from './taster.mjs';
+import { reading } from './taster.mjs?v=20261230a';   // index.html 과 같은 버전(옛 계산기가 폰에 7일 남아 무료 화면과 어긋나지 않게)
 
 const STEM_EL = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
 const BRANCH_EL = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];

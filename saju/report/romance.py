@@ -200,7 +200,7 @@ def build_outline(f: dict) -> list[dict]:
         title, subtitle = next((t, s) for n, t, s in SECTIONS if n == no)
         sections.append({"no": no, "title": title, "subtitle": subtitle, "pages": pages, "terms": terms or []})
 
-    status = r["status"] or "알 수 없음"
+    status = r["status"] or "고르지 않음(경우를 나눠 쓰고, 모른다는 말은 쓰지 않기)"
 
     # 1. 내 사주 한눈에 보기 (1~6쪽)
     section("1", [
@@ -235,7 +235,7 @@ def build_outline(f: dict) -> list[dict]:
     ])
 
     # 4. 내 연애는 왜 엇갈릴까 (13~16쪽)
-    exp = r["experience"] or "알 수 없음"
+    exp = r["experience"] or "고르지 않음(경우를 나눠 쓰고, 모른다는 말은 쓰지 않기)"
     section("4", [
         page("r4_open", "반복되는 연애 패턴", figure="opener", opener=True,
              slot=_slot("r4_open", f"연애 경험({exp})을 반영해 반복되는 연애 패턴을 한 문장으로 요약(lead)하고, 그 패턴이 사주의 어떤 글자·관계에서 오는지 설명해 주세요.", 620, "lead")),

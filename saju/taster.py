@@ -18,9 +18,11 @@ from .constants import BRANCHES, BRANCHES_HANJA, ELEMENTS, STEM_ELEMENT, TEN_GOD
 from .pillars import FourPillars
 
 TEXTS = Path(__file__).resolve().parents[1] / "site" / "public" / "assets" / "free" / "texts.json"
-AREA_ORDER = ["newyear", "romance", "intimate", "reunion", "wealth", "career", "business", "health"]
+# 사장님 2026-12-30 "직장 사업 건강은 빼. 무료는 이 6가지 중에서만 순위를 매기는 거야": 지금 파는 6가지만 순위를 매긴다.
+# 직장·사업·건강 규칙(RULES)은 예전에 팔린 리포트를 다시 만들 때만 쓴다(area_view·area_parts).
+AREA_ORDER = ["newyear", "romance", "intimate", "reunion", "wealth", "lifetime"]
 PREFIX = {"newyear": "ny", "romance": "ro", "intimate": "im", "reunion": "re", "wealth": "we",
-          "career": "ca", "business": "bu", "health": "he"}
+          "career": "ca", "business": "bu", "health": "he", "lifetime": "li"}
 WHERE = {"년주": "태어난 해", "월주": "태어난 달", "일주": "태어난 날", "시주": "태어난 시"}
 HANJA_GOD = {"비견": "比肩", "겁재": "劫財", "식신": "食神", "상관": "傷官", "편재": "偏財", "정재": "正財",
              "편관": "偏官", "정관": "正官", "편인": "偏印", "정인": "正印"}
@@ -321,8 +323,46 @@ def _health(f, T):
     return out
 
 
+def _lifetime(f, T):
+    """평생의 큰 흐름: 다섯 기운의 고르기, 나를 받쳐 주는 힘, 천을귀인, 타고난 큰 방향, 네 기둥 안의 충."""
+    out = []
+    vals = [(e, f["elements"][e]) for e in ELEMENTS]
+    if all(10 <= v <= 30 for _, v in vals):
+        out.append(("li_balance", 14, {}))
+    if "천을귀인" in f["names"]:
+        out.append(("li_noble", 12, {}))
+    if 55 <= f["st"] < 70:
+        out.append(("li_strong", 10, {}))
+    elif 45 < f["st"] < 55:
+        out.append(("li_center", 10, {}))
+    if f["gyeok"] in ("정재격", "정관격", "정인격", "식신격"):
+        out.append(("li_gyeok", 6, {"gyeok": f["gyeok"], "gyeokMeaning": T["GYEOK_MEANING"][f["gyeok"]]}))
+    lack = sorted([x for x in vals if x[1] < 8], key=lambda x: (x[1], -ELEMENTS.index(x[0])))   # '가장 모자란 기운'과 같은 순서
+    if lack:
+        e, v = lack[0]
+        out.append(("li_lack", -8 if len(lack) > 1 else -5, {"lack": e, "lackWord": T["ELEMENT_WORD"][e], "lackPct": v}))
+    many = sorted([x for x in vals if x[1] >= 35], key=lambda x: -x[1])
+    if many:
+        e, v = many[0]
+        out.append(("li_excess", -6, {"many": e, "manyWord": T["ELEMENT_WORD"][e], "manyPct": v}))
+    if f["st"] <= 30:
+        out.append(("li_weak", -8, {}))
+    if "충" in f["all_rel"]:
+        out.append(("li_clash", -5, {}))
+    return out
+
+
 RULES = {"newyear": _newyear, "romance": _romance, "intimate": _intimate, "reunion": _reunion,
-         "wealth": _wealth, "career": _career, "business": _business, "health": _health}
+         "wealth": _wealth, "career": _career, "business": _business, "health": _health, "lifetime": _lifetime}
+
+
+def _fallback(aid: str, sign: int, reasons: list, T: dict) -> str:
+    """그 쪽(좋은 운/조심할 운) 근거가 하나도 없을 때 쓰는 글.
+    반대쪽 근거가 있는 사주에는 '돈을 새게 하는 기운이 없습니다' 같은 base 글이 거짓이 되므로(제1조항), 해·달에 따라 바뀐다는 turn 글을 쓴다.
+    6가지를 모두 보여 주면서(2026-12-30) 이런 자리가 늘어 넣었다."""
+    side = "good" if sign > 0 else "bad"
+    turn = f"{PREFIX[aid]}_turn_{side}"
+    return turn if reasons and turn in T["REASONS"] else f"{PREFIX[aid]}_base_{side}"
 
 
 def reading(fp: FourPillars, name: str, sex: str) -> dict:
@@ -340,7 +380,7 @@ def reading(fp: FourPillars, name: str, sex: str) -> dict:
 
     def pick(a, sign):
         own = sorted([r for r in a["reasons"] if (r[1] > 0) - (r[1] < 0) == sign], key=lambda r: -abs(r[1]))
-        key, _, values = own[0] if own else (f"{PREFIX[a['id']]}_base_{'good' if sign > 0 else 'bad'}", 0, {})
+        key, _, values = own[0] if own else (_fallback(a["id"], sign, a["reasons"], T), 0, {})
         return {**T["AREAS"][a["id"]], "id": a["id"], "score": a["score"], "reason": key,
                 "text": fill(T["REASONS"][key], {"name": name, **values}),
                 "hook": fill(T["HOOKS"][key], {"name": name, **values})}
@@ -364,7 +404,7 @@ def digest(r: dict, product: str | None = None) -> dict:
     if product == "lifetime":
         out["이 상품을 산 이유"] = {"쓸 점": "평생총운은 사주 전체를 보는 상품입니다. 위 좋은 운 3개와 조심할 운 3개를 "
                                        "알맞은 장마다 빠짐없이 다시 꺼내, 맛보기보다 훨씬 자세히 풀고 강조합니다."}
-    if mine:
+    if mine and product != "lifetime":   # 평생총운은 6가지를 모두 푸는 위 안내를 그대로 둔다
         out["이 상품을 산 이유"] = {**mine[0], "쓸 점": "이 항목이 고객이 이 리포트를 산 가장 큰 이유입니다. 이 근거를 리포트 여러 장에 걸쳐 가장 자세히 풀어 줍니다."}
     return out
 
@@ -393,10 +433,13 @@ def area_view(fp: FourPillars, name: str, sex: str, product: str) -> dict:
                 return {**a, "sign": sign}
     T = texts()
     name = (name or "").strip() or "고객"
-    score = r["scores"][product]
+    score = r["scores"].get(product)
+    if score is None:   # 이제 순위를 매기지 않는 운(직장·사업·건강): 예전 리포트를 다시 만들 때만 온다
+        score = max(5, min(95, 50 + sum(x[1] for x in RULES[product](_facts(fp, sex), T))))
     sign = 1 if score >= 50 else -1
-    own = sorted([x for x in RULES[product](_facts(fp, sex), T) if (x[1] > 0) - (x[1] < 0) == sign], key=lambda x: -abs(x[1]))
-    key, _, values = own[0] if own else (f"{PREFIX[product]}_base_{'good' if sign > 0 else 'bad'}", 0, {})
+    reasons = RULES[product](_facts(fp, sex), T)
+    own = sorted([x for x in reasons if (x[1] > 0) - (x[1] < 0) == sign], key=lambda x: -abs(x[1]))
+    key, _, values = own[0] if own else (_fallback(product, sign, reasons, T), 0, {})
     return {**T["AREAS"][product], "id": product, "score": score, "reason": key,
             "text": fill(T["REASONS"][key], {"name": name, **values}),
             "hook": fill(T["HOOKS"][key], {"name": name, **values}), "sign": sign}

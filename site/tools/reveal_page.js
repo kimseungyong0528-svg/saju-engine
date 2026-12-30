@@ -13,7 +13,7 @@ for(const [id,f] of Object.entries(FLOWS)){
 }
 let revealLib=null,revealState={key:'',scene:0,confirm:{},view:null};
 // reveal.mjs는 브라우저가 7일 동안 저장해 둔다(/assets/* 캐시). 규칙을 바꾸면 ?v= 값을 꼭 바꿔야 화면과 리포트가 어긋나지 않는다(제1조항).
-async function revealLoad(){const lib=await tasterLoad();if(!revealLib)revealLib=await import('./assets/free/reveal.mjs?v=20261106a');return {...lib,rv:revealLib}}
+async function revealLoad(){const lib=await tasterLoad();if(!revealLib)revealLib=await import('./assets/free/reveal.mjs?v=20261230a');return {...lib,rv:revealLib}}
 const REVEAL_SCENES=5;
 function revealStartYear(){return Math.max(2027,new Date(Date.now()+9*3600e3).getUTCFullYear())}
 // 재회사주 24개월 지도의 첫 달(한국 날짜로 15일까지면 이번 달, 16일부터 다음 달). saju/reveal.py start_month 와 같다.
@@ -67,8 +67,8 @@ function rvScene1(p,v){const items=rvConfirmItems(v);
 function rvBars(v,skip){const side=id=>v.r.good.some(a=>a.id===id)?'good':v.r.bad.some(a=>a.id===id)?'bad':'mid';return `<div class="rv-bars">${Object.entries(v.r.scores).filter(([id])=>id!==skip).sort((a,b)=>b[1]-a[1]).map(([id,s])=>{const k=side(id);return `<div class="rv-bar ${k}"><span>${esc(v.A[id]?.title||v.R.AREA_WORD[id])}</span><i><b style="width:${s}%"></b></i><em>${s}점</em></div>`}).join('')}</div>`}
 function rvScene2(p,v){const s=SALES[p.id];
  if(!v.area){const all=[...v.r.good.map(a=>[a,1]),...v.r.bad.map(a=>[a,-1])];
-  return `${revealSpeech(p,`${v.name} 님 사주로 여덟 가지 운을\n모두 점수로 계산했어요.\n높은 운은 크게 받을 준비 하시고,\n낮은 운은 미리 대비하면 돼요.`)}
-  <span class="eyebrow">STEP 3 · ${typeof isGift==='function'&&isGift(p.id)?esc(v.name)+' 님':'내'} 점수</span><h1>${esc(v.name)} 님의<br>여덟 가지 운 점수</h1>${rvBars(v)}
+  return `${revealSpeech(p,`${v.name} 님 사주로 여섯 가지 운을\n모두 점수로 계산했어요.\n높은 운은 크게 받을 준비 하시고,\n낮은 운은 미리 대비하면 돼요.`)}
+  <span class="eyebrow">STEP 3 · ${typeof isGift==='function'&&isGift(p.id)?esc(v.name)+' 님':'내'} 점수</span><h1>${esc(v.name)} 님의<br>여섯 가지 운 점수</h1>${rvBars(v)}
   ${all.map(([a,sg])=>`<div class="rv-card ${sg>0?'good':'bad'}"><small>${sg>0?'가장 좋은 운':'가장 조심할 운'} · ${esc(a.title)} ${a.score}점</small><p>${esc(a.text)}${v.note(a.id)?' '+esc(v.note(a.id)):''}</p><p class="rv-hook">${esc(v.fill(sg>0?v.R.SCORE_GOOD:v.R.SCORE_BAD,{name:v.name,area:v.R.AREA_WORD[a.id]}))}</p></div>`).slice(0,4).join('')}
   ${rvBuy(p,v,all[0]&&all[0][1]>0?all[0][0].score:null)}
   ${revealLocks(s?.locks||[])}`}

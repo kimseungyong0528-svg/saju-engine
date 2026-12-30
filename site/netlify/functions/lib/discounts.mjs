@@ -27,7 +27,7 @@ export function bundleWanted(body) {
     .filter(id => id !== main && BUNDLE_PRODUCTS.includes(id)).slice(0, BUNDLE_PRODUCTS.length);
 }
 // 체크한 상품 가운데 그 상품 질문의 답(재회·연인궁합은 상대방 정보)이 아직 없어 접수가 안 되는 것.
-export const bundleIncomplete = body => bundleWanted(body).filter(id => !evaluateIntake(intakePayload(id, extraBody(body, id))).inputAccepted);
+export const bundleIncomplete = body => bundleWanted(body).filter(id => !evaluateIntake(intakePayload(id, extraBody(body, id)), { needAnswers: true }).inputAccepted);
 // 접수가 되는 것만(예전 이름).
 export const bundleItems = body => { const bad = new Set(bundleIncomplete(body)); return bundleWanted(body).filter(id => !bad.has(id)); };
 
