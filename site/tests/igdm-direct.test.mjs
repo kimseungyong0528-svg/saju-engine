@@ -138,6 +138,12 @@ test('돈복 용띠·개띠 편(운명서재): 디엠 없이 프로필 링크 �
   for (const x of POLLED) if (x !== c && x.caption_tag) assert.ok(!c.caption_tag.includes(x.caption_tag) && !x.caption_tag.includes(c.caption_tag), x.campaign);
 });
 
+test('3일 날짜 편(운명서재): 띠가 바뀌어도 태그 하나로 답글만. 글에 띠 이름이 없고 다른 릴스와 안 섞인다', () => {
+  const c = by('geumwol10'), o = by('geumwol09'); for (const k of ['ig_user_id', 'username', 'reply_only', 'keyword', 'poll', 'site_link', 'sender']) assert.equal(c[k], o[k], k); assert.ok(!c.first_dm && !c.account);
+  assert.equal(new Set(c.public_replies).size, 5); for (const r of c.public_replies) { assert.match(r, /링크/); assert.match(r, /프로필/); assert.doesNotMatch(r, /DM|디엠|메시지|띠/); assert.ok(!o.public_replies.includes(r)); }
+  for (const x of POLLED) if (x !== c && x.caption_tag) assert.ok(!c.caption_tag.includes(x.caption_tag) && !x.caption_tag.includes(c.caption_tag), x.campaign);
+});
+
 test('한 통 안의 방법이 다른 릴스와 안 겹친다', () => {
   const dir = new URL('../netlify/functions/lib/', import.meta.url);
   const rest = readdirSync(dir).filter(f => /^igdm-geumwol0[1-5]/.test(f)).map(f => readFileSync(new URL(f, dir), 'utf8')).join('');
