@@ -57,7 +57,7 @@ function bindTasterMail(){const f=document.querySelector('#taster-mail-form');if
 const TASTER_TOPICS=[['newyear','年','2027년 운세','2027년 운'],['wealth','財','돈','돈 운'],['romance','緣','연애','연애운'],['intimate','合','궁합','궁합운'],['reunion','再','재회','재회운'],['lifetime','命','평생운','평생운']];
 const tasterTopic=id=>TASTER_TOPICS.find(t=>t[0]===id);
 function tasterAskPage(){
- app.innerHTML=`<div class="shell flow quick-info taster-quick taster-ask" style="--accent:${pById('lifetime').color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/calm.webp" alt=""></div>
+ app.innerHTML=`<div class="shell flow quick-info taster-quick taster-ask" style="--accent:${pById('lifetime').color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><picture><source media="(max-height:700px)" srcset="assets/gr/intimate-how.webp"><img src="assets/gr/calm.webp" alt=""></picture></div>
 <header class="qi-top"><a class="qi-back" href="#/" aria-label="홈으로">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>어떤 게 궁금해서<br>오셨나요?</h1><p>하나만 골라 주세요.<br>그 운부터 자세히 봐 드려요.<br>무료입니다.</p></div><nav class="ta-grid" aria-label="궁금한 운 고르기">${TASTER_TOPICS.map(([id,h,n])=>`<a href="#/taster/${id}" data-taster-topic="${id}"><i aria-hidden="true">${h}</i><b>${esc(n)}</b></a>`).join('')}</nav></main></div>`;
  document.querySelectorAll('[data-taster-topic]').forEach(a=>a.addEventListener('click',()=>{window.uTrack&&uTrack('taster_topic',{product:a.dataset.tasterTopic})}));
@@ -95,10 +95,12 @@ function tasterPage(topic=tasterState.topic){
  if(!r){
   if(!tasterState.person.name&&!tasterState.person.birth){const me=savedMe();if(me)tasterState.person={...me}}
   const lp=pById('lifetime');
-  app.innerHTML=`<div class="shell flow quick-info taster-quick" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/room.webp" alt=""></div>
+  app.innerHTML=`<div class="shell flow quick-info taster-quick taster-form" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/room-top.webp" alt=""></div>
 <header class="qi-top"><a class="qi-back" href="#/taster" aria-label="다른 운 고르기">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>${esc(T[3])}부터 먼저<br>자세히 봐 드릴게요</h1><p>생년월일과 태어난 시간을 넣어 주세요.<br>나머지 운까지 모두 무료입니다.</p></div><form id="taster-form" novalidate autocomplete="off">${quickFields('taster',tasterState.person)}</form><p class="qi-err" data-qi-err hidden aria-live="polite"></p></main>
 <div class="qi-bottom"><button class="qi-next" id="taster-submit" type="button" disabled>무료로 내 운 보기</button></div></div>`;
+  const fitPhoto=()=>{const sh=document.querySelector('.taster-form'),h=sh?.querySelector('h1');if(!h?.firstChild)return;const r=document.createRange();r.selectNodeContents(h.firstChild);const y=r.getBoundingClientRect().top-sh.getBoundingClientRect().top;if(y>20)sh.style.setProperty('--h',Math.round(y+3)+'px')};
+  fitPhoto();document.fonts?.ready?.then(fitPhoto);
   const f=document.querySelector('#taster-form'),btn=document.querySelector('#taster-submit'),prev=tasterState.person;
   bindQuick(f,prev,(v,valid)=>{tasterState.person=v;btn.disabled=!valid});
   f.addEventListener('focusin',e=>{const el=e.target;if(!el.matches('input:not([type=radio]):not([type=checkbox])'))return;setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),320)});

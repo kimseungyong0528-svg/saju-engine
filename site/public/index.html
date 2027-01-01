@@ -2331,9 +2331,15 @@ html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body 
 .shell.taster-quick .gr-face{position:absolute;left:0;right:0;top:0;z-index:0;overflow:hidden}
 .shell.taster-quick .gr-face img{display:block;width:100%;height:auto}
 .shell.taster-quick:not(.taster-ask) .gr-face,.shell.gr-info .gr-face{height:66px;border-bottom:2px solid #a8803e}.shell.taster-quick:not(.taster-ask) .gr-face img,.shell.gr-info .gr-face img{height:100%!important;object-fit:cover;object-position:50% 40%}
-.shell.taster-ask .gr-face{left:50%;right:auto;top:52px;width:148px;height:148px;margin-left:-74px;border-radius:50%;border:2px solid #d9ab58}
-.shell.taster-ask .gr-face img{position:absolute;left:-29px;top:-6px;width:206px;height:auto;max-width:none}
-.shell.taster-ask .gr-face:after{display:none}
+/* 무료 정보 넣는 화면(사장님 2027-01-01): 사람 없는 배경 사진을 제목 첫 줄 바로 위까지 늘리고 그 끝만 그라데이션. --h는 화면에서 잰 첫 줄 위 높이 */
+.shell.taster-form .gr-face{height:var(--h,108px)!important;border-bottom:0!important}
+.shell.taster-form .gr-face img{height:calc(100% - 3px)!important;object-position:50% 100%!important}
+.shell.taster-form .gr-face:after{content:"";display:block;position:absolute;left:0;right:0;bottom:-2px;height:min(56px,60%);background:linear-gradient(180deg,#17100d00 0,#17100d 94%)}
+/* 무료 첫 화면(사장님 2027-01-01): 동그란 얼굴 대신 큰 사진. 글과 칸은 원래 자리 그대로, 사진은 제목 바로 위에서 끝나고 그 끝만 그라데이션. 제목 두 줄 사이만 좁게 */
+/* --d: 제목을 내린 만큼. 제목-설명 여백과 설명-칸 여백을 같게 맞춘 값 */.shell.taster-ask{--d:min(18px,8.1vw - 15.4px)}.shell.taster-ask .gr-face{height:calc(268px + var(--d) + 21px)}
+.shell.taster-ask .gr-face picture{display:block;height:100%}.shell.taster-ask .gr-face img{height:calc(100% - 3px);object-fit:cover;object-position:50% var(--y,calc(min(100vw,430px)*-.075))}
+.shell.taster-ask .gr-face:after{content:"";display:block;position:absolute;left:0;right:0;bottom:-2px;height:84px;background:linear-gradient(180deg,#17100d00 0,#17100d80 50%,#17100d 95%)}
+.shell.taster-ask .taster-intro h1{line-height:1.2!important;padding:.15em 0 .45em!important;position:relative;top:var(--d)}
 .shell.taster-ask .qi-main{justify-content:flex-start;padding-top:208px;padding-bottom:20px}
 .shell.taster-ask .ta-grid{margin-top:14px}
 .shell.taster-ask .ta-grid a{min-height:74px;height:74px;padding-top:6px;padding-bottom:6px;background:#2a1a14;border-color:#c79a4b}
@@ -2369,7 +2375,7 @@ html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body 
 .taster-result .taster-sd{border-radius:50%;object-fit:cover!important}
 .shell:not(.flow) .taster-banner.palace-banner::before{background:url(assets/gr/band-free.webp) center/cover no-repeat!important}
 .shell:not(.flow) .gift-banner.palace-banner::before{background:url(assets/gr/band-gift.webp) center/cover no-repeat!important}
-@media (max-height:700px){.shell.taster-quick:not(.taster-ask) .gr-face,.shell.gr-info .gr-face{height:46px}.shell.taster-quick:not(.taster-ask) .qi-main :is(h1,h2){margin-top:0!important;font-size:25px!important}.shell.taster-ask .gr-face{top:34px;width:92px;height:92px;margin-left:-46px}.shell.taster-ask .gr-face img{left:-18px;top:-4px;width:128px}.shell.taster-ask .qi-main{padding-top:132px}.shell.taster-ask .ta-grid{margin-top:8px}.shell.taster-ask .ta-grid a{min-height:60px;height:60px}}
+@media (max-height:700px){.shell.taster-quick:not(.taster-ask) .gr-face,.shell.gr-info .gr-face{height:46px}.shell.taster-quick:not(.taster-ask) .qi-main :is(h1,h2){margin-top:0!important;font-size:25px!important}.shell.taster-ask{--d:calc(min(18px,8.1vw - 15.4px) + 8px)}.shell.taster-ask .gr-face{height:calc(192px + var(--d) + 20px)}.shell.taster-ask .gr-face img{--y:calc(min(100vw,430px)*-.172)}.shell.taster-ask .qi-main{padding-top:132px}.shell.taster-ask .ta-grid{margin-top:8px}.shell.taster-ask .ta-grid a{min-height:60px;height:60px}}
 
 /* 사주별관식 상세: 밤하늘 남색 + 금빛 달 (상품마다 --n* 색만 바꾸면 됨) */
 .gi{--gold:#ecc987;--n0:#070915;--nt:#07091500;--sky:#0a0d1e;--bl:#a9c2f2;--t1:#1b2a63;--t2:#5f83cf;--glow:#9db7ff;--h1:#e6efff;--h2:#8fb0ee;--p1:#101f45;--c1:#0d1c40;--c2:#2d5486;--of:#26357a;background:var(--n0)}
@@ -7934,7 +7940,7 @@ function bindTasterMail(){const f=document.querySelector('#taster-mail-form');if
 const TASTER_TOPICS=[['newyear','年','2027년 운세','2027년 운'],['wealth','財','돈','돈 운'],['romance','緣','연애','연애운'],['intimate','合','궁합','궁합운'],['reunion','再','재회','재회운'],['lifetime','命','평생운','평생운']];
 const tasterTopic=id=>TASTER_TOPICS.find(t=>t[0]===id);
 function tasterAskPage(){
- app.innerHTML=`<div class="shell flow quick-info taster-quick taster-ask" style="--accent:${pById('lifetime').color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/calm.webp" alt=""></div>
+ app.innerHTML=`<div class="shell flow quick-info taster-quick taster-ask" style="--accent:${pById('lifetime').color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><picture><source media="(max-height:700px)" srcset="assets/gr/intimate-how.webp"><img src="assets/gr/calm.webp" alt=""></picture></div>
 <header class="qi-top"><a class="qi-back" href="#/" aria-label="홈으로">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>어떤 게 궁금해서<br>오셨나요?</h1><p>하나만 골라 주세요.<br>그 운부터 자세히 봐 드려요.<br>무료입니다.</p></div><nav class="ta-grid" aria-label="궁금한 운 고르기">${TASTER_TOPICS.map(([id,h,n])=>`<a href="#/taster/${id}" data-taster-topic="${id}"><i aria-hidden="true">${h}</i><b>${esc(n)}</b></a>`).join('')}</nav></main></div>`;
  document.querySelectorAll('[data-taster-topic]').forEach(a=>a.addEventListener('click',()=>{window.uTrack&&uTrack('taster_topic',{product:a.dataset.tasterTopic})}));
@@ -7972,10 +7978,12 @@ function tasterPage(topic=tasterState.topic){
  if(!r){
   if(!tasterState.person.name&&!tasterState.person.birth){const me=savedMe();if(me)tasterState.person={...me}}
   const lp=pById('lifetime');
-  app.innerHTML=`<div class="shell flow quick-info taster-quick" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/room.webp" alt=""></div>
+  app.innerHTML=`<div class="shell flow quick-info taster-quick taster-form" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/room-top.webp" alt=""></div>
 <header class="qi-top"><a class="qi-back" href="#/taster" aria-label="다른 운 고르기">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>${esc(T[3])}부터 먼저<br>자세히 봐 드릴게요</h1><p>생년월일과 태어난 시간을 넣어 주세요.<br>나머지 운까지 모두 무료입니다.</p></div><form id="taster-form" novalidate autocomplete="off">${quickFields('taster',tasterState.person)}</form><p class="qi-err" data-qi-err hidden aria-live="polite"></p></main>
 <div class="qi-bottom"><button class="qi-next" id="taster-submit" type="button" disabled>무료로 내 운 보기</button></div></div>`;
+  const fitPhoto=()=>{const sh=document.querySelector('.taster-form'),h=sh?.querySelector('h1');if(!h?.firstChild)return;const r=document.createRange();r.selectNodeContents(h.firstChild);const y=r.getBoundingClientRect().top-sh.getBoundingClientRect().top;if(y>20)sh.style.setProperty('--h',Math.round(y+3)+'px')};
+  fitPhoto();document.fonts?.ready?.then(fitPhoto);
   const f=document.querySelector('#taster-form'),btn=document.querySelector('#taster-submit'),prev=tasterState.person;
   bindQuick(f,prev,(v,valid)=>{tasterState.person=v;btn.disabled=!valid});
   f.addEventListener('focusin',e=>{const el=e.target;if(!el.matches('input:not([type=radio]):not([type=checkbox])'))return;setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),320)});
