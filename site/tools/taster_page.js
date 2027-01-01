@@ -79,7 +79,12 @@ peach:{line:'사람을 끄는 도화(桃花)가 바깥에서 들어오는 달',m
 hap_ro:{line:'태어난 날의 지지와 합(合)하는 달',meaning:'태어난 날의 지지는 연인과 배우자의 자리입니다. 그 자리와 손을 잡는 합(合)이 들어오는 달에는 만나던 사람과 사이가 깊어지고, 새로 만난 사람과도 이어지기 쉽습니다.',hook:'이 달에 마음을 어떻게 전해야 하는지 정확히 알아야, 손을 잡는 기운을 사귐과 결혼으로 이어 갈 수 있습니다.'},
 hap_im:{line:'태어난 날의 지지와 합(合)하는 달',meaning:'태어난 날의 지지는 연인과 배우자의 자리입니다. 그 자리와 손을 잡는 합(合)이 들어오는 달에는 두 사람 사이가 가까워지기 쉽습니다.',hook:'이 달에 관계를 어떻게 굳혀야 하는지 정확히 알아야, 내 그릇에 맞는 궁합운을 온전히 다 받을 수 있습니다.'},
 job:{line:'직장과 자리의 별인 관성(官星)이 바깥에서 들어오는 달',meaning:'관성은 나를 알아주는 윗사람과 자리를 뜻하는 별입니다. 이 별이 들어오는 달에는 나를 알아보는 사람이 생기기 쉽습니다.',hook:''}};
-const TF_LOCKS={newyear:['2027년이 나에게 좋은 해인지\n월별 운세와 흐름 풀이','삼재와 대운이 바뀌었는지 확인','1월부터 12월까지 달마다 할 일']},TF_CTA={newyear:'내 2027년 신년 운세 이어서 보기'};
+const TF_LOCKS={newyear:['2027년이 나에게 좋은 해인지\n월별 운세와 흐름 풀이','삼재와 대운이 바뀌었는지 확인','1월부터 12월까지 달마다 할 일'],
+wealth:['타고난 나의 재물운 크기','돈이 나가는 때와 막는 방법','큰돈이 들어오는 때와 준비할 일'],
+romance:['내 연애가 늘 비슷하게 끝나는 이유','다음 인연이 찾아오는 때','그 사람의 모습과 우리의 첫 만남'],
+intimate:['두 사람의 말하지 못한 속마음','두 사람이 가까워지거나 멀어지는 때','우리의 궁합과 부부가 된 모습'],
+reunion:['우리가 헤어진 진짜 이유','연락해도 되는 때와 그 방법','닫힌 마음이 열리는 때와\n다시 이어질 가능성'],
+lifetime:['인생이 크게 바뀌는 시기','10년씩 달라지는 대운과 큰 흐름','큰돈이 들어오는 때와 인연의 모습']},TF_CTA={newyear:'내 2027년 신년 운세 이어서 보기',wealth:'내 재물운 이어서 보기',romance:'내 연애운 이어서 보기',intimate:'우리 궁합 이어서 보기',reunion:'우리 재회운 이어서 보기',lifetime:'내 평생총운 이어서 보기'};
 function tasterNearMonth(fp,sex,id,texts){const R=texts.REVEAL;return revealLib.luckMap(fp,sex,'reunion',{...texts,REVEAL:{...R,PRODUCTS:{...R.PRODUCTS,reunion:R.PRODUCTS[id]}}},revealStartYear(),revealStartMonth(revealLib)).cells.find(c=>c.good.length)}
 function tasterFocusHtml(r,id){
  const t=tasterTopic(id),fp=tasterState.fp;if(!t||!fp||!revealLib)return '';
