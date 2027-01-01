@@ -2386,7 +2386,7 @@ html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body 
 .gi-def{background:#f6efde url(assets/gr/hanji.webp) center top/512px;color:#16204a;text-align:center;padding-top:74px}
 .gi-def h2{font:400 min(76px,18vw)/1.15 'Cover Brush',serif;color:var(--t1)}
 .gi-dq{margin:14px 0 0;font:700 min(25px,6vw)/1.5 'Gowun Batang',serif;color:#141a30}
-.gi-sky{position:relative;margin-top:26px;aspect-ratio:860/1090;background:var(--moon,url(assets/gr/sky-intimate.webp)) center top/100% auto;display:flex;align-items:flex-end;justify-content:center}
+.gi-sky{position:relative;margin-top:26px;aspect-ratio:860/1090;background:var(--moon,url(assets/gr/moon-intimate.webp)) center top/100% auto;display:flex;align-items:flex-end;justify-content:center}
 .gi-sky .gi-moon{display:none}
 .gi-sky p{margin:0;padding:0 12px min(34px,8vw);font:700 min(28px,6.8vw)/1.55 'Gowun Batang',serif;color:#fff}
 .gi-q{background:#000;padding-top:58px}
@@ -2488,12 +2488,28 @@ html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body 
 
 .gi .gr-faq h2{margin-bottom:24px;font-size:min(34px,8vw)}
 
-.gi[data-product=intimate]{--moon:url(assets/gr/sky-intimate.webp);--star:url(assets/gr/star-intimate.webp)}
-.gi[data-product=newyear]{--moon:url(assets/gr/sky-newyear.webp);--star:url(assets/gr/star-newyear.webp)}
-.gi[data-product=wealth]{--moon:url(assets/gr/sky-wealth.webp);--star:url(assets/gr/star-wealth.webp)}
-.gi[data-product=romance]{--moon:url(assets/gr/sky-romance.webp);--star:url(assets/gr/star-romance.webp)}
-.gi[data-product=reunion]{--moon:url(assets/gr/sky-reunion.webp);--star:url(assets/gr/star-reunion.webp)}
-.gi[data-product=lifetime]{--moon:url(assets/gr/sky-lifetime.webp);--star:url(assets/gr/star-lifetime.webp)}
+.gi[data-product=intimate]{--moon:url(assets/gr/moon-intimate.webp);--star:url(assets/gr/star-intimate.webp)}
+.gi[data-product=newyear]{--moon:url(assets/gr/moon-newyear.webp);--star:url(assets/gr/star-newyear.webp)}
+.gi[data-product=wealth]{--moon:url(assets/gr/moon-wealth.webp);--star:url(assets/gr/star-wealth.webp)}
+.gi[data-product=romance]{--moon:url(assets/gr/moon-romance.webp);--star:url(assets/gr/star-romance.webp)}
+.gi[data-product=reunion]{--moon:url(assets/gr/moon-reunion.webp);--star:url(assets/gr/star-reunion.webp)}
+.gi[data-product=lifetime]{--moon:url(assets/gr/moon-lifetime.webp);--star:url(assets/gr/star-lifetime.webp)}
+
+/* 여섯 사주 모두(사장님 2027-01-01): 달 안에 글씨, 여백 */
+.gi .gi-def{padding-top:46px}
+.gi .gi-sky{aspect-ratio:1/1;align-items:center}
+.gi .gi-sky p{padding:0;font-size:min(26px,6.2vw);line-height:1.6;color:var(--ink,#2a1500)}
+.gi .gi-q{padding-top:60px}
+.gi .gi-ql{line-height:1.75}
+.gi .gi-qi{margin-top:60px}
+.gi .gi-b{line-height:1.6;font-size:min(23px,5.5vw)}
+.gi .gi-arc{padding-bottom:58px}
+.gi .gi-dots{margin:22px auto 0}
+.gi .gi-m0{margin-top:56px}
+.gi .gi-laurel{display:flex;align-items:center;justify-content:center;min-height:84px}
+.gi .gi-risk{padding-top:38px}
+.gi[data-product=romance]{--ink:#3d0a25}.gi[data-product=intimate]{--ink:#1c1a10}.gi[data-product=reunion]{--ink:#07262b}.gi[data-product=lifetime]{--ink:#1c0f45}
+.gi .gi-risk li span b{font-weight:800;color:#a3182a;font-size:1.12em}
 
 /* 2027-01-01 사장님: 흰 바탕 → 살짝 빛바랜 전통 한지, 그라데이션 없애기, 묻히는 글씨 진하게 */
 :root{--hj:#f6efde url(assets/gr/hanji.webp) center top/512px;--hjc:#fbf6ea;--hl:#d8c7a3;--ht:#5f5040}
@@ -7758,7 +7774,7 @@ function surveyPage(p,i,s,d){
  next.disabled=!ok();next.onclick=()=>{if(ok())advance(p,i)};
  if(typeof cwOn==='function'&&cwOn(p.id)){const q=document.querySelector('.sv-quote');cwWave(q,String(s.quote))}
 }
-function home(){const requested=new URLSearchParams(location.hash.split('?')[1]).get('category')||'전체';const normalized=({'궁합':'연애/재회','연애':'연애/재회','재회':'연애/재회','인생 총운':'운세/평생운','인생총운':'운세/평생운','직업·재물':'재물','직업':'재물','이직':'재물','금전':'재물','일·직업':'재물'})[requested]||requested;const cat=CATEGORIES.includes(normalized)?normalized:'전체';app.innerHTML=`<div class="shell">${header(cat)}<main id="main"${cat==='전체'?' class="home-catalog"':''}>${cat!=='전체'?`<h1 class="sr-only">${esc(cat)}</h1><div class="cat-gap"></div>${PRODUCTS.some(p=>p.category===cat)?cards(PRODUCTS.filter(p=>p.category===cat).map(p=>p.id).sort((a,b)=>catRank(a)-catRank(b)),'grid'):'<div class="empty"><p>건강 사주를 준비하고 있어요.</p><a class="text-button" href="#/">다른 사주 둘러보기</a></div>'}`:`<div class="hero-wrap"><div class="hero-track">${HERO_IDS.map(id=>{const p=pById(id);const ny=id==='newyear';return `<a class="hero-card" href="${link(p)}">${art(p,p.id+'.hero','hero-card',`<div class="hero-copy">${ny?`<span class="hero-tags"><span class="event-tag">한정 풀이</span>${eventBadge()}</span>`:''}<h1>${p.line.replace('\n','<br>')}</h1><p class="ny-name">${p.name}</p><span class="hero-link">${ny?'내 2027년 좋은 달 보기':`내 ${p.short} 보기`}</span></div>`)}</a>`}).join('')}</div><div class="dots">${HERO_IDS.map((id,n)=>`<button type="button" class="dot${n?'':' active'}" data-slide="${n}" aria-label="${n+1}번째 그림"></button>`).join('')}</div></div><section class="section"><a class="banner taster-banner" href="#/taster"><span class="eyebrow">무료 사주 분석</span><h3>좋은 운 3개, 조심할 운 3개<br>무료로 먼저 보세요</h3><p>여섯 가지 운에 순위를 매겨 바로 보여 드려요.<br>결제도 가입도 필요 없어요.</p><span class="taster-cta">무료로 나의 운 확인하기</span></a></section><section class="section trust-strip" aria-label="운명서재를 믿을 수 있는 이유"><div class="ts-card"><span class="ts-eye">계산 정확도</span><p class="ts-big"><b>10,000개</b> 모두 일치</p><p class="ts-desc">서로 다른 생년월일시 10,000개로 사주 여덟 글자를 계산해, 천문 전문 만세력(수성만년력)과 하나씩 맞춰 봤어요. 한 글자도 틀리지 않았어요.</p><ul class="ts-facts"><li><b>2,664개</b><span>1940~2050년 24절기 시각을 하나씩 맞춰 오차 30초 이내</span></li><li><b>분 단위</b><span>절기 날 몇 분 차이로 태어난 분도 정확히 나눠요</span></li><li><b>그 시절 시계</b><span>서머타임이 있던 1948~1961년, 1987~1988년생도 그대로</span></li></ul><a class="ts-more" href="#/" data-goto-trust>계산 근거 자세히 보기 →</a></div><div class="ts-refund"><i aria-hidden="true">✓</i><span><b>내 생일과 다르게 쓰였다면 받은 뒤에도 다시 써 드리거나 전액 환불</b><small>리포트를 보내기 전(보통 10분)에는 마음이 바뀌어도 전액 환불해요</small></span></div><p class="home-count" data-delivered hidden></p></section><section class="section"><div class="section-head"><h2>연애 · 재회 · 궁합</h2><p>다음 인연, 헤어진 그 사람, 지금 곁의 사람까지</p></div>${cards(['romance','reunion','intimate'])}</section><section class="section"><div class="section-head"><h2>돈 · 신년 · 평생</h2><p>돈 들어오는 때, 2027년 열두 달, 평생 흐름</p></div>${cards(['wealth','newyear','lifetime'])}</section><section class="section"><a class="banner gift-banner" href="#/" data-action="gift"><span class="eyebrow">선물하기</span><h3>생일 선물로,<br>그 사람만의 한 권</h3><p>받는 분 생일로 새로 쓰는 PDF 리포트예요.<br>표지 바로 다음 쪽에 내 메시지가 실려요.</p><span class="taster-cta gift-cta">선물할 리포트 고르기</span></a></section><section class="trust-box" aria-labelledby="trust-title"><span class="eyebrow">운명서재의 계산 근거</span><h2 id="trust-title"><em>생년월일 10,000개</em>를<br>전문 만세력과 대조해<br>모두 일치했습니다</h2><p class="trust-lead">풀이가 아무리 좋아도 사주 여덟 글자 계산이 틀리면 리포트 전체가 틀립니다. 그래서 운명서재는 계산의 기준을 감으로 정하지 않고, 누구나 확인할 수 있는 공개 자료에 맞췄습니다.</p><h3>계산에 쓰는 4가지 공개 자료</h3><ul class="trust-sources"><li><b>한국천문연구원 음력 기준</b><span>음력 생일과 윤달을 국가 천문 기관 기준으로 바꿉니다.</span></li><li><b>대한민국 대표 경도</b><span>한국 표준시와 실제 해의 시각 차이를 대한민국 대표 경도로 맞춥니다.</span></li><li><b>국제 표준 시간대 자료</b><span>한국 표준시가 바뀐 기록과 서머타임 기간을 그대로 반영합니다.</span></li><li><b>국제 천문 계산법(VSOP87)</b><span>태양의 실제 위치로 24절기 시각을 분 단위까지 계산합니다.</span></li></ul><h3>계산이 자주 어긋나는 4가지 경우도<br>정확하게 맞춥니다</h3><ul class="trust-cases"><li><b>밤 11시 이후에 태어난 분</b><span>밤 11시(자시)부터는 다음 날로 넘겨 계산합니다. 시각은 한국 표준시가 아니라 대한민국 대표 경도의 실제 해 시각으로 맞춘 뒤 나눕니다. 무료 분석·결제 전 화면·리포트가 모두 같은 기준이에요.</span></li><li><b>절기 날 태어난 분</b><span>몇 분 차이로 태어난 달이 바뀌는데, 절기 시각을 분 단위로 계산해 정확히 나눕니다.</span></li><li><b>1948~1961년, 1987~1988년에 태어난 분</b><span>표준시와 서머타임이 지금과 달랐던 시기라 그 시절 시계 기준으로 다시 계산합니다.</span></li><li><b>태어난 시간을 모르는 분</b><span>시간을 지어내지 않고 태어난 해·달·날 여섯 글자로 풀어, 화면과 리포트가 같은 답을 냅니다.</span></li></ul><h3>직접 검증한 결과</h3><div class="trust-stats"><div><strong>2,664개</strong><span>1940~2050년 24절기 시각 2,664개를 천문 전문 만세력(수성만년력)과 하나씩 대조했고, 차이는 모두 30초 이내였습니다.</span></div><div><strong>10,000개</strong><span>서로 다른 생년월일시 10,000개로 사주팔자를 계산해 수성만년력 결과와 대조했고, 10,000개 모두 일치했습니다.</span></div></div><div class="trust-close"><strong>내 사주가 제대로 계산됐는지,<br>이제 확인할 수 있습니다.</strong><p>어떤 자료로 어떻게 계산했는지 모두 공개합니다.<br>확인할 수 있는 정확함, 그것이 운명서재의 기준입니다.</p></div></section><section class="section taster-after"><a class="banner taster-banner" href="#/taster"><span class="eyebrow">무료 사주 분석</span><h3>정확한 기준으로 계산한 내 사주,<br>지금 무료로 확인해 보세요.</h3><p>내 사주에서 좋은 운 3개, 조심할 운 3개를<br>바로 알려드려요.</p><span class="taster-cta">무료로 나의 운 확인하기</span></a></section>`}</main>${footer()}</div>`;bindHome();entryPopup();}
+function home(){const requested=new URLSearchParams(location.hash.split('?')[1]).get('category')||'전체';const normalized=({'궁합':'연애/재회','연애':'연애/재회','재회':'연애/재회','인생 총운':'운세/평생운','인생총운':'운세/평생운','직업·재물':'재물','직업':'재물','이직':'재물','금전':'재물','일·직업':'재물'})[requested]||requested;const cat=CATEGORIES.includes(normalized)?normalized:'전체';app.innerHTML=`<div class="shell">${header(cat)}<main id="main"${cat==='전체'?' class="home-catalog"':''}>${cat!=='전체'?`<h1 class="sr-only">${esc(cat)}</h1><div class="cat-gap"></div>${PRODUCTS.some(p=>p.category===cat)?cards(PRODUCTS.filter(p=>p.category===cat).map(p=>p.id).sort((a,b)=>catRank(a)-catRank(b)),'grid'):'<div class="empty"><p>건강 사주를 준비하고 있어요.</p><a class="text-button" href="#/">다른 사주 둘러보기</a></div>'}`:`<div class="hero-wrap"><div class="hero-track">${HERO_IDS.map(id=>{const p=pById(id);const ny=id==='newyear';return `<a class="hero-card" href="${link(p)}">${art(p,p.id+'.hero','hero-card',`<div class="hero-copy">${ny?`<span class="hero-tags"><span class="event-tag">한정 풀이</span>${eventBadge()}</span>`:''}<h1>${p.line.replace('\n','<br>')}</h1><p class="ny-name">${p.name}</p><span class="hero-link">${ny?'내 2027년 좋은 달 보기':`내 ${p.short} 보기`}</span></div>`)}</a>`}).join('')}</div><div class="dots">${HERO_IDS.map((id,n)=>`<button type="button" class="dot${n?'':' active'}" data-slide="${n}" aria-label="${n+1}번째 그림"></button>`).join('')}</div></div><section class="section"><a class="banner taster-banner" href="#/taster"><span class="eyebrow">무료 사주 분석</span><h3>좋은 운 3개, 조심할 운 3개<br>무료로 먼저 보세요</h3><p>여섯 가지 운에 순위를 매겨 바로 보여 드려요.<br>결제도 가입도 필요 없어요.</p><span class="taster-cta">무료로 나의 운 확인하기</span></a></section><section class="section trust-strip" aria-label="운명서재를 믿을 수 있는 이유"><div class="ts-card"><span class="ts-eye">계산 정확도</span><p class="ts-big"><b>10,000개</b> 모두 일치</p><p class="ts-desc">서로 다른 생년월일시 10,000개로 사주 여덟 글자를 계산해, 천문 전문 만세력(수성만년력)과 하나씩 맞춰 봤어요. 한 글자도 틀리지 않았어요.</p><ul class="ts-facts"><li><b>2,664개</b><span>1940~2050년 24절기 시각을 하나씩 맞춰 오차 30초 이내</span></li><li><b>분 단위</b><span>절기 날 몇 분 차이로 태어난 분도 정확히 나눠요</span></li><li><b>그 시절 시계</b><span>서머타임이 있던 1948~1961년, 1987~1988년생도 그대로</span></li></ul><a class="ts-more" href="#/" data-goto-trust>계산 근거 자세히 보기 →</a></div><div class="ts-refund"><i aria-hidden="true">✓</i><span><b>내 생일과 다르게 쓰였다면 받은 뒤에도 다시 써 드리거나 전액 환불</b><small>리포트를 보내기 전(보통 10분)에는 마음이 바뀌어도 전액 환불해요</small></span></div><p class="home-count" data-delivered hidden></p></section><section class="section"><div class="section-head"><h2>돈 · 신년 · 평생</h2><p>돈 들어오는 때, 2027년 열두 달, 평생 흐름</p></div>${cards(['wealth','newyear','lifetime'])}</section><section class="section"><div class="section-head"><h2>연애 · 재회 · 궁합</h2><p>다음 인연, 헤어진 그 사람, 지금 곁의 사람까지</p></div>${cards(['romance','reunion','intimate'])}</section><section class="section"><a class="banner gift-banner" href="#/" data-action="gift"><span class="eyebrow">선물하기</span><h3>신년 선물로,<br>그 사람만의 한 권</h3><p>받는 분 생일로 새로 쓰는 PDF 리포트예요.<br>표지 바로 다음 쪽에 내 메시지가 실려요.</p><span class="taster-cta gift-cta">선물할 리포트 고르기</span></a></section><section class="trust-box" aria-labelledby="trust-title"><span class="eyebrow">운명서재의 계산 근거</span><h2 id="trust-title"><em>생년월일 10,000개</em>를<br>전문 만세력과 대조해<br>모두 일치했습니다</h2><p class="trust-lead">풀이가 아무리 좋아도 사주 여덟 글자 계산이 틀리면 리포트 전체가 틀립니다. 그래서 운명서재는 계산의 기준을 감으로 정하지 않고, 누구나 확인할 수 있는 공개 자료에 맞췄습니다.</p><h3>계산에 쓰는 4가지 공개 자료</h3><ul class="trust-sources"><li><b>한국천문연구원 음력 기준</b><span>음력 생일과 윤달을 국가 천문 기관 기준으로 바꿉니다.</span></li><li><b>대한민국 대표 경도</b><span>한국 표준시와 실제 해의 시각 차이를 대한민국 대표 경도로 맞춥니다.</span></li><li><b>국제 표준 시간대 자료</b><span>한국 표준시가 바뀐 기록과 서머타임 기간을 그대로 반영합니다.</span></li><li><b>국제 천문 계산법(VSOP87)</b><span>태양의 실제 위치로 24절기 시각을 분 단위까지 계산합니다.</span></li></ul><h3>계산이 자주 어긋나는 4가지 경우도<br>정확하게 맞춥니다</h3><ul class="trust-cases"><li><b>밤 11시 이후에 태어난 분</b><span>밤 11시(자시)부터는 다음 날로 넘겨 계산합니다. 시각은 한국 표준시가 아니라 대한민국 대표 경도의 실제 해 시각으로 맞춘 뒤 나눕니다. 무료 분석·결제 전 화면·리포트가 모두 같은 기준이에요.</span></li><li><b>절기 날 태어난 분</b><span>몇 분 차이로 태어난 달이 바뀌는데, 절기 시각을 분 단위로 계산해 정확히 나눕니다.</span></li><li><b>1948~1961년, 1987~1988년에 태어난 분</b><span>표준시와 서머타임이 지금과 달랐던 시기라 그 시절 시계 기준으로 다시 계산합니다.</span></li><li><b>태어난 시간을 모르는 분</b><span>시간을 지어내지 않고 태어난 해·달·날 여섯 글자로 풀어, 화면과 리포트가 같은 답을 냅니다.</span></li></ul><h3>직접 검증한 결과</h3><div class="trust-stats"><div><strong>2,664개</strong><span>1940~2050년 24절기 시각 2,664개를 천문 전문 만세력(수성만년력)과 하나씩 대조했고, 차이는 모두 30초 이내였습니다.</span></div><div><strong>10,000개</strong><span>서로 다른 생년월일시 10,000개로 사주팔자를 계산해 수성만년력 결과와 대조했고, 10,000개 모두 일치했습니다.</span></div></div><div class="trust-close"><strong>내 사주가 제대로 계산됐는지,<br>이제 확인할 수 있습니다.</strong><p>어떤 자료로 어떻게 계산했는지 모두 공개합니다.<br>확인할 수 있는 정확함, 그것이 운명서재의 기준입니다.</p></div></section><section class="section taster-after"><a class="banner taster-banner" href="#/taster"><span class="eyebrow">무료 사주 분석</span><h3>정확한 기준으로 계산한 내 사주,<br>지금 무료로 확인해 보세요.</h3><p>내 사주에서 좋은 운 3개, 조심할 운 3개를<br>바로 알려드려요.</p><span class="taster-cta">무료로 나의 운 확인하기</span></a></section>`}</main>${footer()}</div>`;bindHome();entryPopup();}
 let carouselTimer,sceneTimer,toastTimer,overlayReturn,storyController,storyResume;
 function bindHome(){const track=document.querySelector('.hero-track');if(!track)return;const advance=i=>track.scrollTo({left:track.children[i].offsetLeft-track.offsetLeft-20,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/(track.children[0].offsetWidth+10));document.querySelectorAll('.dot').forEach((d,n)=>d.classList.toggle('active',i===n))});document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>advance(Number(b.dataset.slide)));if(!matchMedia('(prefers-reduced-motion: reduce)').matches)carouselTimer=setInterval(()=>{if(document.hidden||document.querySelector('dialog[open]')||Date.now()-(track._touch||0)<3000)return;let i=Math.round(track.scrollLeft/(track.children[0].offsetWidth+10));advance((i+1)%track.children.length)},3000);['pointerdown','touchstart','wheel'].forEach(ev=>track.addEventListener(ev,()=>{track._touch=Date.now()},{passive:true}));track.addEventListener('scroll',()=>{track._touch=Math.max(track._touch||0,Date.now()-2000)},{passive:true})}
 function load(key,fallback){try{return JSON.parse(sessionStorage.getItem('unmyeong.'+key))||fallback}catch{return fallback}}
@@ -8898,88 +8914,94 @@ function cwLtJob(v,n){const dsn='갑을병정무기경신임계'[v.fp.day.stem],
 // 사주별관식 상세(2026 궁합 페이지를 본뜬 짜임): 밤하늘·달에 인물이 녹아들고 칸마다 큰 제목. 문구는 전부 우리 리포트에 실제로 있는 내용
 const GI_TX={
 intimate:{
- def:'궁합이란?',defQ:'두 사람의 사주가 만나는 자리',sky:'타고난 기운이<br>서로 닿는지<br>보는 일입니다',
- q:'좋아서 만났는데<br>왜 같은 일로<br>자꾸 다투게 될까요…',qa:'금월선녀의 연인궁합이',qb:'그 이유를 짚어 드립니다',
- how:'궁합을 어떻게 볼까요?',howT:v=>v.pair?'두 사람이 태어난 날을<br><b>여덟 글자</b>로 나란히 놓고,':'태어난 날을 <b>여덟 글자</b>로 바꾸고,',howB:'<b>세 가지</b>를 차례로 맞춰<br>끌리는 이유와 다투는 이유를 찾습니다',
- if1:'만약, 두 사람의<br>기운이 서로 다르다면?',if2:'달이 날마다 모양을 바꾸듯<br>마음에도 차고 기우는 때가 있습니다',if3:'우리는 지금 어디쯤일까요?',
+ def:'궁합이란?',defQ:'두 사람의 사주가 만나는 자리,<br>끌리는 이유와 다투는 이유',sky:'타고난 두 사람이<br>얼마나 잘 맞는지<br>보는 일입니다',
+ q:'누구보다 사랑해서 만났는데<br>왜 우리는 늘<br>같은 일로 다툴까요?<br><br>이 사람과 나는<br>정말 끝까지 갈 수 있을까요?',qa:'금월선녀의 연인궁합이',qb:'다투는 이유를 짚어 드립니다',
+ how:'궁합을 어떻게 볼까요?',howT:v=>v.pair?'두 사람이 태어난 날을 사주의<br><b>여덟 글자</b>로 나란히 놓고,':'태어난 날을 사주의 <b>여덟 글자</b>로 바꾸고,',howB:'<b>세 가지</b>를 차례로 분석하여<br>가까워지는 길과 멀어지는 길을 봅니다',
+ if1:'만약, 다투는 이유를<br>끝까지 모른다면?',if2:'달도 차고 기우는 때가 있듯<br>마음에도 가까워지고 멀어지는 때가 있습니다',if3:'이유를 모르고 지나친다면<br>같은 일로 또 다투게 됩니다.<br>마음은 그렇게 조금씩 멀어집니다.',
  lit:'금월선녀가<br>두 사람의 속마음을<br>비춰 봅니다',
- ask:['“같이 있는데도<br>가끔 혼자인 것 같아요”','“왜 늘 같은 일로 다투는지<br>아무리 생각해도 모르겠어요”','“이 사람과 결혼해도 괜찮을까,<br>물어볼 데가 없어요”'],
- must0:'하나라도 내 얘기 같다면',must:'꼭 한 번<br><b>맞춰 볼 사주</b>',mustN:'금월선녀의 연인궁합',
- moon0:'금월선녀가',moon:'끌리는 이유와<br>멀어지는 이유를',moon1:'한 글자씩 짚어 드립니다',moonP:'좋은 말만 골라 하지 않습니다.<br>안 맞는 데가 있으면 왜 그런지,<br>어떻게 풀면 되는지까지 적습니다.',moonE:'두 사람의 때를<br>달처럼 환하게',
- box:[['왜 서로에게','그토록 끌리고<br>왜 그렇게 다투는지','두 사람의 여덟 글자를 나란히 놓고 봅니다',[['서로 끌리는 이유','두 사람의 오행을 견줘<br>서로 채워 주는 것을 찾습니다'],['자주 다투는 이유','부딪히는 글자와 반복되는 장면,<br>우리에게 맞는 화해법까지'],['그 사람의 속마음','그 사람이 느끼는 나의 매력과<br>서운해하기 쉬운 모습']]],
-  ['또, 두 사람이','가까워지는 때를<br>짚어 드립니다','언제 다가가고 언제 조심할지 달마다 봅니다',[['앞으로 12개월','월별 궁합운과<br>다투기 쉬운 달 미리 대비하기'],['앞으로 12년','해마다 점수를 매긴<br>두 사람의 긴 흐름']]],
-  ['그리고 함께할','결혼과 살림까지<br>그려 드립니다','오래 함께할 때의 모습을 미리 봅니다',[['결혼 인연 시기','결혼까지 갈 수 있을지,<br>결혼하면 어떤 부부가 될지'],['돈과 일상','두 사람의 돈 기운과<br>함께 돈을 관리하는 법']]]],
+ ask:['“같이 있는데도<br>가끔 혼자인 것 같아요”','“화해를 해도<br>꼭 같은 일로 또 다퉈요”','“이 사람과 끝까지 가도 될지<br>확신이 안 서요”'],
+ must0:'하나라도 내 얘기 같다면',must:'<b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 연인궁합',
+ moon0:'금월선녀가',moon:'끌리는 이유와<br>멀어지는 이유를',moon1:'한 글자씩 짚어 드립니다',moonP:'좋은 말만 골라 하지 않습니다.<br>안 맞는 데가 있으면 왜 그런지,<br>어떻게 풀면 되는지까지 적습니다.',moonE:'가까워질 때 꽉 잡고<br>멀어질 때를 대비하도록',
+ get:['우리가 늘 같은 일로 다투는 이유','두 사람이 확 가까워지는 달','다투기 쉬운 달과 화해하는 방법','결혼 인연 시기와 부부가 된 모습'],
+ box:[['우리는 왜 그토록','끌리고 또 다투는지<br>자세히 알려 드립니다','두 사람의 여덟 글자를 나란히 놓고 봅니다',[['서로 끌리는 이유','두 사람의 오행을 견줘<br>서로 채워 주는 것을 찾습니다'],['자주 다투는 이유','서로 안 맞는 글자와 반복되는 장면,<br>우리에게 맞는 화해법까지'],['그 사람의 속마음','그 사람이 느끼는 나의 매력과<br>서운해하기 쉬운 모습']]],
+  ['또, 두 사람이','확 가까워지는 때를<br>자세히 짚어 드립니다','언제 다가가고 언제 조심할지 달마다 봅니다',[['앞으로 12개월','월별 궁합운과<br>다투기 쉬운 달 미리 대비하기'],['앞으로 12년','해마다 점수를 매긴<br>두 사람의 긴 흐름']]],
+  ['그리고 함께할','결혼과 살림까지<br>자세히 그려 드립니다','오래 함께할 때의 모습을 미리 봅니다',[['결혼 인연 시기','결혼까지 갈 수 있을지,<br>결혼하면 어떤 부부가 될지'],['돈과 일상','두 사람의 돈 기운과<br>함께 돈을 관리하는 법']]]],
  doubt:['“또 뻔한 말만 하는 거 아닐까?”','“좋은 말만 해 주겠지”'],doubtA:'풀이마다 두 사람의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
 newyear:{
- def:'신년운세란?',defQ:'내 사주가 2027년을 만나는 이야기',sky:'새로 뜬 해가<br>나를 돕는지<br>보는 일입니다',
- q:'올해는 다를 거라 믿었는데<br>왜 또 비슷한 일로<br>한 해를 보냈을까요…',qa:'금월선녀의 신년운세가',qb:'열두 달을 짚어 드립니다',
- how:'2027년을 어떻게 볼까요?',howT:v=>'태어난 날을 <b>여덟 글자</b>로 바꾸고<br>2027년의 두 글자와 맞대어,',howB:'<b>세 가지</b>를 차례로 살펴<br>풀리는 달과 막히는 달을 찾습니다',
- if1:'만약, 올해도<br>때를 놓친다면?',if2:'같은 2027년이라도 사람마다<br>돕는 달과 막는 달이 다릅니다',if3:'나를 돕는 달은 언제일까요?',
+ def:'신년운세란?',defQ:'내 사주로 보는 2027년,<br>기회가 오는 달과 조심할 달',sky:'2027년의 기운이<br>언제 나를 도와주는지<br>보는 일입니다',
+ q:'매년 열심히 살았는데<br>왜 내 한 해는<br>늘 똑같이 끝날까요?<br><br>나에게 좋은 운은<br>도대체 언제 찾아올까요?',qa:'금월선녀의 신년운세가',qb:'기회가 오는 달을 짚어 드립니다',
+ how:'2027년을 어떻게 볼까요?',howT:v=>'태어난 날을 사주의 <b>여덟 글자</b>로 바꾸고<br>2027년의 두 글자와 하나하나 맞대어,',howB:'<b>세 가지</b>를 차례로 분석하여<br>기회가 오는 달과 막히는 달을 봅니다',
+ if1:'만약, 2027년의 기회를<br>모르고 지나친다면?',if2:'같은 2027년이라도 사람마다<br>기회가 오는 달과 막히는 달이 다릅니다',if3:'기회의 달을 모르고 지나친다면<br>다시 1년을 기다려야 합니다.<br>또 한 해가 그냥 지나가 버립니다.',
  lit:'금월선녀가<br>당신의 열두 달을<br>비춰 봅니다',
- ask:['“새해 계획은 세우는데<br>늘 흐지부지돼요”','“이직이든 이사든<br>언제 움직여야 할지 모르겠어요”','“2027년이 삼재라는데<br>괜히 겁이 나요”'],
- must0:'하나라도 내 얘기 같다면',must:'새해가 가기 전에<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 신년운세',
- moon0:'금월선녀가',moon:'잡아야 할 달과<br>쉬어야 할 달을',moon1:'열두 달 모두 짚어 드립니다',moonP:'무조건 좋다고 하지 않습니다.<br>조심할 달이 있으면 왜 그런지,<br>무엇을 피하면 되는지까지 적습니다.',moonE:'2027년을<br>나의 해로',
- box:[['올해 가장 궁금한','돈과 일이<br>풀리는 달을','2027년 월별 흐름으로 짚어 드립니다',[['일과 직장','평가와 승진,<br>이직과 새 일 시작하기 좋은 시기'],['재물','큰돈이 들어오는 시기와<br>돈이 빠져나가는 시기'],['사업과 문서','사업과 부업,<br>계약과 집·부동산']]],
-  ['또, 곁에 있는','사람과 인연의<br>운을 봅니다','누가 돕고 누구를 조심할지 봅니다',[['연애와 결혼','새로운 사랑이 찾아오는 시기,<br>연인과 부부 관계'],['사람운','나를 도와줄 은인과<br>구설을 조심할 때']]],
-  ['그리고 무엇보다','조심할 때를<br>미리 알려 드립니다','알고 있으면 피할 수 있습니다',[['삼재와 대운','삼재인지 확인하고<br>큰 운이 바뀌는지 봅니다'],['건강과 이동','조심할 시기와 생활 습관,<br>이사하고 움직이기 좋은 시기']]]],
+ ask:['“새해마다 다짐하는데<br>연말이면 늘 그대로예요”','“이직이든 이사든<br>언제 움직여야 할지 모르겠어요”','“2027년이 삼재라는데<br>무슨 일이 생길까 겁나요”'],
+ must0:'하나라도 내 얘기 같다면',must:'<b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 신년운세',
+ moon0:'금월선녀가',moon:'기회가 오는 달과<br>조심해야 할 달을',moon1:'열두 달 모두 짚어 드립니다',moonP:'무조건 좋다고 하지 않습니다.<br>조심할 달이 있으면 왜 그런지,<br>무엇을 피하면 되는지까지 적습니다.',moonE:'기회는 꽉 잡고<br>2027년을 나의 해로',
+ get:['큰 기회가 찾아오는 달과 준비할 일','돈이 쏟아지는 시기와 빠져나가는 시기','삼재와 조심할 시기, 미리 피하는 방법','1월부터 12월까지 달마다 할 일'],
+ box:[['올해 가장 궁금한','돈과 일이 풀리는 달을<br>자세히 알려 드립니다','2027년 열두 달을 하나하나 짚어 봅니다',[['일과 직장','평가와 승진,<br>이직과 새 일 시작하기 좋은 시기'],['재물','큰돈이 쏟아지는 시기와<br>돈이 빠져나가는 시기'],['사업과 문서','사업과 부업,<br>계약과 집·부동산']]],
+  ['또, 곁에 있는','나를 도와줄 사람을<br>자세히 짚어 드립니다','누가 은인이고 누구를 조심할지 봅니다',[['연애와 결혼','새로운 사랑이 찾아오는 시기,<br>연인과 부부 관계'],['사람운','나를 도와줄 은인과<br>구설을 조심할 때']]],
+  ['그리고 모르면 당하는','위기의 때를<br>미리 알려 드립니다','미리 알면 대비할 수 있습니다',[['삼재와 대운','삼재인지 확인하고<br>큰 운이 바뀌는지 봅니다'],['건강과 이동','조심할 시기와 생활 습관,<br>이사하고 움직이기 좋은 시기']]]],
  doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
 wealth:{
- def:'재물운이란?',defQ:'타고난 돈 그릇, 돈이 들고 나는 때',sky:'내 돈 그릇이<br>얼마나 크고 언제 차는지<br>보는 일입니다',
- q:'남들만큼 버는데<br>왜 내 통장만<br>늘 그대로일까요…',qa:'금월선녀의 재물사주가',qb:'돈이 새는 곳을 짚어 드립니다',
- how:'재물운을 어떻게 볼까요?',howT:v=>'태어난 날을 <b>여덟 글자</b>로 바꾸고<br>그 안에서 돈의 글자를 찾아,',howB:'<b>세 가지</b>를 차례로 살펴<br>돈이 오는 길과 새는 길을 봅니다',
- if1:'만약, 큰돈이 올 때를<br>모르고 지나친다면?',if2:'물길에도 밀물과 썰물이 있듯<br>돈에도 들어오고 나가는 때가 있습니다',if3:'내 밀물은 언제일까요?',
+ def:'재물운이란?',defQ:'타고난 돈 그릇,<br>돈이 들고 나가는 때',sky:'내 돈 그릇이<br>얼마나 크고 언제 차는지<br>보는 일입니다',
+ q:'평생 열심히 일해 왔는데<br>왜 내 통장은<br>늘 그대로일까요?<br><br>나에게 재물운은<br>도대체 언제 쏟아질까요?',qa:'금월선녀의 재물사주가',qb:'돈이 새는 곳을 짚어 드립니다',
+ how:'재물운을 어떻게 볼까요?',howT:v=>'태어난 날을 사주의 <b>여덟 글자</b>로 바꾸고<br>그 안에서 재물운의 글자를 찾아,',howB:'<b>세 가지</b>를 차례로 분석하여<br>돈이 오는 길과 나가는 길을 봅니다',
+ if1:'만약, 큰돈이 올 때를<br>모르고 지나친다면?',if2:'물길에도 밀물과 썰물이 있듯<br>돈에도 들어오고 나가는 때가 있습니다',if3:'들어오는 때를 모르고 지나친다면<br>언제 다시 들어올지 모릅니다.<br>하염없이 기다리기만 합니다.',
  lit:'금월선녀가<br>당신의 돈 그릇을<br>비춰 봅니다',
- ask:['“열심히 버는데<br>통장은 늘 그대로예요”','“돈이 들어오면<br>꼭 나갈 일이 생겨요”','“부업이든 투자든<br>뭘 해야 할지 모르겠어요”'],
- must0:'하나라도 내 얘기 같다면',must:'돈 쓰기 전에<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 재물사주',
- moon0:'금월선녀가',moon:'돈이 오는 때와<br>돈이 새는 때를',moon1:'해마다, 달마다 짚어 드립니다',moonP:'부자가 된다는 말만 하지 않습니다.<br>조심할 해가 있으면 왜 그런지,<br>어떻게 막으면 되는지까지 적습니다.',moonE:'들어올 때 잡고<br>샐 때 막도록',
- box:[['남들과 다른','나만의 돈 그릇을<br>재어 드립니다','타고난 재물의 크기와 모양을 봅니다',[['타고난 재물 그릇','돈복의 크기를 정하는 것과<br>나의 강점, 약점'],['나에게 맞는 돈벌이','돈이 되는 일의 조건과<br>수입을 늘리는 법'],['부업과 투자','나의 투자 성향,<br>나에게 맞는 돈 불리기 원칙']]],
+ ask:['“열심히 일하는데<br>통장은 늘 그대로예요”','“돈이 들어오면<br>꼭 빠져나갈 일이 생겨요”','“부업이든 투자든<br>뭐부터 해야 할지 모르겠어요”'],
+ must0:'하나라도 내 얘기 같다면',must:'<b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 재물사주',
+ moon0:'금월선녀가',moon:'돈이 오는 때와<br>돈이 새는 때를',moon1:'해마다, 달마다 짚어 드립니다',moonP:'부자가 된다는 말만 하지 않습니다.<br>조심할 해가 있으면 왜 그런지,<br>어떻게 막으면 되는지까지 적습니다.',moonE:'들어올 때 꽉 잡고<br>나갈 때를 대비하도록',
+ get:['타고난 재물운 그릇의 크기','돈이 빠져나가는 해와 달','큰돈이 쏟아지는 시기와 준비할 일','나에게 맞는 돈 버는 방법'],
+ box:[['남들과는 다른','나만의 돈 그릇을<br>자세히 알려 드립니다','타고난 재물의 크기와 모양을 봅니다',[['타고난 재물 그릇','돈복의 크기를 정한 것과<br>온전히 받는 나의 강점, 약점'],['나에게 맞는 돈벌이','돈이 되는 일의 조건과<br>수입을 늘리는 법'],['부업과 투자','나의 투자 성향,<br>나에게 맞는 돈 불리기 원칙']]],
   ['또, 큰돈이','오고 가는 때를<br>짚어 드립니다','언제 쓰고 언제 아낄지 봅니다',[['앞으로 12년','해마다 점수를 매긴 재물운과<br>큰돈이 오가는 해 대비하기'],['앞으로 12개월','쓸 달과 아낄 달,<br>달마다 지킬 돈 습관']]],
-  ['그리고 나도 모르게','새는 곳을<br>찾아 드립니다','돈이 빠지는 이유부터 봅니다',[['돈이 새는 구조','나의 소비 습관과<br>사람 때문에 나가는 돈'],['집과 노후','집과 문서의 운,<br>말년의 재물과 노후 준비']]]],
+  ['그리고 나도 모르게','빠져나가는 곳을<br>자세히 찾아 드립니다','돈이 빠지는 이유부터 봅니다',[['돈이 새는 구조','나의 소비 습관과<br>사람 때문에 나가는 돈'],['집과 노후','집과 문서의 운,<br>말년의 재물과 노후 준비']]]],
  doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
 romance:{
- def:'연애운이란?',defQ:'내가 사랑하는 방식, 인연이 오는 때',sky:'내 인연이<br>어떤 사람이고 언제 오는지<br>보는 일입니다',
- q:'좋아하는 마음은 큰데<br>왜 내 연애는<br>늘 비슷하게 끝날까요…',qa:'금월선녀의 연애사주가',qb:'다음 인연을 짚어 드립니다',
- how:'연애운을 어떻게 볼까요?',howT:v=>'태어난 날을 <b>여덟 글자</b>로 바꾸고<br>그 안에서 배우자 자리를 찾아,',howB:'<b>세 가지</b>를 차례로 살펴<br>인연이 오는 길을 찾습니다',
- if1:'만약, 그 인연을<br>모르고 지나친다면?',if2:'꽃도 피는 때가 따로 있듯<br>인연도 들어오는 때가 있습니다',if3:'내 꽃은 언제 필까요?',
+ def:'연애운이란?',defQ:'내가 사랑하는 방식,<br>인연이 찾아오는 때',sky:'내 인연이<br>언제, 어떤 모습으로<br>오는지 보는 일입니다',
+ q:'늘 진심으로 사랑했는데<br>왜 내 연애는<br>늘 똑같이 끝날까요?<br><br>나에게 진짜 인연은<br>도대체 언제 찾아올까요?',qa:'금월선녀의 연애사주가',qb:'인연이 오는 때를 짚어 드립니다',
+ how:'연애운을 어떻게 볼까요?',howT:v=>'태어난 날을 사주의 <b>여덟 글자</b>로 바꾸고<br>그 안에서 배우자 자리의 글자를 찾아,',howB:'<b>세 가지</b>를 차례로 분석하여<br>인연이 오는 길과 엇갈리는 길을 봅니다',
+ if1:'만약, 진짜 인연을<br>모르고 지나친다면?',if2:'꽃도 피고 지는 때가 있듯<br>인연도 들어오고 지나가는 때가 있습니다',if3:'인연이 온 줄 모르고 지나친다면<br>언제 다시 찾아올지 모릅니다.<br>하염없이 혼자 기다리기만 합니다.',
  lit:'금월선녀가<br>당신의 인연을<br>비춰 봅니다',
- ask:['“언제쯤 좋은 사람을<br>만날 수 있을까요”','“이 사람이 맞는지<br>자꾸 확신이 안 서요”','“결혼은 할 수 있을지<br>가끔 걱정돼요”'],
- must0:'하나라도 내 얘기 같다면',must:'고백하기 전에<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 연애사주',
- moon0:'금월선녀가',moon:'다가올 사람과<br>스쳐 갈 사람을',moon1:'구별해 짚어 드립니다',moonP:'듣기 좋은 말만 하지 않습니다.<br>엇갈리는 데가 있으면 왜 그런지,<br>어떻게 바꾸면 되는지까지 적습니다.',moonE:'그 사람이 올 때<br>알아볼 수 있도록',
- box:[['나에게 올','그 사람의 모습을<br>그려 드립니다','배우자 자리의 글자로 봅니다',[['그 사람의 모습','분위기와 성격, 하는 일,<br>나와의 나이 차이'],['우리의 첫 만남','어디서 어떻게 만날지,<br>운명인 사람을 알아보는 방법'],['잘 맞는 사람','나와 잘 맞는 사람과<br>상처 줄 사람 알아보는 법']]],
-  ['또, 인연이','들어오는 때를<br>짚어 드립니다','언제 움직이고 언제 기다릴지 봅니다',[['앞으로 12년','해마다 점수를 매긴<br>연애운의 긴 흐름'],['앞으로 12개월','월별 연애운과<br>연락하기 좋은 시기']]],
-  ['그리고 이제는','되풀이되는 이유를<br>찾아 드립니다','내 연애의 버릇부터 봅니다',[['반복되는 연애 패턴','시작할 때와 다툴 때<br>되풀이되는 일'],['결혼','몇 살쯤 결혼할지,<br>결혼 전에 꼭 확인할 것']]]],
+ ask:['“만나는 사람마다<br>꼭 같은 이유로 헤어져요”','“이 사람이 맞는지<br>자꾸 확신이 안 서요”','“이러다 계속<br>혼자일까 봐 겁나요”'],
+ must0:'하나라도 내 얘기 같다면',must:'<b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 연애사주',
+ moon0:'금월선녀가',moon:'다가올 인연과<br>스쳐 갈 인연을',moon1:'구별해 짚어 드립니다',moonP:'듣기 좋은 말만 하지 않습니다.<br>엇갈리는 데가 있으면 왜 그런지,<br>어떻게 바꾸면 되는지까지 적습니다.',moonE:'진짜 인연은 꽉 잡고<br>스칠 인연은 보내도록',
+ get:['내 연애가 늘 똑같이 끝나는 이유','진짜 인연이 찾아오는 해와 달','그 사람의 모습과 우리의 첫 만남','나에게 상처 줄 사람 알아보는 법'],
+ box:[['나에게 다가올','그 사람의 모습을<br>자세히 그려 드립니다','배우자 자리의 글자로 봅니다',[['그 사람의 모습','분위기와 성격, 하는 일,<br>나와의 나이 차이'],['우리의 첫 만남','어디서 어떻게 만날지,<br>운명인 사람을 알아보는 방법'],['잘 맞는 사람','나와 잘 맞는 사람과<br>상처 줄 사람 알아보는 법']]],
+  ['또, 진짜 인연이','찾아오는 때를<br>자세히 짚어 드립니다','언제 다가가고 언제 기다릴지 봅니다',[['앞으로 12년','해마다 점수를 매긴<br>연애운의 긴 흐름'],['앞으로 12개월','월별 연애운과<br>연락하기 좋은 시기']]],
+  ['그리고 나도 모르게','되풀이하는 이별을<br>자세히 찾아 드립니다','같은 이유로 또 놓치지 않도록 봅니다',[['반복되는 연애 패턴','시작할 때와 다툴 때<br>되풀이되는 일'],['결혼','몇 살쯤 결혼할지,<br>결혼 전에 꼭 확인할 것']]]],
  doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
 reunion:{
- def:'재회운이란?',defQ:'끊어진 인연이 다시 이어지는 때',sky:'멀어진 두 사람이<br>다시 닿을 수 있는지<br>보는 일입니다',
- q:'잊었다고 생각했는데<br>왜 아직도<br>그 사람이 떠오를까요…',qa:'금월선녀의 재회사주가',qb:'연락할 때를 짚어 드립니다',
- how:'재회운을 어떻게 볼까요?',howT:v=>v.pair?'두 사람이 태어난 날을<br><b>여덟 글자</b>로 나란히 놓고,':'태어난 날을 <b>여덟 글자</b>로 바꾸고,',howB:'<b>세 가지</b>를 차례로 살펴<br>헤어진 이유와 이어질 때를 찾습니다',
- if1:'만약, 때가 아닌데<br>먼저 연락한다면?',if2:'안개 속에서 서두르면 길을 잃듯<br>마음에도 열리고 닫히는 때가 있습니다',if3:'지금은 다가갈 때일까요?',
+ def:'재회운이란?',defQ:'헤어진 진짜 이유,<br>인연이 다시 이어지는 때',sky:'멀어진 두 사람이<br>다시 이어질 수 있는지<br>보는 일입니다',
+ q:'다 잊었다고 생각했는데<br>왜 아직도<br>그 사람만 떠오를까요?<br><br>다시 이어질 기회는<br>도대체 언제 찾아올까요?',qa:'금월선녀의 재회사주가',qb:'연락할 때를 짚어 드립니다',
+ how:'재회운을 어떻게 볼까요?',howT:v=>v.pair?'두 사람이 태어난 날을 사주의<br><b>여덟 글자</b>로 나란히 놓고,':'태어난 날을 사주의 <b>여덟 글자</b>로 바꾸고,',howB:'<b>세 가지</b>를 차례로 분석하여<br>이어지는 길과 멀어지는 길을 봅니다',
+ if1:'만약, 때가 아닌데<br>먼저 연락한다면?',if2:'안개 속에서 서두르면 길을 잃듯<br>마음에도 열리고 닫히는 때가 있습니다',if3:'때를 모르고 섣불리 연락한다면<br>열리던 마음도 다시 닫힙니다.<br>그대로 영영 멀어질 수도 있습니다.',
  lit:'금월선녀가<br>두 사람의 끊어진 끈을<br>비춰 봅니다',
- ask:['“먼저 연락해도 될지<br>몇 번이나 망설였어요”','“그 사람도 내 생각을<br>하고 있을까요”','“다시 만나도<br>또 헤어질까 봐 겁나요”'],
- must0:'하나라도 내 얘기 같다면',must:'연락하기 전에<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 재회사주',
- moon0:'금월선녀가',moon:'다가갈 때와<br>기다릴 때를',moon1:'달마다 짚어 드립니다',moonP:'무조건 다시 만난다고 하지 않습니다.<br>어려우면 왜 어려운지,<br>놓아야 할 때의 신호까지 적습니다.',moonE:'다시 만나든, 보내 주든<br>후회하지 않도록',
- box:[['우리는 왜','그렇게 좋아하고도<br>헤어졌을까요','말하지 못한 이유를 글자로 봅니다',[['헤어짐이 온 흐름','성격 차이가 만든 장면과<br>다툼이 반복된 이유'],['내가 반복하는 이별','연애할 때 나의 모습과<br>패턴을 끊는 방법'],['그 사람의 연애 방식','그 사람의 성격과<br>이별을 정리하는 방식']]],
-  ['또, 마음이','다시 열리는 때를<br>짚어 드립니다','연락할 달과 피할 달을 봅니다',[['앞으로 24개월','월별 재회운과<br>연락하기 좋은 시기, 피할 때'],['첫 연락','첫 연락은 어떻게 할지,<br>다시 만났을 때 대화법']]],
-  ['그리고 나에게 맞는','선택을<br>찾아 드립니다','다가갈지, 기다릴지 봅니다',[['다가갈까, 기다릴까','얼마나 기다리면 될지,<br>놓아야 할 때의 신호'],['다시 만난 뒤','오래 갈 수 있을지,<br>또 헤어지지 않으려면']]]],
+ ask:['“보낼까 말까<br>썼다 지웠다만 반복해요”','“그 사람도 나를<br>생각하고 있을까요”','“다시 만나도<br>또 헤어질까 봐 겁나요”'],
+ must0:'하나라도 내 얘기 같다면',must:'<b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 재회사주',
+ moon0:'금월선녀가',moon:'다가가야 할 때와<br>참아야 할 때를',moon1:'달마다 짚어 드립니다',moonP:'무조건 다시 만난다고 하지 않습니다.<br>어려우면 왜 어려운지,<br>놓아야 할 때의 신호까지 적습니다.',moonE:'기회가 올 때 꽉 잡고<br>두 번은 놓치지 않도록',
+ get:['우리가 헤어진 진짜 이유','연락해도 되는 달과 절대 피할 달','마음을 다시 여는 첫 연락 방법','다시 만나도 또 헤어지지 않는 법'],
+ box:[['그렇게 사랑하고도','헤어진 진짜 이유를<br>자세히 알려 드립니다','말하지 못한 이유를 글자로 봅니다',[['헤어짐이 온 흐름','성격 차이가 만든 장면과<br>다툼이 반복된 이유'],['내가 반복하는 이별','연애할 때 나의 모습과<br>패턴을 끊는 방법'],['그 사람의 연애 방식','그 사람의 성격과<br>이별을 정리하는 방식']]],
+  ['또, 닫힌 마음이','다시 열리는 때를<br>자세히 짚어 드립니다','연락할 달과 절대 피할 달을 봅니다',[['앞으로 24개월','월별 재회운과<br>연락하기 좋은 시기, 피할 때'],['첫 연락','첫 연락은 어떻게 할지,<br>다시 만났을 때 대화법']]],
+  ['그리고 다시는','후회하지 않을 선택을<br>자세히 찾아 드립니다','다가갈지, 기다릴지 봅니다',[['다가갈까, 기다릴까','얼마나 기다리면 될지,<br>놓아야 할 때의 신호'],['다시 만난 뒤','오래 갈 수 있을지,<br>또 헤어지지 않으려면']]]],
  doubt:['“또 뻔한 말만 하는 거 아닐까?”','“좋은 말만 해 주겠지”'],doubtA:'풀이마다 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
 lifetime:{
- def:'평생운이란?',defQ:'타고난 나, 10년마다 바뀌는 큰 운',sky:'내 인생의 때가<br>언제 바뀌는지<br>보는 일입니다',
- q:'누구보다 애쓰며 사는데<br>왜 나만<br>제자리인 것 같을까요…',qa:'금월선녀의 평생총운이',qb:'풀리는 때를 짚어 드립니다',
- how:'평생운을 어떻게 볼까요?',howT:v=>'태어난 날을 <b>여덟 글자</b>로 바꾸고<br>10년마다 오는 큰 운과 맞대어,',howB:'<b>세 가지</b>를 차례로 살펴<br>인생이 바뀌는 때를 찾습니다',
- if1:'만약, 내 때가<br>아직 안 온 거라면?',if2:'별이 계절마다 자리를 옮기듯<br>운도 10년마다 자리를 옮깁니다',if3:'내 별은 지금 어디쯤일까요?',
+ def:'평생운이란?',defQ:'타고난 나의 그릇,<br>10년마다 바뀌는 큰 운',sky:'내 인생의 운이<br>언제 활짝 열리는지<br>보는 일입니다',
+ q:'누구보다 열심히 살아왔는데<br>왜 내 인생은<br>늘 제자리일까요?<br><br>나에게 좋은 날은<br>도대체 언제 찾아올까요?',qa:'금월선녀의 평생총운이',qb:'운이 열리는 때를 짚어 드립니다',
+ how:'평생운을 어떻게 볼까요?',howT:v=>'태어난 날을 사주의 <b>여덟 글자</b>로 바꾸고<br>10년마다 오는 큰 운과 하나하나 맞대어,',howB:'<b>세 가지</b>를 차례로 분석하여<br>운이 열리는 때와 막히는 때를 봅니다',
+ if1:'만약, 인생이 바뀔 때를<br>모르고 지나친다면?',if2:'별이 계절마다 자리를 옮기듯<br>운도 10년마다 자리를 옮깁니다',if3:'큰 운이 온 줄 모르고 지나친다면<br>다음 큰 운까지 또 10년입니다.<br>하염없이 기다리기만 합니다.',
  lit:'금월선녀가<br>당신의 인생을<br>비춰 봅니다',
- ask:['“열심히 사는데<br>늘 제자리인 것 같아요”','“남들은 다 풀리는데<br>나만 늦은 것 같아요”','“내가 뭘 잘하는 사람인지<br>아직 모르겠어요”'],
- must0:'하나라도 내 얘기 같다면',must:'평생에 한 번은<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 평생총운',
- moon0:'금월선녀가',moon:'타고난 나와<br>앞으로 올 때를',moon1:'한 권에 모두 적어 드립니다',moonP:'좋은 말만 골라 하지 않습니다.<br>막히는 때가 있으면 왜 그런지,<br>어떻게 지나면 되는지까지 적습니다.',moonE:'내 때가 올 때<br>놓치지 않도록',
- box:[['남이 아닌','타고난 나를<br>알려 드립니다','여덟 글자에 담긴 나를 봅니다',[['성격과 마음','겉모습과 속마음,<br>장점과 단점 보완법'],['반복되는 패턴','같은 문제가 생기는 이유와<br>바꾸는 방법'],['잘 맞는 직업','일하는 스타일과<br>승진·이직하기 좋은 시기']]],
-  ['또, 인생의','돈과 사랑을<br>짚어 드립니다','언제 들어오고 언제 만날지 봅니다',[['재물운','타고난 재물운의 크기와<br>돈이 들어오는 시기'],['연애와 결혼','배우자의 모습과<br>연애·결혼하기 좋은 시기']]],
-  ['그리고 10년마다','바뀌는 큰 운을<br>펼쳐 드립니다','인생 전체를 한눈에 봅니다',[['나이별 10년 큰 운','인생 전체 운세 그래프와<br>지금 지나는 큰 운'],['앞으로 12년','한눈에 보는 12년과<br>중요한 결정하기 좋은 시기']]]],
+ ask:['“열심히 사는데<br>늘 제자리인 것 같아요”','“남들은 다 잘 풀리는데<br>나만 자꾸 늦어져요”','“지금 이 길이 맞는지<br>아무도 말해 주지 않아요”'],
+ must0:'하나라도 내 얘기 같다면',must:'<b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 평생총운',
+ moon0:'금월선녀가',moon:'운이 열리는 때와<br>막히는 때를',moon1:'한 권에 모두 적어 드립니다',moonP:'좋은 말만 골라 하지 않습니다.<br>막히는 때가 있으면 왜 그런지,<br>어떻게 지나면 되는지까지 적습니다.',moonE:'운이 올 때 꽉 잡고<br>막힐 때를 대비하도록',
+ get:['타고난 나의 그릇과 강점, 약점','인생이 크게 바뀌는 나이와 10년 큰 운','큰돈이 쏟아지는 시기와 배우자의 모습','나도 모르게 반복하는 실수와 바꾸는 법'],
+ box:[['남들과는 다른','타고난 나의 그릇을<br>자세히 알려 드립니다','여덟 글자에 담긴 나를 봅니다',[['성격과 마음','겉모습과 속마음,<br>장점과 단점 보완법'],['반복되는 패턴','같은 문제가 생기는 이유와<br>바꾸는 방법'],['잘 맞는 직업','일하는 스타일과<br>승진·이직하기 좋은 시기']]],
+  ['또, 내 인생의','돈과 사랑이 오는 때를<br>자세히 짚어 드립니다','언제 쏟아지고 언제 만날지 봅니다',[['재물운','타고난 재물운의 크기와<br>큰돈이 쏟아지는 시기'],['연애와 결혼','배우자의 모습과<br>연애·결혼하기 좋은 시기']]],
+  ['그리고 10년마다','바뀌는 큰 운을<br>자세히 펼쳐 드립니다','인생 전체를 한눈에 봅니다',[['나이별 10년 큰 운','인생 전체 운세 그래프와<br>지금 지나는 큰 운'],['앞으로 12년','한눈에 보는 12년과<br>중요한 결정하기 좋은 시기']]]],
  doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'}};
 const GI_CORN='<i class="gi-c a"></i><i class="gi-c b"></i><i class="gi-c c"></i><i class="gi-c d"></i>';
 const GI_KNOT='<i class="gi-knot" aria-hidden="true"></i>';
 function giHtml(p,K){const {X,T,n,v,risk,lk,faq,smp,tocP,pages}=K,Y={...GI_TX[p.id]},A=k=>`assets/gr/${p.id}-${k}.webp`,toc=EXTRA_DATA.toc[p.id]||[];
  const img=(k,c,alt='')=>`<img class="${c}" src="${A(k)}" alt="${alt}" decoding="async">`;
- if(/_(wed|sep)$/.test(v.tk||'')){const w=/wed/.test(v.tk);Y.box=Y.box.map((b,i)=>i<2?b:[b[0],w?'부부의 앞날과 살림까지<br>그려 드립니다':'다시 이어질 때와 살림까지<br>그려 드립니다',b[2],[w?['부부 사이가 깊어지는 시기','지금 우리는 어떤 부부인지,<br>더 단단해지는 방법까지']:['다시 가까워질 수 있는 시기','다시 이어질 수 있을지,<br>시작하기 전에 확인할 것'],b[3][1]]])}
+ if(/_(wed|sep)$/.test(v.tk||'')){const w=/wed/.test(v.tk);Y.get=[...Y.get.slice(0,3),w?'더 단단한 부부가 되는 방법':'다시 가까워질 수 있는 시기'];Y.box=Y.box.map((b,i)=>i<2?b:[b[0],w?'부부의 앞날과 살림까지<br>자세히 그려 드립니다':'다시 이어질 때를<br>자세히 그려 드립니다',b[2],[w?['부부 사이가 깊어지는 시기','지금 우리는 어떤 부부인지,<br>더 단단해지는 방법까지']:['다시 가까워질 수 있는 시기','다시 이어질 수 있을지,<br>시작하기 전에 확인할 것'],b[3][1]]])}
  if(p.id==='reunion'&&v.solo){Y.lit='금월선녀가<br>끊어진 인연의 끈을<br>비춰 봅니다';Y.box=Y.box.map((b,i)=>i?b:[b[0],b[1],b[2],[b[3][0],b[3][1],['나와 맞는 사람','내가 끌리는 사람의 모습과<br>그 사람 앞에서의 나']]])}
  return `
  <section class="gr-cover"><div class="gr-pic gr-hero"><img src="${GR_IMG(p.id,'cover')}" alt="${X.alt[0]}" decoding="async"><div class="gr-cv"><small>금월선녀의</small><h1>${T.nm}</h1><p>${X.cover(n)}</p></div></div></section>
@@ -8991,8 +9013,8 @@ function giHtml(p,K){const {X,T,n,v,risk,lk,faq,smp,tocP,pages}=K,Y={...GI_TX[p.
   <div class="gi-arc"><h3>${Y.lit}</h3>${Y.ask.map(t=>`<p>${t}</p>`).join('')}<i class="gi-dots"></i></div>
   <p class="gi-m0">${Y.must0}</p><div class="gi-laurel"><p>${Y.must}</p></div><h3 class="gi-mn">${Y.mustN}</h3>
   <div class="gi-mock"><div class="tb"><img src="assets/sample/${p.id}-body.jpg" alt="실제 리포트 화면" loading="lazy"></div><div class="ph"><img src="assets/sample/${p.id}-${smp}.jpg" alt="실제 리포트 화면" loading="lazy"></div></div></section>
- <section class="gi-risk gr-risk"><h2>${n} 님에게 다가오는<em>${T.w} 위기</em></h2><ol>${risk.map(([t,l],k)=>`<li class="${l?'locked':''}"><i>${l?icon('lock'):k+1}</i><span>${l?(lk[0]++?'언제, 무엇 때문인지 끝까지 짚어 드려요':'막는 방법은 리포트에 적어 드려요'):t}</span></li>`).join('')}</ol></section>
- <section class="gr-dark gr-offer gi-offer" id="cw-offer"><p class="gr-eye">금월선녀가 직접 짚어 드리는</p><h2 class="gr-brush">${T.nm}</h2><ul class="gr-get">${(SALES[p.id].locks||[]).concat([X.get]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <section class="gi-risk gr-risk"><h2>${n} 님에게 다가오는<em>${T.w} 위기</em></h2><ol>${risk.map(([t,l],k)=>`<li class="${l?'locked':''}"><i>${l?icon('lock'):k+1}</i><span>${l?[T.w+' 위기를 막는 방법은 리포트에 적어 드려요','언제, 무엇 때문인지 자세하게 짚어 드려요'][lk[0]++?1:0]:t.replace(/^(\d+년(?: \d+월)?|\d+월)/,'<b>$1</b>')}</span></li>`).join('')}</ol></section>
+ <section class="gr-dark gr-offer gi-offer" id="cw-offer"><p class="gr-eye">금월선녀가 직접 짚어 드리는</p><h2 class="gr-brush">${T.nm}</h2><ul class="gr-get">${(Y.get||(SALES[p.id].locks||[]).concat([X.get])).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <div class="gr-price"><div><span>${T.nm} 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="fin"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div><p class="gr-small">${pages} PDF를 이메일로 보내드려요. 보통 10분 안에 도착해요.</p></section>
  <section class="gi-full"><p class="t0">${Y.moon0}</p><h2>${Y.moon}</h2><p class="t1">${Y.moon1}</p><p class="t2">${Y.moonP}</p>${img('c','gi-ci','금월선녀')}<p class="t3">${Y.moonE}</p></section>
  <section class="gi-blue">${img('roof','gi-roof')}${Y.box.map(([a,b,c,L])=>`<div class="gi-g"><p class="g0">${a}</p><h2>${b}</h2><p class="g1">${c}</p><div class="gi-w">${L.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div>`).join('')}</section>
@@ -9016,31 +9038,31 @@ newyear:{cover:()=>'2027년에는 나도<br>나의 해로 만들어 보자',
  ask:['올해는 정말<br>작년과 달라지고 싶어요','이직이든 이사든<br>언제 움직여야 할지 모르겠어요','2027년이 삼재라는데<br>괜히 겁이 나요','새해 계획은 세우는데<br>늘 흐지부지돼요'],askEnd:'의지가 약해서가 아니라<br><b>움직일 달을 몰랐던 걸 수 있어요</b>',
  get:'돈이 들어오는 달과 나가는 달',free:[['2027년 운의 좋은 점과 조심할 점',1],['좋은 달이 몇 번인지',1],['1월부터 12월까지 달마다 할 일',0],['돈이 들어오는 달과 나가는 달',0],['이직·이사·계약하기 좋은 시기',0],['나를 도와줄 은인',0],['조심할 건강과 구설',0]],
  cap:['1월부터 12월까지 달마다 매긴 점수','처음 보는 분도 읽히는 쉬운 설명'],end:'나를 돕는 달,<br>미리 알고 시작하세요',alt:['눈 덮인 대문 앞에서 청사초롱을 든 금월선녀','열두 장의 종이 앞에서 붓을 든 금월선녀']},
-wealth:{cover:n=>`${n} 님의 돈,<br>언제 들어오고 어디로 샐까요?`,
+wealth:{cover:n=>`${n} 님의 재물운,<br>언제 쏟아지고<br>어디로 빠져나갈까요?`,
  what:'재물운이란?',whatA:'타고난 돈 그릇과,<br>돈이 들고 나는 때',whatB:'똑같이 벌어도<br>누구는 모이고 누구는 새는 이유,<br><b>돈이 오는 때가 다르기 때문입니다</b>',
  how:'재물운을 어떻게 볼까요?',three:v=>[['1. 돈을 버는 방식',v.money,'내 여덟 글자에서 돈이 만들어지는 길이에요.'],['2. 돈을 다루는 버릇',`${v.risk} ${v.T.riskW}`,'들어온 돈을 지키는지, 굴리는지를 봐요.'],['3. 돈이 오고 가는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']],
  ask:['열심히 버는데<br>통장은 늘 그대로예요','부업이든 투자든<br>뭘 해야 할지 모르겠어요','돈이 들어오면<br>꼭 나갈 일이 생겨요','집은 언제 사야 할지<br>도무지 모르겠어요'],askEnd:'돈복이 없어서가 아니라<br><b>때를 몰라서 놓쳤을 수 있어요</b>',
  get:'나에게 맞는 부업과 투자 방법',free:[['타고난 돈 성향',1],['앞으로 12년 중 좋은 해가 몇 번인지',1],['해마다 재물 점수와 할 일',0],['앞으로 12개월, 돈 쓸 달과 아낄 달',0],['돈이 새는 곳과 막는 법',0],['나에게 맞는 부업과 투자 방법',0],['집 장만과 노후의 돈',0]],
  cap:['해마다 점수를 매긴 12년 재물운','처음 보는 분도 읽히는 쉬운 설명'],end:'돈이 들어오는 때,<br>미리 알고 맞이하세요',alt:['금화가 가득한 자개함을 든 금월선녀','주판을 두드리는 금월선녀']},
-romance:{cover:n=>`${n} 님의 다음 인연,<br>언제 어떤 사람으로 올까요?`,
+romance:{cover:n=>`${n} 님의 진짜 인연,<br>언제 어떤 모습으로<br>찾아올까요?`,
  what:'연애운이란?',whatA:'내가 사랑하는 방식과,<br>인연이 들어오는 때',whatB:'좋은 사람이어도<br>누구는 이어지고 누구는 엇갈리는 이유,<br><b>인연이 오는 때가 다르기 때문입니다</b>',
  how:'연애운을 어떻게 볼까요?',three:v=>[['1. 인연을 만나는 방식',v.money,'내 여덟 글자에서 인연이 이어지는 길이에요.'],['2. 사랑할 때의 버릇',`${v.risk} ${v.T.riskW}`,'먼저 다가가는지, 천천히 여는지를 봐요.'],['3. 인연이 오고 가는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']],
  ask:['좋아하는 마음은 큰데<br>연애는 늘 비슷하게 끝나요','언제쯤 좋은 사람을<br>만날 수 있을까요','이 사람이 맞는지<br>자꾸 확신이 안 서요','결혼은 할 수 있을지<br>가끔 걱정돼요'],askEnd:'매력이 없어서가 아니라<br><b>인연이 오는 때를 몰랐을 수 있어요</b>',
  get:'잘 맞는 사람과 조심할 사람',free:[['타고난 연애 성향',1],['앞으로 12년 중 좋은 해가 몇 번인지',1],['다음 연인은 어떤 사람인지',0],['어디서, 어떻게 만나는지',0],['앞으로 12개월 월별 연애운',0],['내 연애가 늘 엇갈리는 이유',0],['결혼 시기와 결혼 상대',0]],
  cap:['해마다 점수를 매긴 12년 연애운','글자마다 뜻을 적은 나의 사주표'],end:'인연이 오는 때,<br>놓치지 말고 맞이하세요',alt:['벚꽃 아래 붉은 실을 든 금월선녀','거울을 든 금월선녀']},
-intimate:{cover:()=>'우리 두 사람,<br>오래 함께할 수 있을까요?',
+intimate:{cover:()=>'우리 두 사람,<br>이대로 끝까지<br>함께할 수 있을까요?',
  what:'궁합이란?',whatA:'두 사람의 사주가<br>만나는 자리',whatB:'서로 좋아하는데도<br>같은 일로 자꾸 다투는 이유,<br><b>타고난 기운이 다르기 때문입니다</b>',
  how:'궁합을 어떻게 볼까요?',three:v=>[v.pair?['1. 두 사람의 궁합 점수',`${v.pair.score}점`,`${v.pair.name} 님과 나의 여덟 글자를 나란히 놓고 봤어요.`]:['1. 나의 배우자 자리',GR_SEAT(v),'태어난 날의 아래 글자예요. 오래 함께할 사람을 봐요.'],v.pair?['2. 두 사람의 배우자 자리',CW_PALACE_SHORT[v.pair.palace]||'','함께 살 때 편한지, 부딪히는지를 봐요.']:['2. 가까워지는 해',GR_NEAR(v,'hap_im')||'리포트에서 자세히','두 사람이 가까워지기 쉬운 때예요.'],['3. 가까워지고 멀어지는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']],
  ask:['같이 있는데도<br>가끔 혼자인 것 같아요','왜 늘 같은 일로<br>다투는지 모르겠어요','이 사람과 결혼해도<br>괜찮을까요','그 사람 속마음을<br>도무지 모르겠어요'],askEnd:'사랑이 식어서가 아니라<br><b>표현하는 방식이 다를 수 있어요</b>',
  get:'그 사람의 속마음과 사랑 표현',free:[['나의 인연 성향',1],['앞으로 12년 중 좋은 해가 몇 번인지',1],['서로 끌리는 이유',0],['자주 다투는 이유와 화해법',0],['그 사람의 속마음과 사랑 표현',0],['돈과 생활 습관이 맞는지',0],['결혼 시기와 부부가 된 모습',0]],
  cap:['해마다 점수를 매긴 12년 궁합운','처음 보는 분도 읽히는 쉬운 설명'],end:'두 사람의 때,<br>미리 알고 지켜 가세요',alt:['원앙 한 쌍을 든 금월선녀','두루마리 두 개를 펼친 금월선녀']},
-reunion:{cover:()=>'그 사람과 나,<br>다시 이어질 수 있을까요?',
+reunion:{cover:()=>'그 사람과 나,<br>도대체 언제 다시<br>이어질 수 있을까요?',
  what:'재회운이란?',whatA:'끊어진 인연이<br>다시 이어지는 때',whatB:'똑같이 연락해도<br>누구는 이어지고 누구는 멀어지는 이유,<br><b>마음이 열리는 때가 다르기 때문입니다</b>',
  how:'재회운을 어떻게 볼까요?',three:v=>[v.pair?['1. 두 사람의 궁합 점수',`${v.pair.score}점`,`${v.pair.name} 님과 나의 여덟 글자를 나란히 놓고 봤어요.`]:['1. 나의 배우자 자리',GR_SEAT(v),'태어난 날의 아래 글자예요. 깊은 인연을 봐요.'],v.pair?['2. 두 사람의 배우자 자리',CW_PALACE_SHORT[v.pair.palace]||'','다시 만나면 편할지, 부딪힐지를 봐요.']:['2. 다시 이어지기 좋은 달',GR_NEAR(v,'best_re')||'리포트에서 자세히','앞으로 24개월에서 짚은 달이에요.'],['3. 이어지고 엇갈리는 때',GR_WHEN(v),'앞으로 24개월을 한 달씩 짚었어요.']],
  ask:['헤어졌는데도<br>자꾸 생각이 나요','먼저 연락해도 될지<br>몇 번이나 망설였어요','그 사람도 내 생각을<br>하고 있을까요','다시 만나도<br>또 헤어질까 봐 겁나요'],askEnd:'마음이 모자라서가 아니라<br><b>연락할 때를 몰랐을 수 있어요</b>',
  get:'다가갈지 기다릴지, 나에게 맞는 선택',free:[['나의 인연 성향',1],['앞으로 24개월 중 좋은 달이 몇 번인지',1],['우리가 헤어진 진짜 이유',0],['연락하기 좋은 달과 피할 달',0],['첫 연락은 어떻게 할지',0],['다가갈지, 기다릴지',0],['다시 만나면 오래 갈지',0]],
  cap:['달마다 점수를 매긴 24개월 재회운','처음 보는 분도 읽히는 쉬운 설명'],end:'다시 이어지는 때,<br>서두르지 말고 준비하세요',alt:['다리 위에서 등불을 들고 기다리는 금월선녀','끊어진 붉은 끈을 다시 묶는 금월선녀']},
-lifetime:{cover:n=>`${n} 님의 인생,<br>언제부터 풀릴까요?`,
+lifetime:{cover:n=>`${n} 님의 인생,<br>언제 활짝 풀리고<br>언제 조심해야 할까요?`,
  what:'평생운이란?',whatA:'타고난 나와,<br>10년마다 바뀌는 큰 운',whatB:'똑같이 애써도<br>누구는 일찍 풀리고 누구는 늦는 이유,<br><b>운이 바뀌는 때가 다르기 때문입니다</b>',
  how:'평생운을 어떻게 볼까요?',three:v=>{const k=v.fp.day.stem,el=CW_STEM_EL[k],yr=new Date().getFullYear(),x=v.dw.periods.find(x=>x.startYear>yr);return [['1. 타고난 나',`${'갑을병정무기경신임계'[k]}${el}(${'甲乙丙丁戊己庚辛壬癸'[k]}${CW_EL_HANJA[el]})`,'태어난 날의 위 글자예요. 사주에서 나 자신을 뜻해요.'],['2. 인생의 전환점',x?`${x.ageFrom}세부터 새로운 운`:'리포트에서 자세히','10년마다 바뀌는 큰 운이 다시 바뀌는 나이예요.'],['3. 풀리는 때와 막히는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']]},
  ask:['열심히 사는데<br>늘 제자리인 것 같아요','남들은 다 풀리는데<br>나만 늦은 것 같아요','이직·결혼·이사,<br>언제 해야 할지 모르겠어요','내가 뭘 잘하는 사람인지<br>아직 모르겠어요'],askEnd:'노력이 모자라서가 아니라<br><b>아직 내 때가 안 왔을 수 있어요</b>',
@@ -9048,7 +9070,7 @@ lifetime:{cover:n=>`${n} 님의 인생,<br>언제부터 풀릴까요?`,
  cap:['앞으로 12년을 한눈에 보는 표','처음 보는 분도 읽히는 쉬운 설명'],end:'내 운이 풀리는 때,<br>미리 알고 준비하세요',alt:['별이 가득한 밤 혼천의를 든 금월선녀','큰 책을 펼친 금월선녀']}};
 const GR_IMG=(id,k)=>`assets/gr/${id}-${k}.webp`;
 // 상세 화면 사진 미리 받기: 이름 단계 = 맨 위 3장, 질문 단계 = 나머지를 위에서부터(옛 웹툰 그림은 더 이상 안 받는다)
-const grPre=(id,level,sd)=>[GR_IMG(id,'cover'),...(sd?[]:[`assets/gr/sky-${id}.webp`,GR_IMG(id,'a')]),...(level==='top'||sd?[]:[GR_IMG(id,'b'),`assets/gr/star-${id}.webp`,...['c','roof',id==='intimate'?'f':'band','end'].map(k=>GR_IMG(id,k))])];
+const grPre=(id,level,sd)=>[GR_IMG(id,'cover'),...(sd?[]:[`assets/gr/moon-${id}.webp`,GR_IMG(id,'a')]),...(level==='top'||sd?[]:[GR_IMG(id,'b'),`assets/gr/star-${id}.webp`,...['c','roof',id==='intimate'?'f':'band','end'].map(k=>GR_IMG(id,k))])];
 function grPage(p,i){
  const d=draft(p.id),key=revealKey(p,d),X=GR_TX[p.id];
  app.innerHTML=`<div class="shell flow cw-result gr" data-product="${p.id}"><div class="flow-top cw-top"><a class="icon-btn" href="#/" aria-label="홈으로">${icon('close')}</a><span>${esc(p.name)}</span><span class="icon-btn" aria-hidden="true"></span></div><main id="main"><div class="cw-loading">사주를 펼치는 중…</div></main></div>`;
