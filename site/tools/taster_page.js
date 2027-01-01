@@ -57,7 +57,7 @@ function bindTasterMail(){const f=document.querySelector('#taster-mail-form');if
 const TASTER_TOPICS=[['newyear','年','2027년 운세','2027년 운'],['wealth','財','돈','돈 운'],['romance','緣','연애','연애운'],['intimate','合','궁합','궁합운'],['reunion','再','재회','재회운'],['lifetime','命','평생운','평생운']];
 const tasterTopic=id=>TASTER_TOPICS.find(t=>t[0]===id);
 function tasterAskPage(){
- app.innerHTML=`<div class="shell flow quick-info taster-quick taster-ask" style="--accent:${pById('lifetime').color}"><div class="qi-bg" aria-hidden="true"></div>
+ app.innerHTML=`<div class="shell flow quick-info taster-quick taster-ask" style="--accent:${pById('lifetime').color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/calm.webp" alt=""></div>
 <header class="qi-top"><a class="qi-back" href="#/" aria-label="홈으로">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>어떤 게 궁금해서<br>오셨나요?</h1><p>하나만 골라 주세요.<br>그 운부터 자세히 봐 드려요.<br>무료입니다.</p></div><nav class="ta-grid" aria-label="궁금한 운 고르기">${TASTER_TOPICS.map(([id,h,n])=>`<a href="#/taster/${id}" data-taster-topic="${id}"><i aria-hidden="true">${h}</i><b>${esc(n)}</b></a>`).join('')}</nav></main></div>`;
  document.querySelectorAll('[data-taster-topic]').forEach(a=>a.addEventListener('click',()=>{window.uTrack&&uTrack('taster_topic',{product:a.dataset.tasterTopic})}));
@@ -85,6 +85,7 @@ function tasterFocusHtml(r,id){
  <p class="tf-count">${span} 가운데<br>좋은 ${U}${J} ${cnt('good')}.<br>조심할 ${U}${J} ${cnt('bad')}.</p>
  <div class="tf-more"><h3>여기까지만 보면 안 돼요</h3><p>${esc(tst.fill(mk&&id!=='lifetime'?mk.hook:a.hook,vals))}</p><ul>${(SALES[id]?.locks||[]).map(x=>`<li>${icon('lock')}<span>${esc(x)}</span></li>`).join('')}</ul><a class="taster-pick-cta" href="#${tasterGo(id)}" data-taster-product="${id}">내 ${esc(p.short)}에서 이어 보기 →</a><small>방금 넣은 생일 그대로, 다시 입력 없이</small></div></section><h2 class="tf-rest">${n} 님의 나머지 운도<br>모두 봐 드릴게요</h2>`;
 }
+function grHero(t,h){return h.replace(/<img src="[^"]+"/,`<img src="${GR_IMG(t,'cover')}"`)}
 function tasterPage(topic=tasterState.topic){
  if(!tasterTopic(topic)){tasterState.topic='';document.title='금월선녀 무료 사주 분석 · '+BRAND.name;return tasterAskPage()}
  tasterState.topic=topic;const T=tasterTopic(topic);
@@ -94,7 +95,7 @@ function tasterPage(topic=tasterState.topic){
  if(!r){
   if(!tasterState.person.name&&!tasterState.person.birth){const me=savedMe();if(me)tasterState.person={...me}}
   const lp=pById('lifetime');
-  app.innerHTML=`<div class="shell flow quick-info taster-quick" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"><img src="assets/cw/lifetime-05.webp" alt="" decoding="async"></div>
+  app.innerHTML=`<div class="shell flow quick-info taster-quick" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/room.webp" alt=""></div>
 <header class="qi-top"><a class="qi-back" href="#/taster" aria-label="다른 운 고르기">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>${esc(T[3])}부터 먼저<br>자세히 봐 드릴게요</h1><p>생년월일과 태어난 시간을 넣어 주세요.<br>나머지 운까지 모두 무료입니다.</p></div><form id="taster-form" novalidate autocomplete="off">${quickFields('taster',tasterState.person)}</form><p class="qi-err" data-qi-err hidden aria-live="polite"></p></main>
 <div class="qi-bottom"><button class="qi-next" id="taster-submit" type="button" disabled>무료로 내 운 보기</button></div></div>`;
@@ -107,7 +108,7 @@ function tasterPage(topic=tasterState.topic){
    try{const {eng,tst,data,texts}=await revealLoad();const date=validateBirthDate(v);const fp=eng.chartFromPerson(data,v,v.calendar==='lunar'?date.solarDate:v.birth);rememberMe(v);tasterState={topic,fp,person:v,solar:v.calendar==='lunar'?date.solarDate:v.birth,result:tst.reading(fp,v,texts)};try{const rr=tasterState.result;localStorage.setItem('unmyeong.tasterPicks',JSON.stringify({good:rr.good.map(a=>a.product),bad:rr.bad.map(a=>a.product),at:Date.now()}))}catch{}window.uTrack&&uTrack('taster_result',{});tasterPage();window.scrollTo({top:0,behavior:'instant'})}
    catch(err){console.error(err);btn.disabled=false;btn.textContent='무료로 내 운 보기';toast('계산하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}};
   return}
- layout('금월선녀 무료 사주 분석',`<div class="page-pad taster-result">${revealSpeech(pById('lifetime'),`${r.name} 님이 궁금해하신\n${T[3]}부터 먼저 알려드릴게요\n지금부터 집중해주세요!`)}${tasterFocusHtml(r,topic)}${tasterChart(r)}<h2 class="taster-head good"><img class="taster-sd" src="assets/cw/res/lt-sd1.webp" alt="" aria-hidden="true">좋은 운 TOP 3</h2>${r.good.map((a,i)=>tasterItem(a,'good',i)).join('')}<h2 class="taster-head bad"><img class="taster-sd" src="assets/cw/res/lt-sd4.webp" alt="" aria-hidden="true">조심할 운 TOP 3</h2>${r.bad.map((a,i)=>tasterItem(a,'bad',i)).join('')}${tasterPickHtml(r)}<button type="button" class="taster-redo" id="taster-redo">입력한 정보 고쳐서 다시 보기</button></div>`);
+ layout('금월선녀 무료 사주 분석',`<div class="page-pad taster-result">${grHero(topic,revealSpeech(pById('lifetime'),`${r.name} 님이 궁금해하신\n${T[3]}부터 먼저 알려드릴게요\n지금부터 집중해주세요!`))}${tasterFocusHtml(r,topic)}${tasterChart(r)}<h2 class="taster-head good"><img class="taster-sd" src="assets/cw/res/lt-sd1.webp" alt="" aria-hidden="true">좋은 운 TOP 3</h2>${r.good.map((a,i)=>tasterItem(a,'good',i)).join('')}<h2 class="taster-head bad"><img class="taster-sd" src="assets/cw/res/lt-sd4.webp" alt="" aria-hidden="true">조심할 운 TOP 3</h2>${r.bad.map((a,i)=>tasterItem(a,'bad',i)).join('')}${tasterPickHtml(r)}<button type="button" class="taster-redo" id="taster-redo">입력한 정보 고쳐서 다시 보기</button></div>`);
  // 잘못 넣었을 수 있으니, 넣었던 정보를 그대로 채운 입력 화면으로 돌아간다.
  bindTasterMail();
  {const sb=document.querySelector('#taster-share-btn');if(sb)sb.onclick=()=>tasterShareCard(tasterState.result)}

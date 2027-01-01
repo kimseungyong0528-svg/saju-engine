@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><style>/* 2026-12-24 사장님 폰(안드로이드·스레드 앱): 앱이 아래 칸을 따로 비워 두는데도 '홈 막대 칸'(약 45px)을 또 알려 줘서 버튼 밑 여백이 두 번 생김 → 안드로이드는 최대 16px만 */:root{--sab:env(safe-area-inset-bottom,0px);--sabf:env(safe-area-inset-bottom,0px)}html.sab-and{--sab:min(env(safe-area-inset-bottom,0px),16px)}</style><script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('sab-and')</script><meta charset="UTF-8"><script>/* 2026-12-24 첫 화면 그림을 문서보다 먼저 받기 시작(주소 = 상품 첫 화면일 때) */(function(){var P=/*CW_HEAD*/{"wealth":["cwv/wealth-cover-bg.webp?v=4362b8e0","cwv/wealth-cover-title.webp?v=be8c2bed"],"romance":["cwv/romance-cover-bg.webp?v=efb39be5","cwv/romance-cover-title.webp?v=c4c506a9"],"reunion":["cwv/reunion-cover-bg.webp?v=98483fad","cwv/reunion-cover-title.webp?v=cb36fb05"],"intimate":["cwv/intimate-cover-bg.webp?v=58b709d9","cwv/intimate-cover-title.webp?v=66a07447"],"newyear":["cwv/newyear-cover-bg.webp?v=b3fa1682","cwv/newyear-cover-title.webp?v=9265d91e"],"lifetime":["cwv/lifetime-cover-bg.webp?v=6b53842e","cwv/lifetime-cover-title.webp?v=9824d622"]}/*CW_HEAD_END*/;var m=/^#\/f\/([a-z]+)(\/intro)?\/?$/.exec(location.hash);var u=m&&P[m[1]];if(!u)return;u.forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=x;l.setAttribute("fetchpriority","high");document.head.appendChild(l)})})()</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-X371D3S5X7"></script><script>
+<html lang="ko"><head><style>/* 2026-12-24 사장님 폰(안드로이드·스레드 앱): 앱이 아래 칸을 따로 비워 두는데도 '홈 막대 칸'(약 45px)을 또 알려 줘서 버튼 밑 여백이 두 번 생김 → 안드로이드는 최대 16px만 */:root{--sab:env(safe-area-inset-bottom,0px);--sabf:env(safe-area-inset-bottom,0px)}html.sab-and{--sab:min(env(safe-area-inset-bottom,0px),16px)}</style><script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('sab-and')</script><meta charset="UTF-8"><script>/* 2026-12-24 첫 화면 그림을 문서보다 먼저 받기 시작(주소 = 상품 첫 화면일 때) */(function(){var P=/*CW_HEAD*/{"newyear": ["assets/gr/newyear-cover.webp"], "wealth": ["assets/gr/wealth-cover.webp"], "romance": ["assets/gr/romance-cover.webp"], "intimate": ["assets/gr/intimate-cover.webp"], "reunion": ["assets/gr/reunion-cover.webp"], "lifetime": ["assets/gr/lifetime-cover.webp"]}/*CW_HEAD_END*/;var m=/^#\/f\/([a-z]+)(\/intro)?\/?$/.exec(location.hash);var u=m&&P[m[1]];if(!u)return;u.forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=x;l.setAttribute("fetchpriority","high");document.head.appendChild(l)})})()</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-X371D3S5X7"></script><script>
 /* 방문 통계 (2026-11-05): 화면 이동과 버튼 누름만 보낸다. 이름·생년월일·이메일·사주 글은 보내지 않는다(개인정보 처리방침 6항). Clarity 화면 기록은 글자를 모두 가린다(엄격 모드). */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('js',new Date());gtag('config','G-X371D3S5X7',{send_page_view:false});
@@ -2239,7 +2239,313 @@ html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body 
 .cw-slot .cw-fade{position:absolute;left:0;right:0;bottom:-1px;pointer-events:none}
 </style>
 
-</head><body><a class="skip" href="#main">본문으로 이동</a><div id="app"></div><div id="overlay"></div><div id="toast" role="status" aria-live="polite"></div><script type="module">
+<style id="gr">/* 실사 상세 페이지 (사장님 2027-01-01): 릴스 금월선녀 사진 + 먹색·금색·한지색 */
+.gr{--ink:#17100d;--gold:#e9c274;--paper:#f5ecda;--red:#a3182a;background:var(--ink);color:#f6efe2}
+.gr main{background:var(--ink)}
+.gr :is(h1,h2,h3,p,li,td,small,strong,b,summary){word-break:keep-all;text-wrap:balance}
+.gr h2{margin:0;font:700 min(31px,7.4vw)/1.42 'Gowun Batang',serif;letter-spacing:-.02em;text-align:center}
+.gr h2 em{font-style:normal;color:var(--gold)}
+.gr .gr-pic{position:relative;overflow:hidden;line-height:0}
+.gr .gr-pic img{display:block;width:100%;height:auto}
+.gr .gr-pic>:not(img){line-height:1.5}
+.gr-sub{margin:14px 0 0;text-align:center;font-size:17px;line-height:1.65;color:#dccfb8}
+/* 표지 */
+/* 사진은 화면 폭을 꽉 채운다(양옆 흐림 없음). 제목이 겹치는 아래쪽만 어둡게 */
+.gr,.gr-cbg,.gr-svy{--ih:min(164vw,735px);--m:.05}[data-product=newyear],[data-p=newyear]{--m:.10;--hx:134px;--ih:min(137.8vw,617px)}[data-product=wealth],[data-p=wealth]{--m:.05;--hx:134px;--ih:min(141vw,632px)}[data-product=reunion],[data-p=reunion]{--m:.15}[data-product=lifetime],[data-p=lifetime]{--m:.165}
+.gr .gr-hero{--h:clamp(480px,calc(100svh - 56px),calc(var(--ih) + var(--hx,90px)));height:var(--h)}.gr .gr-hero>img{position:absolute;left:0;width:100%;height:var(--ih);object-fit:cover;top:clamp(calc(var(--ih)*var(--m)*-1),calc(var(--h) - 130px - var(--ih)),0px)}
+.gr .gr-hero:after{content:'';position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,#17100d00,#17100dc4 100px,#17100d 164px)}
+.gr-cv{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center;padding:0 20px}
+.gr-cv small{display:block;font:700 23px/1.3 'Gowun Batang',serif;color:#fff3da;text-shadow:0 2px 10px #000}
+.gr-cv h1{margin:2px 0 8px;font:400 min(98px,23vw)/1.05 'Cover Brush','Gowun Batang',serif;letter-spacing:-.02em;color:#f4d38a;filter:drop-shadow(0 3px 10px #000b)}
+.gr-cv p{margin:0;font:700 min(22px,5.3vw)/1.5 'Gowun Batang',serif;color:#fff}
+/* 한지 칸 */
+.gr-paper{padding:62px 22px;background:var(--paper);color:#2a1c12}
+.gr-paper h2{color:#2a1c12}.gr-paper h2 em{color:var(--red)}
+.gr-what{padding-bottom:50px}.gr-what h2{font-size:min(40px,9.4vw)}
+.gr-q{margin:14px 0 0;text-align:center;font:700 min(24px,5.7vw)/1.5 'Gowun Batang',serif;color:var(--red)}
+.gr-coins:after{content:'';position:absolute;inset:0;background:#17100d80}
+.gr .gr-coins{height:300px}.gr .gr-coins img{height:100%;object-fit:cover;object-position:50% 100%}
+.gr-coins p{position:absolute;inset:0;z-index:2;margin:0;display:flex;flex-direction:column;justify-content:center;text-align:center;font:700 min(23px,5.5vw)/1.6 'Gowun Batang',serif;color:#fff;text-shadow:0 2px 10px #000}
+.gr-coins br{display:none}.gr-coins p{display:block;padding-top:78px}.gr-coins br{display:inline}
+.gr-coins b{color:var(--gold)}
+/* 어두운 칸 */
+.gr-dark{padding:64px 20px;background:var(--ink)}
+.gr-how{padding-bottom:52px}
+.gr-how .gr-pic{margin:20px -20px -4px}
+.gr-card{position:relative;z-index:2;padding:26px 20px;border-radius:6px;background:var(--paper);color:#2a1c12;box-shadow:0 10px 34px #000a;outline:1px solid #b08d4f;outline-offset:-8px}
+.gr-three h3{margin:0 0 6px;text-align:center;font:700 22px/1.4 'Gowun Batang',serif;color:#2a1c12}
+.gr-three>div{padding:18px 6px;border-top:1px solid #cbb48a;text-align:center}
+.gr-three b{display:block;font-size:16px;color:#7b5b2c}
+.gr-three strong{display:block;margin:5px 0;font:700 min(25px,6vw)/1.35 'Gowun Batang',serif;color:var(--red)}
+.gr-three p{margin:0;font-size:16px;line-height:1.6;color:#4a3a2a}
+/* 고민 */
+.gr .gr-pic h2{position:relative;z-index:2;margin:-46px 0 0;padding:46px 16px 20px;background:linear-gradient(180deg,#17100d00,#17100d 46px);color:#fff}
+.gr-ask-l{padding:14px 20px 0;display:grid;gap:12px}
+.gr-ask-l p{margin:0;padding:17px 14px;text-align:center;font-size:18px;line-height:1.55;color:#f6efe2;background:#2a1e18;border-radius:6px}
+.gr-ask-e{margin:0;padding:38px 20px 62px;text-align:center;font:700 min(23px,5.6vw)/1.6 'Gowun Batang',serif;color:#fff}.gr-ask-e b{color:var(--gold)}
+/* 위기 */
+.gr-risk ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.gr-risk li{display:flex;gap:12px;align-items:center;padding:17px 15px;background:#fffaf0;border:1px solid #d9c39a;border-radius:6px;font-size:17px;line-height:1.55}
+.gr-risk li span{text-wrap:pretty}
+.gr-risk i{flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font:700 16px/1 Pretendard,sans-serif}
+.gr-risk .locked{background:#2a1c12;border-color:#2a1c12;color:#f3dcae;font-weight:700}.gr-risk .locked i{background:transparent;color:var(--gold)}
+.gr-risk .locked svg{width:22px;height:22px}
+/* 값 */
+.gr-offer{text-align:center;background:#2b1013}
+.gr-eye{margin:0;font:700 19px/1.5 'Gowun Batang',serif;color:#fff3da}
+.gr h2.gr-brush{font:400 min(80px,19vw)/1.15 'Cover Brush','Gowun Batang',serif;color:var(--gold)}
+.gr-get{list-style:none;margin:18px 0 26px;padding:0;text-align:left;display:grid;gap:0}
+.gr-get li{padding:14px 4px 14px 32px;position:relative;border-bottom:1px solid #ffffff24;font-size:18px;line-height:1.5;color:#fff}
+.gr-get li:before{content:'';position:absolute;left:5px;top:20px;width:15px;height:8px;border:solid var(--gold);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.gr-price{padding:20px;border-radius:6px;background:var(--paper);color:#2a1c12}
+.gr-price div{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:17px}
+.gr-price s{color:#64533f}.gr-price em{font-style:normal;font-weight:800;color:var(--red)}
+.gr-price .fin{margin-top:8px;padding-top:14px;border-top:1px solid #cbb48a;font-weight:800}.gr-price strong{font-size:32px;color:var(--red);letter-spacing:-.02em}
+.gr-small{margin:16px 0 0;font-size:16px;line-height:1.6;color:#dccfb8}
+/* 무료와 비교 */
+.gr-cmp table{width:100%;margin-top:26px;border-collapse:collapse;font-size:17px}
+.gr-cmp th{padding:10px 4px;font-size:16px;font-weight:800;color:#5b4327}.gr-cmp th:last-child{background:var(--red);color:#fff;border-radius:6px 6px 0 0}
+.gr-cmp td{padding:15px 4px;border-top:1px solid #d9c39a;line-height:1.45}.gr-cmp td:not(:first-child){width:62px;text-align:center;font-weight:800;font-size:19px}
+.gr-cmp td.o{color:var(--red)}.gr-cmp td.x{color:#6b5b48}.gr-cmp td:last-child{background:#a3182a14}
+/* 진짜 리포트 */
+.gr-real figure{margin:26px 0 0}.gr-real img{display:block;width:100%;border-radius:4px;box-shadow:0 12px 34px #000c}
+.gr-real figcaption{margin-top:12px;text-align:center;font-size:17px;color:#f3dcae}
+.gr-doubt{padding-bottom:56px}.gr-doubt .gr-card{margin:0 20px}.gr-doubt .gr-card p{margin:0;padding:12px 6px;text-align:center;font-size:18px;line-height:1.65}.gr-doubt .gr-card p+p{border-top:1px solid #cbb48a;margin-top:6px;padding-top:18px}.gr-doubt b{color:var(--red)}
+/* 목차 */
+.gr-toc{padding:0 20px 64px}.gr-toc .gr-pic{margin:0 -20px}
+.gr-scr{position:absolute;left:19%;right:19%;top:56%;height:35%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a1c12;text-align:center}
+.gr-scr b{font:400 min(58px,13.6vw)/1.1 'Cover Brush','Gowun Batang',serif}.gr-scr span{margin-top:4px;font:700 19px/1.4 'Gowun Batang',serif;color:var(--red)}
+.gr-toc ol{list-style:none;margin:0;padding:0}.gr-toc ol>li{display:flex;gap:14px;padding:13px 4px;border-top:1px solid #d9c39a}.gr-toc ol>li:first-child{border:0}
+.gr-toc li i{flex:0 0 26px;text-align:center;font:700 20px/1.35 'Gowun Batang',serif;color:var(--red)}.gr-toc li b{display:block;font-size:17.5px;line-height:1.45}.gr-toc li small{display:block;margin-top:2px;font-size:15px;line-height:1.5;color:#6a5640}
+/* 질문 */
+.gr-faq h2{margin-bottom:22px}.gr-faq details{border-top:1px solid #cbb48a}.gr-faq details:last-child{border-bottom:1px solid #cbb48a}
+.gr-faq summary{padding:18px 30px 18px 2px;font-size:18px;font-weight:700;line-height:1.45;cursor:pointer;list-style:none;position:relative}.gr-faq summary::-webkit-details-marker{display:none}
+.gr-faq summary:after{content:'';position:absolute;right:8px;top:24px;width:9px;height:9px;border:solid #7b5b2c;border-width:0 2px 2px 0;transform:rotate(45deg)}.gr-faq [open] summary:after{transform:rotate(225deg);top:28px}
+.gr-faq details p{margin:0;padding:0 2px 20px;font-size:17px;line-height:1.7;color:#4a3a2a;text-wrap:pretty}
+.gr-faq summary:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.gr .gr-bar{background:#17100d;box-shadow:0 -6px 20px #000a}.gr .gr-bar p{color:#f3dcae}.gr .gr-bar button{background:#eabf66;color:#2a1206;font-weight:800;font-size:19px;border-radius:8px}
+/* 무료 첫 화면·생일 넣는 화면·결과 맨 위 (실사) */
+.shell.taster-quick{background:#17100d}
+.shell.taster-quick .qi-bg{background:#17100d!important}.shell.taster-quick .qi-bg:after{background:none!important}
+.shell.taster-quick .qi-main{position:relative;z-index:2}
+.shell.taster-quick .gr-face{position:absolute;left:0;right:0;top:0;z-index:0;overflow:hidden}
+.shell.taster-quick .gr-face img{display:block;width:100%;height:auto}
+.shell.taster-quick:not(.taster-ask) .gr-face,.shell.gr-info .gr-face{height:66px;border-bottom:2px solid #a8803e}.shell.taster-quick:not(.taster-ask) .gr-face img,.shell.gr-info .gr-face img{height:100%!important;object-fit:cover;object-position:50% 40%}
+.shell.taster-ask .gr-face{left:50%;right:auto;top:52px;width:148px;height:148px;margin-left:-74px;border-radius:50%;border:2px solid #d9ab58}
+.shell.taster-ask .gr-face img{position:absolute;left:-29px;top:-6px;width:206px;height:auto;max-width:none}
+.shell.taster-ask .gr-face:after{display:none}
+.shell.taster-ask .qi-main{justify-content:flex-start;padding-top:208px;padding-bottom:20px}
+.shell.taster-ask .ta-grid{margin-top:14px}
+.shell.taster-ask .ta-grid a{min-height:74px;height:74px;padding-top:6px;padding-bottom:6px;background:#2a1a14;border-color:#c79a4b}
+.shell.taster-ask .ta-grid i{color:#f0cb82}
+.taster-result .rv-portrait-bg img{object-position:50% 0!important}
+.taster-result .taster-sd{display:none!important}
+/* 결제 화면 맨 위 띠 */
+.gr-banner{position:relative;height:150px;overflow:hidden;border-radius:10px;background:#17100d}
+.gr-banner img{position:absolute;right:0;top:0;width:56%;height:100%;object-fit:cover;border-left:2px solid #d9ab58}
+.gr-banner p{position:absolute;left:0;width:44%;text-align:center;top:50%;transform:translateY(-50%);z-index:2;margin:0;font:400 min(38px,8.8vw)/1 'Cover Brush','Gowun Batang',serif;color:#e9c274}
+/* 큰 휴대폰(430 넘는 폭)에서 양옆 틈 없애기 */
+.shell.cw-result.gr>main{max-width:none!important;width:100%!important}
+.shell.cw-result.gr>.cw-bar-fixed.gr-bar{max-width:448px!important;width:min(100%,448px)!important}
+/* 목차: 장마다 리포트에 있는 풀이 제목을 모두 적는다 */
+.gr-toc ul{list-style:none;margin:5px 0 0;padding:0}.gr-toc ul li{position:relative;padding:2px 0 2px 13px;font-size:16px;line-height:1.5;color:#54412d}.gr-toc ul li:before{content:'';position:absolute;left:1px;top:12px;width:5px;height:5px;border-radius:50%;background:#b08d4f}
+/* 상대 정보 넣는 화면 */
+.quick-info:not(.gr-info):not(.taster-quick)>.gr-face{display:none}
+.shell.gr-info{background:#17100d}.shell.gr-info .qi-bg{display:none}.shell.gr-info .qi-main{position:relative;z-index:2}
+.shell.gr-info .gr-face{position:absolute;left:0;right:0;top:0;z-index:0;overflow:hidden}.shell.gr-info .gr-face img{display:block;width:100%;height:auto}
+/* 상품 표지 */
+.gr-cbg{background:#17100d!important;overflow:hidden}.gr-cbg>img{position:absolute;z-index:1;--ch:max(var(--ih),calc(100svh - 232px));left:0;width:100%;height:var(--ch);object-fit:cover;top:clamp(calc(var(--ih)*var(--m)*-1),calc(100svh - 236px - var(--ch)),0px)}
+.gr-cbg:after{content:'';position:absolute;z-index:2;left:0;right:0;bottom:0;height:400px;background:linear-gradient(180deg,#17100d00,#17100dc4 100px,#17100d 158px)}
+.gr-ct{text-align:center;padding:0 16px;bottom:calc(max(20px,var(--sabf)) + 96px)!important}
+.gr-ct p{margin:0;font:700 min(20px,4.75vw)/1.5 'Gowun Batang',serif;color:#fff;word-break:keep-all;text-shadow:0 2px 8px #000}
+.gr-ct b{display:block;margin:2px 0 8px;font:400 min(100px,23.4vw)/1.05 'Cover Brush','Gowun Batang',serif;letter-spacing:-.02em;color:#f4d38a;filter:drop-shadow(0 3px 10px #000b)}
+.scene-flow.is-cover:has(.cw-cover-video.gr-cbg[data-p]) .next-btn{background:#eabf66!important;color:#2a1206!important;border-color:#f3dcae!important;box-shadow:none!important}
+@media (max-height:700px){.gr-ct{bottom:calc(max(20px,var(--sabf)) + 74px)!important}.gr-ct b{font-size:min(84px,20vw)}}
+/* 인사·이름·질문 화면 */
+.survey-page.gr-svy{background:#17100d}.gr-svy .sv-bg>img{position:absolute;z-index:1;left:0;top:calc(var(--ih)*-.05);transform:none;width:100%;height:var(--ih);object-fit:cover}
+.gr-svy .sv-bg .sv-shade{background:linear-gradient(180deg,#17100d00 34%,#17100dc4 50%,#17100d 64%)}
+.gr-svy .qi-next{background:#eabf66!important;color:#2a1206!important}
+/* 무료 결과의 작은 얼굴, 홈 배너 사진 */
+.taster-result .taster-sd{border-radius:50%;object-fit:cover!important}
+.shell:not(.flow) .taster-banner.palace-banner::before{background:url(assets/gr/band-free.webp) center/cover no-repeat!important}
+.shell:not(.flow) .gift-banner.palace-banner::before{background:url(assets/gr/band-gift.webp) center/cover no-repeat!important}
+@media (max-height:700px){.shell.taster-quick:not(.taster-ask) .gr-face,.shell.gr-info .gr-face{height:46px}.shell.taster-quick:not(.taster-ask) .qi-main :is(h1,h2){margin-top:0!important;font-size:25px!important}.shell.taster-ask .gr-face{top:34px;width:92px;height:92px;margin-left:-46px}.shell.taster-ask .gr-face img{left:-18px;top:-4px;width:128px}.shell.taster-ask .qi-main{padding-top:132px}.shell.taster-ask .ta-grid{margin-top:8px}.shell.taster-ask .ta-grid a{min-height:60px;height:60px}}
+
+/* 사주별관식 상세: 밤하늘 남색 + 금빛 달 (상품마다 --n* 색만 바꾸면 됨) */
+.gi{--gold:#ecc987;--n0:#070915;--nt:#07091500;--sky:#0a0d1e;--bl:#a9c2f2;--t1:#1b2a63;--t2:#5f83cf;--glow:#9db7ff;--h1:#e6efff;--h2:#8fb0ee;--p1:#101f45;--c1:#0d1c40;--c2:#2d5486;--of:#26357a;background:var(--n0)}
+.gi[data-product=newyear]{--n0:#150506;--nt:#15050600;--sky:#1c0709;--bl:#ffb9a0;--t1:#8a1220;--t2:#e4603a;--glow:#ff9d7a;--h1:#fff0e4;--h2:#ff9f78;--p1:#4b0f16;--c1:#430c13;--c2:#8c2c25;--of:#7a1a1d}
+.gi[data-product=wealth]{--n0:#0c0803;--nt:#0c080300;--sky:#130d05;--bl:#f0cf8a;--t1:#6d4307;--t2:#d8982a;--glow:#ffcf70;--h1:#fff5d8;--h2:#f0b94a;--p1:#3b2608;--c1:#352206;--c2:#7d5516;--of:#664108}
+.gi[data-product=romance]{--n0:#13050f;--nt:#13050f00;--sky:#1a0815;--bl:#ffb6d3;--t1:#841b51;--t2:#e5779f;--glow:#ff9cc6;--h1:#fff0f6;--h2:#ff9dc3;--p1:#4a1235;--c1:#430f2f;--c2:#8f3b66;--of:#7a1f55}
+.gi[data-product=reunion]{--n0:#040e10;--nt:#040e1000;--sky:#071418;--bl:#a5dcdc;--t1:#0f3f48;--t2:#4aa2a7;--glow:#8fdede;--h1:#ebffff;--h2:#86cfd0;--p1:#0f343b;--c1:#0c2d34;--c2:#2d6a70;--of:#17525a}
+.gi[data-product=lifetime]{--n0:#0b0717;--nt:#0b071700;--sky:#100a20;--bl:#c9b8ff;--t1:#34206f;--t2:#8f71da;--glow:#b7a0ff;--h1:#f5f0ff;--h2:#b39bf5;--p1:#27184f;--c1:#221446;--c2:#54408f;--of:#41298a}
+.gi main{background:var(--n0)}
+.gi section{position:relative;overflow:hidden}
+.gi h2,.gi h3{margin:0;font-family:'Song Myung','Gowun Batang',serif;font-weight:400;letter-spacing:-.02em;text-align:center}
+.gi p{word-break:keep-all}
+.gi .gr-hero:after{background:linear-gradient(180deg,var(--nt),color-mix(in srgb,var(--n0) 78%,transparent) 100px,var(--n0) 164px)}
+.gi-def{background:#f6efde url(assets/gr/hanji.webp) center top/512px;color:#16204a;text-align:center;padding-top:74px}
+.gi-def h2{font:400 min(76px,18vw)/1.15 'Cover Brush',serif;color:var(--t1)}
+.gi-dq{margin:14px 0 0;font:700 min(25px,6vw)/1.5 'Gowun Batang',serif;color:#141a30}
+.gi-sky{position:relative;margin-top:26px;aspect-ratio:860/1090;background:var(--moon,url(assets/gr/sky-intimate.webp)) center top/100% auto;display:flex;align-items:flex-end;justify-content:center}
+.gi-sky .gi-moon{display:none}
+.gi-sky p{margin:0;padding:0 12px min(34px,8vw);font:700 min(28px,6.8vw)/1.55 'Gowun Batang',serif;color:#fff}
+.gi-q{background:#000;padding-top:58px}
+.gi-ql{margin:0;text-align:center;font:400 min(28px,6.7vw)/1.95 'Gowun Batang',serif;color:#f1f1f4}
+.gi-qi{display:block;width:100%;margin-top:4px;-webkit-mask:linear-gradient(#000 62%,#0000 96%);mask:linear-gradient(#000 62%,#0000 96%)}
+.gi-qe{position:relative;margin-top:-34%;padding:0 16px 56px;text-align:center}
+.gi-qe p{margin:0 0 8px;font-size:min(25px,6vw);font-weight:600;color:#fff;text-shadow:0 2px 8px #000}
+.gi-qe b{display:inline-block;padding:7px 14px;background:#f0d49b;color:#1b1206;font-size:min(29px,7vw);font-weight:800;letter-spacing:-.03em}
+.gi-c{position:absolute;width:42px;height:42px;border:2px solid #c69a55;pointer-events:none;z-index:3}
+.gi-c:after{content:'';position:absolute;width:20px;height:20px;border:2px solid #c69a55}
+.gi-c.a{left:14px;top:14px;border-width:2px 0 0 2px}.gi-c.a:after{left:5px;top:5px;border-width:2px 0 0 2px}
+.gi-c.b{right:14px;top:14px;border-width:2px 2px 0 0}.gi-c.b:after{right:5px;top:5px;border-width:2px 2px 0 0}
+.gi-c.c{left:14px;bottom:14px;border-width:0 0 2px 2px}.gi-c.c:after{left:5px;bottom:5px;border-width:0 0 2px 2px}
+.gi-c.d{right:14px;bottom:14px;border-width:0 2px 2px 0}.gi-c.d:after{right:5px;bottom:5px;border-width:0 2px 2px 0}
+.gi .gi-how{padding:62px 0 0;background:#2c160c;clip-path:polygon(0 0,100% 0,100% calc(100% - 46px),50% 100%,0 calc(100% - 46px));margin-bottom:-46px;z-index:2;text-align:center;color:#f3e7d4}
+.gi-how h2{font:600 min(27px,6.5vw)/1.5 Pretendard,sans-serif;color:#fbeede}
+.gi-how h2 em{display:block;margin-bottom:4px;font:400 min(66px,15.6vw)/1.2 'Cover Brush',serif;color:#f2c873}
+.gi-knot{display:block;width:1px;height:78px;margin:20px auto;background:#e9c274;position:relative}
+.gi-knot:after{content:'';position:absolute;left:-5px;top:33px;width:9px;height:9px;border:1px solid #e9c274;background:#2b150c;transform:rotate(45deg)}
+.gi-how p{margin:0 20px 16px;font-size:min(20px,4.9vw);line-height:1.7}.gi-how p b{color:#fff}
+.gi-how .gi-c.c,.gi-how .gi-c.d{bottom:62px}
+.gi-hi{display:block;width:100%;margin-top:8px}
+.gi-paper{padding:86px 18px 54px;background:#e6dcc6}
+.gi-hanji{position:relative;padding:40px 24px 34px;background:#f6efde url(assets/gr/hanji.webp) center top/512px;box-shadow:7px 8px 0 #8b8378,0 16px 34px #0004;color:#2a1c12}
+.gi-hanji:before{content:'';position:absolute;inset:13px;border:1px solid #9c6b45}
+.gi-hanji .gi-c{border-color:#7d4623;background:none;width:26px;height:26px}.gi-hanji .gi-c:after{border-color:#7d4623;width:11px;height:11px}
+.gi-hanji .a{left:8px;top:8px}.gi-hanji .b{right:8px;top:8px}.gi-hanji .c{left:8px;bottom:8px}.gi-hanji .d{right:8px;bottom:8px}
+.gi-hanji h3{position:relative;margin-bottom:8px;font-size:min(27px,6.5vw);line-height:1.4;color:#4c1f0f}
+.gi-hanji>div{position:relative;padding:20px 2px;border-top:1px solid #9c6b45}
+.gi-hanji b{display:block;font:400 min(24px,5.8vw)/1.4 'Song Myung',serif;color:#4c1f0f}
+.gi-hanji strong{display:block;margin:4px 0;font:700 min(26px,6.2vw)/1.4 'Gowun Batang',serif;color:#a3182a}
+.gi-hanji p{margin:0;font-size:17px;line-height:1.65;color:#3d3027}
+.gi-night{padding:58px 0 0;text-align:center;background:var(--star,url(assets/gr/star-intimate.webp)) center top/100% auto repeat-y var(--sky);color:#eef1ff}
+.gi-cres{display:block;width:34px;height:34px;margin:0 auto 16px;border-radius:50%;box-shadow:inset 9px -4px 0 0 #fff3d2;transform:rotate(-12deg);}
+.gi-night h2{font-size:min(36px,8.6vw);line-height:1.4;color:#fff}
+.gi-s{margin:18px 20px 0;font-size:min(18px,4.5vw);line-height:1.7;color:#e4e8f5}
+.gi-b{margin:16px 20px 0;font-size:min(25px,6vw);font-weight:800;color:var(--bl)}
+.gi-star{display:block;width:1px;height:110px;margin:30px auto 24px;background:#fff;position:relative}
+.gi-star:after{content:'';position:absolute;left:-9px;bottom:-9px;width:19px;height:19px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.gi-arc{position:relative;margin:0 -3%;padding:78px calc(3% + 20px) 54px;background:var(--n0);border-top:2px solid #e9c274;border-radius:50% 50% 0 0/100px 100px 0 0}
+.gi-arc>*{position:relative}
+.gi-arc h3{font-size:min(35px,8.3vw);line-height:1.42;color:#fff}
+.gi-arc p{margin:38px 0 0;font-size:min(20px,4.9vw);line-height:1.75;color:#f1f2f8}
+.gi-arc p+p{color:#dfe2ec;margin-top:30px}.gi-arc p+p+p{color:#cdd1de}
+.gi-dots{display:block;width:6px;height:6px;margin:38px auto 40px;border-radius:50%;background:#fff;box-shadow:0 20px #fff,0 40px #fff}
+.gi-m0{margin:0;font:700 min(22px,5.3vw)/1.5 'Gowun Batang',serif}
+.gi-laurel{position:relative;width:min(300px,72vw);margin:16px auto 10px;padding:6px 0}
+.gi-laurel p{margin:0;font-size:min(29px,7vw);line-height:1.4;color:#fff}.gi-laurel b{color:var(--gold)}
+.gi-laurel:before,.gi-laurel:after{content:'';position:absolute;top:0;width:40px;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 96' fill='%23e3bd77'%3E%3Cpath d='M30 92C10 78 4 50 16 8l2 1C8 50 14 76 32 90z'/%3E%3Cellipse cx='10' cy='20' rx='4' ry='9' transform='rotate(-28 10 20)'/%3E%3Cellipse cx='6' cy='38' rx='4' ry='9' transform='rotate(-34 6 38)'/%3E%3Cellipse cx='7' cy='57' rx='4' ry='9' transform='rotate(-46 7 57)'/%3E%3Cellipse cx='14' cy='75' rx='4' ry='9' transform='rotate(-58 14 75)'/%3E%3Cellipse cx='22' cy='22' rx='3.6' ry='8' transform='rotate(34 22 22)'/%3E%3Cellipse cx='19' cy='41' rx='3.6' ry='8' transform='rotate(28 19 41)'/%3E%3Cellipse cx='22' cy='60' rx='3.6' ry='8' transform='rotate(10 22 60)'/%3E%3C/svg%3E") center/contain no-repeat}
+.gi-laurel:before{left:0}.gi-laurel:after{right:0;transform:scaleX(-1)}
+.gi-mn{font-size:min(38px,9vw);line-height:1.4;color:var(--gold)}
+.gi-mock{position:relative;height:min(94vw,404px);margin-top:26px}
+.gi-mock .tb{position:absolute;left:6%;top:0;width:66%;height:88%;padding:10px;border-radius:16px;background:#1b1d25;box-shadow:0 0 0 1.5px #6d748c,0 20px 40px #000a}
+.gi-mock .ph{position:absolute;right:6%;top:27%;width:32%;height:66%;padding:6px;border-radius:20px;background:#1b1d25;box-shadow:0 0 0 1.5px #868da6,0 18px 34px #000c}
+.gi-mock .tb:after,.gi-mock .ph:after{content:'';position:absolute;inset:0;border:10px solid #1b1d25;border-radius:inherit}.gi-mock .ph:after{border-width:6px}.gi-mock .tb,.gi-mock .ph{overflow:hidden;background:#f4ecd8}.gi-mock img{display:block;width:100%;height:auto;border-radius:8px}.gi-mock .ph img{border-radius:14px}
+.gi .gi-risk{padding:66px 18px;background:#2a0c16;color:#fff}
+.gi-risk h2,.gi-cmp h2{font-size:min(35px,8.4vw);line-height:1.42;color:#fff}.gi-risk h2 em,.gi-cmp h2 em{display:block;font-style:normal;color:#ff9f9f}
+.gi .gi-risk li{background:#fbf6ea;border:2px solid #d9a860;border-radius:12px;color:#2a1c12}
+.gi .gi-risk li.locked{background:#0d0a14cc;border-color:#d9a86080;color:#f3dcae}
+.gi .gi-offer{background:var(--p1)}
+.gi-full{padding:70px 0 58px;text-align:center;background:var(--star,url(assets/gr/star-intimate.webp)) center top/100% auto repeat-y var(--sky);color:#fff}
+.gi-full .t0{margin:0;font-size:min(25px,6vw);font-weight:700}
+.gi-full h2{font-size:min(47px,11.4vw);line-height:1.28;color:var(--h2)}
+.gi-full .t1{margin:8px 0 0;font-size:min(24px,5.8vw);font-weight:800}
+.gi-full .t2{margin:22px 20px 0;font-size:min(18.5px,4.6vw);line-height:1.75;color:#e6eaf6}
+.gi-ci{display:block;width:100%;margin-top:26px;-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}
+.gi-full .t3{position:relative;margin:-54px 0 0;font:400 min(36px,8.6vw)/1.4 'Song Myung',serif;text-shadow:0 2px 8px var(--sky)}
+.gi-blue{padding-bottom:62px;background:var(--p1);text-align:center;color:#fff}
+.gi-roof{position:relative;display:block;width:100%;height:min(50vw,215px);object-fit:cover;object-position:50% 100%;border-bottom:2px solid #dcae62;margin-bottom:34px}
+.gi-g{position:relative;padding:0 18px}.gi-g+.gi-g{margin-top:64px}
+.gi-g .g0{margin:0;font:400 min(25px,6vw)/1.5 'Gowun Batang',serif}
+.gi-g h2{display:inline;font-size:min(36px,8.7vw);line-height:1.5;color:#f3d294;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:9px}
+.gi-g .g1{margin:20px 0 22px;font-size:17px;line-height:1.6;color:#e6eaf6}
+.gi-w{padding:8px 16px;background:#fbf6ea;border:2px solid #dcae62;border-radius:12px;box-shadow:0 12px 30px #0006}
+.gi-w>div{padding:19px 0;position:relative}.gi-w>div+div:before{content:'';position:absolute;left:8%;right:8%;top:0;height:1px;background:#dcae62}
+.gi-w>div+div:after{content:'';position:absolute;left:50%;top:-5px;width:8px;height:8px;margin-left:-5px;background:#fbf6ea;border:1px solid #dcae62;transform:rotate(45deg)}
+.gi-w b{display:block;font-size:min(22px,5.3vw);line-height:1.4;font-weight:800;color:#7d5410}.gi-w p{margin:5px 0 0;font-size:17.5px;line-height:1.6;color:#1d1d24}
+.gi-doubt{padding:70px 26px 0;background:#000;color:#fff}
+.gi-doubt>p{margin:0 0 26px;font-size:19px;line-height:1.65;color:#e3e4ea}
+.gi-doubt>b{display:block;margin:6px 0;font-size:min(23px,5.6vw);font-weight:500;line-height:1.5}
+.gi-doubt>i{display:block;width:1px;height:100px;margin:26px 0 30px 6px;background:#8b8e9c}
+.gi-doubt h2{text-align:left;font:800 min(33px,8vw)/1.42 Pretendard,sans-serif;letter-spacing:-.03em}
+.gi-doubt small{display:block;margin-top:16px;font-size:17px;line-height:1.65;color:var(--bl)}
+.gi-fi{display:block;max-width:none;width:calc(100% + 52px);margin:30px -26px 0}
+.gi .gi-cmp{padding:64px 18px;background:var(--c1)}.gi .gi-cmp h2 em{color:#f3d294}
+.gi-cmp table{background:#fbf6ea;border:2px solid #dcae62;border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden;color:#1d1d24}
+.gi-cmp td:first-child{padding-left:16px}.gi .gi-cmp th:last-child{border-radius:0}
+.gi .gi-toc{padding:0 0 58px;background:#05060b;color:#fff}
+.gi-th{position:relative;padding:58px 16px 74px;background:#f6efde url(assets/gr/hanji.webp) center top/512px;text-align:center;color:#14192e;border-radius:0 0 50% 50%/0 0 54px 54px}
+.gi-th i{display:inline-block;width:26px;padding:7px 0;background:#c4202f;color:#fff;border-radius:3px;font:400 17px/1.15 'Song Myung',serif;writing-mode:horizontal-tb;word-break:break-all;white-space:normal}
+.gi-th p{margin:14px 0 0;font:700 min(24px,5.8vw)/1.4 'Gowun Batang',serif}.gi-th h2{font:400 min(70px,16.6vw)/1.1 'Cover Brush',serif;color:var(--t1)}.gi-th h2 em{font-style:normal;color:var(--t1)}
+.gi .gi-toc ol{list-style:none;margin:0;padding:20px 22px 0}.gi .gi-toc ol>li{display:block;padding:34px 0 30px;border-top:1px solid #ffffff38}
+.gi .gi-toc ol>li:first-child{border:0}
+.gi-toc span{display:block;font:400 25px/1.3 'Song Myung',serif;color:var(--bl)}.gi .gi-toc ol>li>b{display:block;font:400 min(30px,7.2vw)/1.35 'Song Myung',serif;color:#fff}
+.gi-toc li em{display:block;margin-top:6px;font-style:normal;font-size:18px;line-height:1.5;color:var(--bl)}
+.gi .gi-toc ul{list-style:none;margin:18px 0 0;padding:0}.gi .gi-toc ul li{position:relative;padding:4px 0 4px 15px;font-size:17.5px;line-height:1.55;color:#f3dcae}.gi .gi-toc ul li:before{content:'';position:absolute;left:2px;top:15px;width:5px;height:5px;border-radius:50%;background:#ecc987}
+.gi .gr-end .gr-pic h2{background:linear-gradient(180deg,var(--nt),var(--n0) 46px)}
+.gi .gr-bar{background:var(--n0)}
+
+.gi .gr-faq h2{margin-bottom:24px;font-size:min(34px,8vw)}
+
+.gi[data-product=intimate]{--moon:url(assets/gr/sky-intimate.webp);--star:url(assets/gr/star-intimate.webp)}
+.gi[data-product=newyear]{--moon:url(assets/gr/sky-newyear.webp);--star:url(assets/gr/star-newyear.webp)}
+.gi[data-product=wealth]{--moon:url(assets/gr/sky-wealth.webp);--star:url(assets/gr/star-wealth.webp)}
+.gi[data-product=romance]{--moon:url(assets/gr/sky-romance.webp);--star:url(assets/gr/star-romance.webp)}
+.gi[data-product=reunion]{--moon:url(assets/gr/sky-reunion.webp);--star:url(assets/gr/star-reunion.webp)}
+.gi[data-product=lifetime]{--moon:url(assets/gr/sky-lifetime.webp);--star:url(assets/gr/star-lifetime.webp)}
+
+/* 2027-01-01 사장님: 흰 바탕 → 살짝 빛바랜 전통 한지, 그라데이션 없애기, 묻히는 글씨 진하게 */
+:root{--hj:#f6efde url(assets/gr/hanji.webp) center top/512px;--hjc:#fbf6ea;--hl:#d8c7a3;--ht:#5f5040}
+html,body,#app,.shell:not(.flow),.shell.reveal-flow,.shell.light,.light,.co2,.co2 .co-main,.shell.cw-result:not(.gr),.drawer,.light-modal,.taster-result{background:var(--hj)!important}
+#app,.co2 .co-main,.taster-result,.shell:not(.flow)>main{background:transparent!important}
+.shell:not(.flow) :is(.top,.small-header),.shell.reveal-flow .flow-top,.co2 .small-header,.light .small-header,.cw-top{background:var(--hj)!important;border-bottom:1px solid #e2d4b4}
+.shell:not(.flow) .footer{background:#ece2cb!important}
+/* 상자·입력 칸은 밝은 종이색 */
+.shell:not(.flow) :is(.banner,.banner.palace-banner,.ts-card,.trust-box,.search-box,.checkout-preview,.price-box),.taster-result :is(.taster-box,.taster-others,.taster-mail),.taster-result .taster-chart .tc-col,.taster-result .taster-all a,.taster-result .tm-field input,.tf-near,.co2 :is(.bundle-row,.bundle-q select,.co-who,.co-check),.co2 .price-box,.co2 .co-trust,.co2 .bundle-partner.quick-info,.co2 .bundle-partner .qi-sex-btns span,.cw-set,.light input:not([type=checkbox]):not([type=radio]),.light textarea,.light-modal input,.login-card,.entry-modal{background:var(--hjc)!important;border-color:var(--hl)!important}
+.co2 .co-check{background:transparent!important}
+.co2 input:is([type=email],[type=text],[type=tel]),.co2 textarea{background:#fffdf7!important;border-color:#c9b58c!important}
+.cw-set.on,.co2 .bundle-x .bundle-row:has(input[name=extra]:checked){background:#fdeee6!important;border-color:#b3303b!important}
+.shell:not(.flow) .search-tags button{background:#efe5cd!important;border-color:var(--hl)!important;color:#46392b!important}
+.shell:not(.flow) .trust-box .trust-stats>div{background:#f1e7d0!important}
+.shell:not(.flow) .art.hero-card{background:transparent!important}
+/* 홈 표지 카드: 사진이 폭을 꽉 채우고 물건이 제목에 안 가리게 세로로 조금 길게 */
+.shell:not(.flow) .art.hero-card .art-media{aspect-ratio:2/3!important;object-position:50% 50%!important}
+.shell:not(.flow) .poster-card .product-cover{aspect-ratio:2/3!important}
+.shell:not(.flow) .search-cover{height:114px!important}.shell:not(.flow) .search-cover .art-media{object-position:50% 50%!important}
+.art.hero-card:after,.art.search-cover:after,.aux-mascot:after,.art.product-cover:after{background:none!important}
+/* 이야기 화면 밑에 깔려 있던 옛 그라데이션 */
+.scene-flow.is-cover .scene-art.art:before,.scene-flow.is-cover .scene-art.art:after{background:none!important}.story-background{background:#17100d!important}
+.qi-next{background:#eabf66!important;color:#2a1206!important;border-color:#eabf66!important}
+.qi-next:is(:disabled,.is-off),.next-btn:disabled{background:#4b3d2e!important;color:#f0e3c8!important;border-color:#6d5a43!important;opacity:1!important}
+/* 결제 화면 아래 버튼 칸 */
+.co-paybar{background:var(--hj)!important;border-top:1px solid var(--hl)}
+.pay-button:disabled,.pay-button.is-off,.pay-button[aria-disabled=true]{background:#6a5b4b!important;color:#fff!important;opacity:1!important}
+/* 무료 결과 맨 위: 글씨가 얹히는 아래쪽만 어둡게 */
+.taster-result .rv-portrait-bg i{background:linear-gradient(180deg,#17100d00 52%,#17100dc4 72%,#17100d 88%)!important}.taster-result .rv-portrait-quote{color:#fff!important;text-shadow:0 2px 8px #000!important}
+/* 글씨 진하게 */
+.shell:not(.flow) :is(.section-head p,.categories a,.product-card p,.footer,.footer p,.footer a,.footer span),.co2 :is(s,.text-button,.co-note,small),.cw-sets s{color:var(--ht)!important}
+.shell:not(.flow) .categories a.active{color:#17120c!important}
+.cw-top span,.shell.reveal-flow .flow-top span{color:#3a2d20!important}
+.shell:not(.flow) :is(.eyebrow,.trust-box h3,.trust-box .t-eye),.taster-result .eyebrow{color:#7a5608!important}
+:is(.shell:not(.flow),.co2,.light,.taster-result) :is(input,textarea)::placeholder{color:#75654f!important;opacity:1!important}
+.cw-q-box textarea::placeholder{color:#6d5f4d!important;opacity:1!important}.cw-q-count,.cw-q-count b{color:#5d5040!important}
+.quick-info .qi-row input::placeholder{color:#fffffff0!important;opacity:1!important}
+.taster-result .tc-col.me>em{background:#7d5608!important;color:#fff!important}
+.co2 .co-badge.naver{background:#00753a!important}.co2 .co-badge.toss{color:#0049c4!important}
+.gi-doubt>i{background:#c9b58c}
+.taster-result :is(.taster-item,.taster-focus,.taster-pick){background:var(--hjc)!important}
+.taster-result .taster-chart .tc-col.me{border-color:#b98d2f!important}
+.shell.cw-result .cw-top .icon-btn,.shell.cw-result .cw-top .icon-btn svg{color:#2a1c12!important;opacity:1!important}
+.cw-q-box textarea{background:var(--hjc)!important}
+.shell:not(.flow) .search-box input{background:transparent!important}
+.co2 .co-methods,.co2 h2.checkout-label{border-top-color:#e6dabf!important}
+main .page-pad.taster-result .rv-portrait p.rv-portrait-quote{color:#fff!important;-webkit-text-fill-color:#fff}
+.shell:not(.flow) .trust-box .trust-stats strong,.shell:not(.flow) .trust-box :is(em,h2 b,h2 em){color:#7d5608!important}
+.co2 #checkout-form .consents button{color:#5d5040!important}.co2 .pay-why,.co2 .co-main-price em{color:#ab1d2c!important}
+.shell.flow.quick-info .qi-row input{background:transparent!important}
+
+</style></head><body><a class="skip" href="#main">본문으로 이동</a><div id="app"></div><div id="overlay"></div><div id="toast" role="status" aria-live="polite"></div><script type="module">
 /* korean-lunar-calendar 0.4.0; https://github.com/usingsky/korean_lunar_calendar_js
 MIT License
 
@@ -7274,7 +7580,7 @@ function coverSit(p){const M=COVER_SIT[p.id];if(!M||typeof draft!=='function')re
 function coverMarkup(p,escape){
  const first=FLOWS[p.id]?.[0]||{},full=p.short||p.name,lead=(full.match(/^(\d+)\s+/)||[])[1]||'',title=lead?full.slice(full.indexOf(' ')+1):full,units=[...title].reduce((n,c)=>n+(c==='·'?.38:c===' '?.3:/\d/.test(c)?.6:.97),0),size=Math.min(96,Math.round(362/Math.max(3.6,units)));
  const cwv=typeof CW_COVER_VIDEO!=='undefined'&&CW_COVER_VIDEO[p.id];
- return `${cwv?`<img class="cw-cover-video cw-cover-bg" data-p="${escape(p.id)}" src="${escape(cwUrl(p.id+'-cover-bg',cwv+'-bg.webp?v=1224'))}" alt="" width="1125" height="2436" fetchpriority="high" decoding="async" style="background:${CW_COVER_FLOOR[p.id]||'#000'}${CW_COVER_LQ[p.id]?` url(${CW_COVER_LQ[p.id]}) 50% 100%/cover no-repeat`:''}"><div class="cw-cover-shade" style="--cw-floor:${CW_COVER_FLOOR[p.id]||'#000'}" aria-hidden="true"></div><img class="cw-cover-title" src="${escape(cwUrl(p.id+'-cover-title',cwv+'-title.webp?v=1224'))}" fetchpriority="high" alt="${escape(CW_COVER_ALT[p.id]||p.name)}" width="1125" height="600" decoding="async">`:''}<div class="cover-top"><a class="cover-logo" href="#/" aria-label="${escape(BRAND.name)} 홈으로"><i aria-hidden="true">運命<br>書齋</i><b>${escape(BRAND.name)}</b></a><a class="cover-gift" href="#${escape(pathFor(p,1))}" data-gift-entry="${escape(p.id)}">선물하기</a><button class="icon-btn cover-menu" data-action="menu" aria-label="메뉴 열기">${icon('menu')}</button></div>
+ return `${cwv&&GR_IDS.includes(p.id)?grCover(p):cwv?`<img class="cw-cover-video cw-cover-bg" data-p="${escape(p.id)}" src="${escape(cwUrl(p.id+'-cover-bg',cwv+'-bg.webp?v=1224'))}" alt="" width="1125" height="2436" fetchpriority="high" decoding="async" style="background:${CW_COVER_FLOOR[p.id]||'#000'}${CW_COVER_LQ[p.id]?` url(${CW_COVER_LQ[p.id]}) 50% 100%/cover no-repeat`:''}"><div class="cw-cover-shade" style="--cw-floor:${CW_COVER_FLOOR[p.id]||'#000'}" aria-hidden="true"></div><img class="cw-cover-title" src="${escape(cwUrl(p.id+'-cover-title',cwv+'-title.webp?v=1224'))}" fetchpriority="high" alt="${escape(CW_COVER_ALT[p.id]||p.name)}" width="1125" height="600" decoding="async">`:''}<div class="cover-top"><a class="cover-logo" href="#/" aria-label="${escape(BRAND.name)} 홈으로"><i aria-hidden="true">運命<br>書齋</i><b>${escape(BRAND.name)}</b></a><a class="cover-gift" href="#${escape(pathFor(p,1))}" data-gift-entry="${escape(p.id)}">선물하기</a><button class="icon-btn cover-menu" data-action="menu" aria-label="메뉴 열기">${icon('menu')}</button></div>
  <div class="cover-copy"${cwv?' hidden':''}><span class="cover-name">${escape(p.guide)}</span><h1 class="cover-title" style="--fs:${size}px">${lead?`<small>${escape(lead)}</small>`:''}${escape(title)}</h1>${p.id==='newyear'&&typeof eventDays==='function'&&eventDays()!==null&&EXTRA_DATA.event?.end?(e=>`<p class="cover-deadline">판매 마감 ${e[0]}년 ${Number(e[1])}월 ${Number(e[2])}일</p>`)(EXTRA_DATA.event.end.split('-')):''}${(cs=>`<p class="cover-quote">“ ${escape(cs?cs[0]:COVER_QUOTES[p.id]||(first.title||'').replace(/\n/g,' '))} ”</p>${cs||COVER_SUB[p.id]?`<p class="cover-sub">${escape(cs?cs[1]:COVER_SUB[p.id])}</p>`:''}`)(coverSit(p))}</div>`;
 }
 
@@ -7444,7 +7750,7 @@ function surveyPage(p,i,s,d){
  const m=(typeof CW_STEP_BG!=='undefined'&&CW_STEP_BG[p.id]?.[s.id]&&{originalImage:CW_STEP_BG[p.id][s.id]})||STORY_MEDIA[p.id+'.name']||STORY_MEDIA[p.id+'.intro']||{},req=s.lines.some(l=>l.required);
  const bg=m.character&&m.background?`<img src="${esc(storyAsset(m.background))}" alt="" decoding="async"><img class="qi-person" src="${esc(storyAsset(m.character))}" alt="" decoding="async">`:`<img src="${esc(storyAsset(m.originalImage||m.background||''))}" alt="" decoding="async">`;
  const line=l=>{const cur=d.answers[l.id],k=l.options.indexOf(cur);return `<p class="sv-line">${l.pre?`<span>${l.pre}</span>`:''}<label class="sv-pick${k<0?' is-empty':''}"><span class="sv-val">${esc(k<0?l.ph:(l.labels?.[k]||cur))}</span><select data-sv="${l.id}" aria-label="${esc(l.ph)}"><option value="">${esc(l.ph)}</option>${l.options.map((o,n)=>`<option value="${n}" ${n===k?'selected':''}>${esc(l.labels?.[n]||o)}</option>`).join('')}</select></label>${l.josa?`<span class="sv-josa" data-josa="${l.id}">${k<0?'이에요.':cwJosa(l.labels?.[k]||cur)}</span>`:l.post?`<span${/^부터/.test(l.post)?' class="sv-att"':''}>${l.post}</span>`:''}</p>`};
- app.innerHTML=`<div class="shell flow survey-page" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${bg}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
+ app.innerHTML=`<div class="shell flow survey-page ${GR_IDS.includes(p.id)?'gr-svy':''}" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${grBg(bg)}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
 <main id="main" class="sv-main"><h1 class="sv-quote">${esc(typeof isGift==='function'&&isGift(p.id)?String(s.quote).replace(/^좋아요, 마지막으로 이것만 물어볼게요!/,'마지막으로, 받는 분을 떠올리며 골라 주세요!'):s.quote).replace(/\n/g,'<br>')}</h1><p class="sv-note">${req?(s.lines.length>1?'* 모두 골라야 다음으로 넘어갈 수 있어요':'* 골라야 다음으로 넘어갈 수 있어요'):'* 답변하지 않아도 다음으로 넘어갈 수 있어요'}</p><div class="sv-lines">${s.lines.map(line).join('')}</div></main>
 <div class="qi-bottom"><button class="qi-next" data-next="${i}">다음으로</button></div></div>`;
  const next=document.querySelector('[data-next]'),ok=()=>s.lines.every(l=>!l.required||l.options.includes(d.answers[l.id]));
@@ -7571,7 +7877,7 @@ health:{good:'{n} 님 사주에는 몸을 받쳐 주는 기운이 있어요. 건
 const tpLine=(a,k)=>{const t=TP_COPY[a.product][k];return /_(base|turn)_/.test(a.reason||'')?t.replace(/^.*?요\. /,''):t};
 function tasterPickHtml(r){const all=[...r.good.map((a,i)=>[a,'good',i+1]),...r.bad.map((a,i)=>[a,'bad',i+1])].filter(([a])=>isLive(a.product)&&TP_COPY[a.product]);const c=all;/* 사장님 2026-11-06: 좋은 운 1위부터 크게 보여 준다(순위 그대로) */const n=esc(r.name),K={good:'좋은 운',bad:'조심할 운'};let html='';
 // 광고로 특정 상품에 들어온 손님만 그 상품을 큰 카드로(사장님 2026-11-06 2-5). 무료 사주 광고(/df, /t, /i …)로 온 손님은 좋은 운 1위 그대로.
-const adP=AD_PRODUCT[typeof savedFrom==='function'?savedFrom():''],pick=c.find(x=>x[0].product===tasterState.topic)||(adP&&c.find(x=>x[0].product===adP))||c[0];if(pick){const [a,k,rank]=pick,pp=pById(a.product),C=TP_COPY[pp.id];html+=`<a class="taster-pick" href="#${tasterGo(pp.id)}" data-taster-product="${pp.id}"><img class="taster-sd" src="assets/cw/res/lt-sd3.webp" alt="" aria-hidden="true"><span class="eyebrow">금월선녀가 고른 다음 한 권</span><strong>${n} 님은<br>${esc(pp.short)}부터 보세요</strong><p class="tp-why"><em class="${k}">${K[k]} ${rank}위</em>'${esc(a.title)}' 운은 ${esc(pp.short)}에서 자세히 봐요.</p><p>${esc(tpLine(a,k).replace('{n}',r.name))}</p><ul><li>지금 바로 확인: ${esc(C.free)}</li><li>방금 넣은 생일 그대로, 다시 입력 없이</li></ul><span class="taster-pick-cta">내 ${esc(pp.short)} 보러 가기 →</span></a>`}const rest=all.filter(x=>x!==pick);if(rest.length)html+=`<section class="taster-others"><h3>${n} 님 결과에 맞춘<br>다른 리포트 ${rest.length}개</h3><p class="tos-sub">무료 결과에 나온 운마다, 이어서 볼 리포트를 골라 뒀어요.</p>${rest.map(([a,k,rank])=>{const pp=pById(a.product);return `<a class="tos-row" href="#${tasterGo(pp.id)}" data-taster-product="${pp.id}"><span class="tos-tag ${k}">${K[k]} ${rank}위 · ${esc(a.title)}</span><b>${esc(pp.short)}</b><span class="tos-line">${esc(TP_COPY[pp.id].row[k])}</span><span class="tos-go">${esc(pp.short)} 보러 가기 →</span></a>`}).join('')}</section>`;return html}
+const adP=AD_PRODUCT[typeof savedFrom==='function'?savedFrom():''],pick=c.find(x=>x[0].product===tasterState.topic)||(adP&&c.find(x=>x[0].product===adP))||c[0];if(pick){const [a,k,rank]=pick,pp=pById(a.product),C=TP_COPY[pp.id];html+=`<a class="taster-pick" href="#${tasterGo(pp.id)}" data-taster-product="${pp.id}"><img class="taster-sd" src="assets/gr/face-good.webp" alt="" aria-hidden="true"><span class="eyebrow">금월선녀가 고른 다음 한 권</span><strong>${n} 님은<br>${esc(pp.short)}부터 보세요</strong><p class="tp-why"><em class="${k}">${K[k]} ${rank}위</em>'${esc(a.title)}' 운은 ${esc(pp.short)}에서 자세히 봐요.</p><p>${esc(tpLine(a,k).replace('{n}',r.name))}</p><ul><li>지금 바로 확인: ${esc(C.free)}</li><li>방금 넣은 생일 그대로, 다시 입력 없이</li></ul><span class="taster-pick-cta">내 ${esc(pp.short)} 보러 가기 →</span></a>`}const rest=all.filter(x=>x!==pick);if(rest.length)html+=`<section class="taster-others"><h3>${n} 님 결과에 맞춘<br>다른 리포트 ${rest.length}개</h3><p class="tos-sub">무료 결과에 나온 운마다, 이어서 볼 리포트를 골라 뒀어요.</p>${rest.map(([a,k,rank])=>{const pp=pById(a.product);return `<a class="tos-row" href="#${tasterGo(pp.id)}" data-taster-product="${pp.id}"><span class="tos-tag ${k}">${K[k]} ${rank}위 · ${esc(a.title)}</span><b>${esc(pp.short)}</b><span class="tos-line">${esc(TP_COPY[pp.id].row[k])}</span><span class="tos-go">${esc(pp.short)} 보러 가기 →</span></a>`}).join('')}</section>`;return html}
 function tasterShareBox(r){const a=r.good[0];if(!a)return '';return `<section class="taster-share"><h3>내 좋은 운, 카드로 남기기</h3><p>'${esc(a.title)}' 운을 인스타 스토리 크기 카드로 저장하거나 친구에게 보내 보세요.</p><button type="button" class="tm-send" id="taster-share-btn">좋은 운 카드 저장·공유</button></section>`}
 async function tasterShareCard(r){const a=r.good[0];if(!a)return;const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');try{await document.fonts.ready}catch{}
  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b140a');g.addColorStop(1,'#07060a');x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle='#d8bb78';x.lineWidth=6;x.strokeRect(60,60,W-120,H-120);x.lineWidth=2;x.strokeRect(80,80,W-160,H-160);
@@ -7606,7 +7912,7 @@ function bindTasterMail(){const f=document.querySelector('#taster-mail-form');if
 const TASTER_TOPICS=[['newyear','年','2027년 운세','2027년 운'],['wealth','財','돈','돈 운'],['romance','緣','연애','연애운'],['intimate','合','궁합','궁합운'],['reunion','再','재회','재회운'],['lifetime','命','평생운','평생운']];
 const tasterTopic=id=>TASTER_TOPICS.find(t=>t[0]===id);
 function tasterAskPage(){
- app.innerHTML=`<div class="shell flow quick-info taster-quick taster-ask" style="--accent:${pById('lifetime').color}"><div class="qi-bg" aria-hidden="true"></div>
+ app.innerHTML=`<div class="shell flow quick-info taster-quick taster-ask" style="--accent:${pById('lifetime').color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/calm.webp" alt=""></div>
 <header class="qi-top"><a class="qi-back" href="#/" aria-label="홈으로">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>어떤 게 궁금해서<br>오셨나요?</h1><p>하나만 골라 주세요.<br>그 운부터 자세히 봐 드려요.<br>무료입니다.</p></div><nav class="ta-grid" aria-label="궁금한 운 고르기">${TASTER_TOPICS.map(([id,h,n])=>`<a href="#/taster/${id}" data-taster-topic="${id}"><i aria-hidden="true">${h}</i><b>${esc(n)}</b></a>`).join('')}</nav></main></div>`;
  document.querySelectorAll('[data-taster-topic]').forEach(a=>a.addEventListener('click',()=>{window.uTrack&&uTrack('taster_topic',{product:a.dataset.tasterTopic})}));
@@ -7634,6 +7940,7 @@ function tasterFocusHtml(r,id){
  <p class="tf-count">${span} 가운데<br>좋은 ${U}${J} ${cnt('good')}.<br>조심할 ${U}${J} ${cnt('bad')}.</p>
  <div class="tf-more"><h3>여기까지만 보면 안 돼요</h3><p>${esc(tst.fill(mk&&id!=='lifetime'?mk.hook:a.hook,vals))}</p><ul>${(SALES[id]?.locks||[]).map(x=>`<li>${icon('lock')}<span>${esc(x)}</span></li>`).join('')}</ul><a class="taster-pick-cta" href="#${tasterGo(id)}" data-taster-product="${id}">내 ${esc(p.short)}에서 이어 보기 →</a><small>방금 넣은 생일 그대로, 다시 입력 없이</small></div></section><h2 class="tf-rest">${n} 님의 나머지 운도<br>모두 봐 드릴게요</h2>`;
 }
+function grHero(t,h){return h.replace(/<img src="[^"]+"/,`<img src="${GR_IMG(t,'cover')}"`)}
 function tasterPage(topic=tasterState.topic){
  if(!tasterTopic(topic)){tasterState.topic='';document.title='금월선녀 무료 사주 분석 · '+BRAND.name;return tasterAskPage()}
  tasterState.topic=topic;const T=tasterTopic(topic);
@@ -7643,7 +7950,7 @@ function tasterPage(topic=tasterState.topic){
  if(!r){
   if(!tasterState.person.name&&!tasterState.person.birth){const me=savedMe();if(me)tasterState.person={...me}}
   const lp=pById('lifetime');
-  app.innerHTML=`<div class="shell flow quick-info taster-quick" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"><img src="assets/cw/lifetime-05.webp" alt="" decoding="async"></div>
+  app.innerHTML=`<div class="shell flow quick-info taster-quick" style="--accent:${lp.color}"><div class="qi-bg" aria-hidden="true"></div><div class="gr-face" aria-hidden="true"><img src="assets/gr/room.webp" alt=""></div>
 <header class="qi-top"><a class="qi-back" href="#/taster" aria-label="다른 운 고르기">${icon('back')}</a></header>
 <main id="main" class="qi-main"><div class="taster-intro"><h1>${esc(T[3])}부터 먼저<br>자세히 봐 드릴게요</h1><p>생년월일과 태어난 시간을 넣어 주세요.<br>나머지 운까지 모두 무료입니다.</p></div><form id="taster-form" novalidate autocomplete="off">${quickFields('taster',tasterState.person)}</form><p class="qi-err" data-qi-err hidden aria-live="polite"></p></main>
 <div class="qi-bottom"><button class="qi-next" id="taster-submit" type="button" disabled>무료로 내 운 보기</button></div></div>`;
@@ -7656,7 +7963,7 @@ function tasterPage(topic=tasterState.topic){
    try{const {eng,tst,data,texts}=await revealLoad();const date=validateBirthDate(v);const fp=eng.chartFromPerson(data,v,v.calendar==='lunar'?date.solarDate:v.birth);rememberMe(v);tasterState={topic,fp,person:v,solar:v.calendar==='lunar'?date.solarDate:v.birth,result:tst.reading(fp,v,texts)};try{const rr=tasterState.result;localStorage.setItem('unmyeong.tasterPicks',JSON.stringify({good:rr.good.map(a=>a.product),bad:rr.bad.map(a=>a.product),at:Date.now()}))}catch{}window.uTrack&&uTrack('taster_result',{});tasterPage();window.scrollTo({top:0,behavior:'instant'})}
    catch(err){console.error(err);btn.disabled=false;btn.textContent='무료로 내 운 보기';toast('계산하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}};
   return}
- layout('금월선녀 무료 사주 분석',`<div class="page-pad taster-result">${revealSpeech(pById('lifetime'),`${r.name} 님이 궁금해하신\n${T[3]}부터 먼저 알려드릴게요\n지금부터 집중해주세요!`)}${tasterFocusHtml(r,topic)}${tasterChart(r)}<h2 class="taster-head good"><img class="taster-sd" src="assets/cw/res/lt-sd1.webp" alt="" aria-hidden="true">좋은 운 TOP 3</h2>${r.good.map((a,i)=>tasterItem(a,'good',i)).join('')}<h2 class="taster-head bad"><img class="taster-sd" src="assets/cw/res/lt-sd4.webp" alt="" aria-hidden="true">조심할 운 TOP 3</h2>${r.bad.map((a,i)=>tasterItem(a,'bad',i)).join('')}${tasterPickHtml(r)}<button type="button" class="taster-redo" id="taster-redo">입력한 정보 고쳐서 다시 보기</button></div>`);
+ layout('금월선녀 무료 사주 분석',`<div class="page-pad taster-result">${grHero(topic,revealSpeech(pById('lifetime'),`${r.name} 님이 궁금해하신\n${T[3]}부터 먼저 알려드릴게요\n지금부터 집중해주세요!`))}${tasterFocusHtml(r,topic)}${tasterChart(r)}<h2 class="taster-head good"><img class="taster-sd" src="assets/gr/face-good.webp" alt="" aria-hidden="true">좋은 운 TOP 3</h2>${r.good.map((a,i)=>tasterItem(a,'good',i)).join('')}<h2 class="taster-head bad"><img class="taster-sd" src="assets/gr/face-bad.webp" alt="" aria-hidden="true">조심할 운 TOP 3</h2>${r.bad.map((a,i)=>tasterItem(a,'bad',i)).join('')}${tasterPickHtml(r)}<button type="button" class="taster-redo" id="taster-redo">입력한 정보 고쳐서 다시 보기</button></div>`);
  // 잘못 넣었을 수 있으니, 넣었던 정보를 그대로 채운 입력 화면으로 돌아간다.
  bindTasterMail();
  {const sb=document.querySelector('#taster-share-btn');if(sb)sb.onclick=()=>tasterShareCard(tasterState.result)}
@@ -7751,7 +8058,7 @@ function quickInfoPage(p,i,s,d){
  if(s.who==='self'&&!gift&&!d.self.name&&!d.self.birth){const me=savedMe();if(me)d.self={...me}}
  const m=(typeof CW_STEP_BG!=='undefined'&&CW_STEP_BG[p.id]?.[s.who]&&{originalImage:CW_STEP_BG[p.id][s.who]})||STORY_MEDIA[p.id+'.name']||STORY_MEDIA[p.id+'.intro']||{},bg=m.originalImage||m.background?storyAsset(m.originalImage||m.background):(MEDIA[p.id+'.cover']?.image||'');
  const lead=s.who==='partner'?(isGift(p.id)?'받는 분의 상대(연인·배우자) 정보를 알려 주세요':'이번엔, 그 사람의 정보를 알려 주세요'):gift?'선물 받을 분의 정보를 알려 주세요':(d.self&&d.self.name&&d.self.birth?`${esc(d.self.name)} 님, 이 정보가 맞는지만 확인해 주세요`:(({reunion:'“ 하루에도 몇 번씩 카톡 열어 봤죠. 연락해도 되는 달부터 찾아 드릴게요. ”',romance:'“ 늘 비슷하게 끝났다면, 사주에 이유가 있어요. ”',intimate:'“ 같이 있는데 서운했다면, 두 사람 사주에 이유가 있어요. ”',newyear:'“ 2027년 열두 달, 좋은 달부터 찾아 드릴게요. ”',wealth:'',career:'“ 옮길 해와 버틸 해, 12년 안에서 찾아요. ”',business:'“ 키울 해와 지킬 해, 12년 안에서 찾아요. ”',health:'“ 요즘 왜 지치는지, 생활 리듬부터 볼게요. ”',lifetime:'“ 열심히 사는데 제자리라면, 태어난 날부터 봐요. ”'})[p.id]??'“ 먼저 이름과 생일만 알려 주세요. ”'));
- app.innerHTML=`<div class="shell flow quick-info" style="--accent:${p.color}"><div class="qi-bg" aria-hidden="true">${m.character&&m.background?`<img src="${esc(storyAsset(m.background))}" alt="" decoding="async"><img class="qi-person" src="${esc(storyAsset(m.character))}" alt="" decoding="async">`:`<img src="${esc(bg)}" alt="" decoding="async">`}</div>
+ app.innerHTML=`<div class="shell flow quick-info ${GR_IDS.includes(p.id)?'gr-info':''}" style="--accent:${p.color}"><div class="gr-face" aria-hidden="true"><img src="assets/gr/room.webp" alt=""></div><div class="qi-bg" aria-hidden="true">${m.character&&m.background?`<img src="${esc(storyAsset(m.background))}" alt="" decoding="async"><img class="qi-person" src="${esc(storyAsset(m.character))}" alt="" decoding="async">`:`<img src="${esc(bg)}" alt="" decoding="async">`}</div>
 <header class="qi-top"><a class="qi-back" href="#${esc(s.who==='partner'&&fromTaster(p.id)?'/taster'+(fromTaster(p.id).topic?'/'+fromTaster(p.id).topic:''):pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a>${s.who==='self'?`<label class="qi-gift"><input type="checkbox" name="gift-pick" ${gift?'checked':''}>선물하기</label>`:''}</header>
 <main id="main" class="qi-main">${lead?`<p class="qi-lead">${lead}</p>`:''}${partnerReuseBox(p,s,d)}<form id="person-form" novalidate autocomplete="off">${quickFields(s.who,d[s.who])}</form><p class="qi-err" data-qi-err hidden aria-live="polite"></p>${gift?'<p class="qi-note">결과 PDF는 주문하시는 분 이메일로 보내드려요.</p>':''}${s.who==='partner'?'<button type="button" class="qi-help" data-partner-unknown>상대 생년월일을 정확히 몰라요</button>':''}</main>
 <div class="qi-bottom"><button class="qi-next is-off" data-next="${i}" aria-disabled="true">다음으로</button></div></div>`;
@@ -7795,7 +8102,7 @@ function entryPopup(){
  const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
  try{if(sessionStorage.getItem('unmyeong.entry')||localStorage.getItem('unmyeong.entryHide')===today)return;sessionStorage.setItem('unmyeong.entry','1')}catch{}
  const p=pById('newyear');
- const m=modal(`<div class="entry-pop"><div class="entry-art"><img src="assets/geumwol/newyear-webtoon.webp" alt="금월선녀의 2027 신년운세" width="800" height="1000"><span class="entry-tag">한정 풀이</span></div><div class="entry-body"><p class="entry-lead">내 사주로 보는 2027년 열두 달의 흐름,<br><b>2월 28일까지만</b> 받을 수 있는 한정 풀이예요.</p><div class="entry-count"><span>한정 풀이 마감까지</span><b>${d?'D-'+d:'오늘 마감'}</b></div><a class="entry-go" href="${link(p)}">신년운세 보러 가기</a><button type="button" class="entry-hide" data-entry-hide>오늘 하루 보지 않기</button></div></div>`,'entry-modal','한정 풀이 안내');
+ const m=modal(`<div class="entry-pop"><div class="entry-art"><img src="assets/gr/card-newyear.webp" alt="금월선녀의 2027 신년운세" width="800" height="1000"><span class="entry-tag">한정 풀이</span></div><div class="entry-body"><p class="entry-lead">내 사주로 보는 2027년 열두 달의 흐름,<br><b>2월 28일까지만</b> 받을 수 있는 한정 풀이예요.</p><div class="entry-count"><span>한정 풀이 마감까지</span><b>${d?'D-'+d:'오늘 마감'}</b></div><a class="entry-go" href="${link(p)}">신년운세 보러 가기</a><button type="button" class="entry-hide" data-entry-hide>오늘 하루 보지 않기</button></div></div>`,'entry-modal','한정 풀이 안내');
  m.querySelector('.entry-go').onclick=()=>closeModal();
  m.querySelector('[data-entry-hide]').onclick=()=>{try{localStorage.setItem('unmyeong.entryHide',today)}catch{}closeModal()};
 }
@@ -8384,7 +8691,7 @@ const cwJ=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<=1
 function cwBg(p,sid){const sb=CW_STEP_BG[p.id]?.[sid];if(sb)return `<img src="${esc(storyAsset(sb))}" alt="" decoding="async">`;const m=STORY_MEDIA[p.id+'.name']||STORY_MEDIA[p.id+'.intro']||{};return m.character&&m.background?`<img src="${esc(storyAsset(m.background))}" alt="" decoding="async"><img class="qi-person" src="${esc(storyAsset(m.character))}" alt="" decoding="async">`:`<img src="${esc(storyAsset(m.originalImage||m.background||''))}" alt="" decoding="async">`}
 // A3·A4: 인사(자동으로 넘어감), 이름 묻기(손님 대답 버튼)
 function cwTalk(p,i,s){
- app.innerHTML=`<div class="shell flow survey-page cw-talk" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${cwBg(p)}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
+ app.innerHTML=`<div class="shell flow survey-page cw-talk ${GR_IDS.includes(p.id)?'gr-svy':''}" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${grBg(cwBg(p))}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
 <main id="main" class="sv-main cw-talk-main"><p class="cw-talk-quote"></p></main>${s.cta?`<div class="qi-bottom"><button class="qi-next" data-next="${i}">${esc(s.cta)}</button></div>`:''}</div>`;
  const el=document.querySelector('.cw-talk-quote');
  cwWave(el,'“ '+s.quote+' ”',()=>{if(s.auto)setTimeout(()=>{if(el.isConnected)advance(p,i)},300)});
@@ -8402,7 +8709,7 @@ function cwWave(el,text,onDone){
 }
 // A9: 추가로 궁금한 것 (적지 않아도 넘어감). 답은 리포트 11장에서 답한다.
 function cwQuestion(p,i,s,d){
- app.innerHTML=`<div class="shell flow survey-page cw-q" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${cwBg(p,s.id)}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
+ app.innerHTML=`<div class="shell flow survey-page cw-q ${GR_IDS.includes(p.id)?'gr-svy':''}" style="--accent:${p.color}"><div class="sv-bg" aria-hidden="true">${grBg(cwBg(p,s.id))}<i class="sv-shade"></i></div><header class="qi-top"><a class="qi-back" href="#${esc(pathFor(p,i-1))}" aria-label="이전 장면">${icon('back')}</a></header>
 <main id="main" class="sv-main"><h1 class="sv-quote" data-cw-wave="추가로 궁금하신 내용이 있다면\n따로 풀이를 적어 드릴게요."></h1><p class="sv-note">* 답변하지 않아도 다음으로 넘어갈 수 있어요</p><div class="cw-q-box"><textarea id="question" maxlength="200" rows="4" placeholder="정성껏 답해 드릴게요. 지금 상황을 자세히 적어 주세요.">${esc(d.question||'')}</textarea><span class="cw-q-count"><b id="count">${(d.question||'').length}</b>/200</span></div></main>
 <div class="qi-bottom"><button class="qi-next" data-next="${i}">다음으로</button></div></div>`;
  const wq=document.querySelector('[data-cw-wave]');cwWave(wq,wq.dataset.cwWave);
@@ -8514,9 +8821,9 @@ function cwPicsInit(root){const d=CW_LQ[cwPid];if(d)cwLqPaint(root,d);else cwLqL
 const CW_ORDER=[7,8,'sd1','sd2','sd3',13,'13-3',14,16,17,18,'19a',20,21,22,23,24,25,15,28,30,31,32,33,'sd4','sd5'];
 const cwNameFor=(pid,k)=>pid==='wealth'&&/^sd/.test(k)?k:(CW_IMGS[pid]||{})[k];
 const cwPre={q:[],seen:new Set(),run:0,keep:[]};
-function cwPreload(pid,level){if(!CW_IDS.includes(pid))return;const sd=navigator.connection&&navigator.connection.saveData;cwLqLoad(pid);
+function cwPreload(pid,level){if(!CW_IDS.includes(pid))return;const sd=navigator.connection&&navigator.connection.saveData,gr=GR_IDS.includes(pid);if(!gr)cwLqLoad(pid);
  const keys=level==='top'?(sd?[7]:[7,8,'sd1','sd2','sd3']):(sd?[]:CW_ORDER);
- keys.forEach(k=>{const nm=cwNameFor(pid,k);if(!nm)return;const u=CW_MF[nm]?cwPieceUrls(nm):[];u.forEach(x=>{if(!cwPre.seen.has(x)){cwPre.seen.add(x);cwPre.q.push(x)}})});
+ if(gr)grPre(pid,level,sd).forEach(x=>{if(!cwPre.seen.has(x)){cwPre.seen.add(x);cwPre.q.push(x)}});else keys.forEach(k=>{const nm=cwNameFor(pid,k);if(!nm)return;const u=CW_MF[nm]?cwPieceUrls(nm):[];u.forEach(x=>{if(!cwPre.seen.has(x)){cwPre.seen.add(x);cwPre.q.push(x)}})});
  const pump=()=>{while(cwPre.run<2&&cwPre.q.length){const u=cwPre.q.shift();cwPre.run++;const im=new Image();try{im.fetchPriority='low'}catch{}im.decoding='async';const fin=()=>{cwPre.run--;(window.requestIdleCallback||setTimeout)(pump)};im.onload=fin;im.onerror=fin;im.src=u;cwPre.keep.push(im)}};
  (window.requestIdleCallback||setTimeout)(pump,{timeout:800})}
 const cwSlot0=(n,w,h,label,bubbles='')=>`<div class="cw-slot" style="aspect-ratio:${w}/${h}" data-slot="${n}"><span class="cw-slot-tag">그림 ${n} · ${w}×${h}${label?' · '+esc(label):''}</span>${bubbles}</div>`;
@@ -8588,7 +8895,212 @@ function cwNyJob(v,n){const q=v.ny,good=v.map.cells.filter(c=>c.good.length);
 function cwLtJob(v,n){const dsn='갑을병정무기경신임계'[v.fp.day.stem],dh='甲乙丙丁戊己庚辛壬癸'[v.fp.day.stem],el=CW_STEM_EL[v.fp.day.stem],yr=new Date().getFullYear(),nx=v.dw.periods.find(x=>x.startYear>yr),good=v.map.cells.filter(c=>c.good.length);
  const rows=[['나의 일간',`<span>${dsn}${el}(${dh}${CW_EL_HANJA[el]})</span>`],['인생의 전환점',nx?`<span>${nx.ageFrom}세부터 새 대운</span>`:'<span class="cw-blur">○○세</span>'],['잘 풀리는 해',good[0]?`<span>${esc(good[0].label)}년</span><span class="cw-blur">두 번째</span>`:'<span class="cw-blur">○○○○년</span>'],['주의할 점','<span class="cw-blur">조심할 습관</span>']];
  return `<section class="cw-card cw-job"><h3>${n}님${v.T.jobH}</h3>${cwSlot(14,281,425,'두루마리를 안은 금월선녀(흐리게)')}<dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section>`}
+// 사주별관식 상세(2026 궁합 페이지를 본뜬 짜임): 밤하늘·달에 인물이 녹아들고 칸마다 큰 제목. 문구는 전부 우리 리포트에 실제로 있는 내용
+const GI_TX={
+intimate:{
+ def:'궁합이란?',defQ:'두 사람의 사주가 만나는 자리',sky:'타고난 기운이<br>서로 닿는지<br>보는 일입니다',
+ q:'좋아서 만났는데<br>왜 같은 일로<br>자꾸 다투게 될까요…',qa:'금월선녀의 연인궁합이',qb:'그 이유를 짚어 드립니다',
+ how:'궁합을 어떻게 볼까요?',howT:v=>v.pair?'두 사람이 태어난 날을<br><b>여덟 글자</b>로 나란히 놓고,':'태어난 날을 <b>여덟 글자</b>로 바꾸고,',howB:'<b>세 가지</b>를 차례로 맞춰<br>끌리는 이유와 다투는 이유를 찾습니다',
+ if1:'만약, 두 사람의<br>기운이 서로 다르다면?',if2:'달이 날마다 모양을 바꾸듯<br>마음에도 차고 기우는 때가 있습니다',if3:'우리는 지금 어디쯤일까요?',
+ lit:'금월선녀가<br>두 사람의 속마음을<br>비춰 봅니다',
+ ask:['“같이 있는데도<br>가끔 혼자인 것 같아요”','“왜 늘 같은 일로 다투는지<br>아무리 생각해도 모르겠어요”','“이 사람과 결혼해도 괜찮을까,<br>물어볼 데가 없어요”'],
+ must0:'하나라도 내 얘기 같다면',must:'꼭 한 번<br><b>맞춰 볼 사주</b>',mustN:'금월선녀의 연인궁합',
+ moon0:'금월선녀가',moon:'끌리는 이유와<br>멀어지는 이유를',moon1:'한 글자씩 짚어 드립니다',moonP:'좋은 말만 골라 하지 않습니다.<br>안 맞는 데가 있으면 왜 그런지,<br>어떻게 풀면 되는지까지 적습니다.',moonE:'두 사람의 때를<br>달처럼 환하게',
+ box:[['왜 서로에게','그토록 끌리고<br>왜 그렇게 다투는지','두 사람의 여덟 글자를 나란히 놓고 봅니다',[['서로 끌리는 이유','두 사람의 오행을 견줘<br>서로 채워 주는 것을 찾습니다'],['자주 다투는 이유','부딪히는 글자와 반복되는 장면,<br>우리에게 맞는 화해법까지'],['그 사람의 속마음','그 사람이 느끼는 나의 매력과<br>서운해하기 쉬운 모습']]],
+  ['또, 두 사람이','가까워지는 때를<br>짚어 드립니다','언제 다가가고 언제 조심할지 달마다 봅니다',[['앞으로 12개월','월별 궁합운과<br>다투기 쉬운 달 미리 대비하기'],['앞으로 12년','해마다 점수를 매긴<br>두 사람의 긴 흐름']]],
+  ['그리고 함께할','결혼과 살림까지<br>그려 드립니다','오래 함께할 때의 모습을 미리 봅니다',[['결혼 인연 시기','결혼까지 갈 수 있을지,<br>결혼하면 어떤 부부가 될지'],['돈과 일상','두 사람의 돈 기운과<br>함께 돈을 관리하는 법']]]],
+ doubt:['“또 뻔한 말만 하는 거 아닐까?”','“좋은 말만 해 주겠지”'],doubtA:'풀이마다 두 사람의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
+newyear:{
+ def:'신년운세란?',defQ:'내 사주가 2027년을 만나는 이야기',sky:'새로 뜬 해가<br>나를 돕는지<br>보는 일입니다',
+ q:'올해는 다를 거라 믿었는데<br>왜 또 비슷한 일로<br>한 해를 보냈을까요…',qa:'금월선녀의 신년운세가',qb:'열두 달을 짚어 드립니다',
+ how:'2027년을 어떻게 볼까요?',howT:v=>'태어난 날을 <b>여덟 글자</b>로 바꾸고<br>2027년의 두 글자와 맞대어,',howB:'<b>세 가지</b>를 차례로 살펴<br>풀리는 달과 막히는 달을 찾습니다',
+ if1:'만약, 올해도<br>때를 놓친다면?',if2:'같은 2027년이라도 사람마다<br>돕는 달과 막는 달이 다릅니다',if3:'나를 돕는 달은 언제일까요?',
+ lit:'금월선녀가<br>당신의 열두 달을<br>비춰 봅니다',
+ ask:['“새해 계획은 세우는데<br>늘 흐지부지돼요”','“이직이든 이사든<br>언제 움직여야 할지 모르겠어요”','“2027년이 삼재라는데<br>괜히 겁이 나요”'],
+ must0:'하나라도 내 얘기 같다면',must:'새해가 가기 전에<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 신년운세',
+ moon0:'금월선녀가',moon:'잡아야 할 달과<br>쉬어야 할 달을',moon1:'열두 달 모두 짚어 드립니다',moonP:'무조건 좋다고 하지 않습니다.<br>조심할 달이 있으면 왜 그런지,<br>무엇을 피하면 되는지까지 적습니다.',moonE:'2027년을<br>나의 해로',
+ box:[['올해 가장 궁금한','돈과 일이<br>풀리는 달을','2027년 월별 흐름으로 짚어 드립니다',[['일과 직장','평가와 승진,<br>이직과 새 일 시작하기 좋은 시기'],['재물','큰돈이 들어오는 시기와<br>돈이 빠져나가는 시기'],['사업과 문서','사업과 부업,<br>계약과 집·부동산']]],
+  ['또, 곁에 있는','사람과 인연의<br>운을 봅니다','누가 돕고 누구를 조심할지 봅니다',[['연애와 결혼','새로운 사랑이 찾아오는 시기,<br>연인과 부부 관계'],['사람운','나를 도와줄 은인과<br>구설을 조심할 때']]],
+  ['그리고 무엇보다','조심할 때를<br>미리 알려 드립니다','알고 있으면 피할 수 있습니다',[['삼재와 대운','삼재인지 확인하고<br>큰 운이 바뀌는지 봅니다'],['건강과 이동','조심할 시기와 생활 습관,<br>이사하고 움직이기 좋은 시기']]]],
+ doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
+wealth:{
+ def:'재물운이란?',defQ:'타고난 돈 그릇, 돈이 들고 나는 때',sky:'내 돈 그릇이<br>얼마나 크고 언제 차는지<br>보는 일입니다',
+ q:'남들만큼 버는데<br>왜 내 통장만<br>늘 그대로일까요…',qa:'금월선녀의 재물사주가',qb:'돈이 새는 곳을 짚어 드립니다',
+ how:'재물운을 어떻게 볼까요?',howT:v=>'태어난 날을 <b>여덟 글자</b>로 바꾸고<br>그 안에서 돈의 글자를 찾아,',howB:'<b>세 가지</b>를 차례로 살펴<br>돈이 오는 길과 새는 길을 봅니다',
+ if1:'만약, 큰돈이 올 때를<br>모르고 지나친다면?',if2:'물길에도 밀물과 썰물이 있듯<br>돈에도 들어오고 나가는 때가 있습니다',if3:'내 밀물은 언제일까요?',
+ lit:'금월선녀가<br>당신의 돈 그릇을<br>비춰 봅니다',
+ ask:['“열심히 버는데<br>통장은 늘 그대로예요”','“돈이 들어오면<br>꼭 나갈 일이 생겨요”','“부업이든 투자든<br>뭘 해야 할지 모르겠어요”'],
+ must0:'하나라도 내 얘기 같다면',must:'돈 쓰기 전에<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 재물사주',
+ moon0:'금월선녀가',moon:'돈이 오는 때와<br>돈이 새는 때를',moon1:'해마다, 달마다 짚어 드립니다',moonP:'부자가 된다는 말만 하지 않습니다.<br>조심할 해가 있으면 왜 그런지,<br>어떻게 막으면 되는지까지 적습니다.',moonE:'들어올 때 잡고<br>샐 때 막도록',
+ box:[['남들과 다른','나만의 돈 그릇을<br>재어 드립니다','타고난 재물의 크기와 모양을 봅니다',[['타고난 재물 그릇','돈복의 크기를 정하는 것과<br>나의 강점, 약점'],['나에게 맞는 돈벌이','돈이 되는 일의 조건과<br>수입을 늘리는 법'],['부업과 투자','나의 투자 성향,<br>나에게 맞는 돈 불리기 원칙']]],
+  ['또, 큰돈이','오고 가는 때를<br>짚어 드립니다','언제 쓰고 언제 아낄지 봅니다',[['앞으로 12년','해마다 점수를 매긴 재물운과<br>큰돈이 오가는 해 대비하기'],['앞으로 12개월','쓸 달과 아낄 달,<br>달마다 지킬 돈 습관']]],
+  ['그리고 나도 모르게','새는 곳을<br>찾아 드립니다','돈이 빠지는 이유부터 봅니다',[['돈이 새는 구조','나의 소비 습관과<br>사람 때문에 나가는 돈'],['집과 노후','집과 문서의 운,<br>말년의 재물과 노후 준비']]]],
+ doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
+romance:{
+ def:'연애운이란?',defQ:'내가 사랑하는 방식, 인연이 오는 때',sky:'내 인연이<br>어떤 사람이고 언제 오는지<br>보는 일입니다',
+ q:'좋아하는 마음은 큰데<br>왜 내 연애는<br>늘 비슷하게 끝날까요…',qa:'금월선녀의 연애사주가',qb:'다음 인연을 짚어 드립니다',
+ how:'연애운을 어떻게 볼까요?',howT:v=>'태어난 날을 <b>여덟 글자</b>로 바꾸고<br>그 안에서 배우자 자리를 찾아,',howB:'<b>세 가지</b>를 차례로 살펴<br>인연이 오는 길을 찾습니다',
+ if1:'만약, 그 인연을<br>모르고 지나친다면?',if2:'꽃도 피는 때가 따로 있듯<br>인연도 들어오는 때가 있습니다',if3:'내 꽃은 언제 필까요?',
+ lit:'금월선녀가<br>당신의 인연을<br>비춰 봅니다',
+ ask:['“언제쯤 좋은 사람을<br>만날 수 있을까요”','“이 사람이 맞는지<br>자꾸 확신이 안 서요”','“결혼은 할 수 있을지<br>가끔 걱정돼요”'],
+ must0:'하나라도 내 얘기 같다면',must:'고백하기 전에<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 연애사주',
+ moon0:'금월선녀가',moon:'다가올 사람과<br>스쳐 갈 사람을',moon1:'구별해 짚어 드립니다',moonP:'듣기 좋은 말만 하지 않습니다.<br>엇갈리는 데가 있으면 왜 그런지,<br>어떻게 바꾸면 되는지까지 적습니다.',moonE:'그 사람이 올 때<br>알아볼 수 있도록',
+ box:[['나에게 올','그 사람의 모습을<br>그려 드립니다','배우자 자리의 글자로 봅니다',[['그 사람의 모습','분위기와 성격, 하는 일,<br>나와의 나이 차이'],['우리의 첫 만남','어디서 어떻게 만날지,<br>운명인 사람을 알아보는 방법'],['잘 맞는 사람','나와 잘 맞는 사람과<br>상처 줄 사람 알아보는 법']]],
+  ['또, 인연이','들어오는 때를<br>짚어 드립니다','언제 움직이고 언제 기다릴지 봅니다',[['앞으로 12년','해마다 점수를 매긴<br>연애운의 긴 흐름'],['앞으로 12개월','월별 연애운과<br>연락하기 좋은 시기']]],
+  ['그리고 이제는','되풀이되는 이유를<br>찾아 드립니다','내 연애의 버릇부터 봅니다',[['반복되는 연애 패턴','시작할 때와 다툴 때<br>되풀이되는 일'],['결혼','몇 살쯤 결혼할지,<br>결혼 전에 꼭 확인할 것']]]],
+ doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
+reunion:{
+ def:'재회운이란?',defQ:'끊어진 인연이 다시 이어지는 때',sky:'멀어진 두 사람이<br>다시 닿을 수 있는지<br>보는 일입니다',
+ q:'잊었다고 생각했는데<br>왜 아직도<br>그 사람이 떠오를까요…',qa:'금월선녀의 재회사주가',qb:'연락할 때를 짚어 드립니다',
+ how:'재회운을 어떻게 볼까요?',howT:v=>v.pair?'두 사람이 태어난 날을<br><b>여덟 글자</b>로 나란히 놓고,':'태어난 날을 <b>여덟 글자</b>로 바꾸고,',howB:'<b>세 가지</b>를 차례로 살펴<br>헤어진 이유와 이어질 때를 찾습니다',
+ if1:'만약, 때가 아닌데<br>먼저 연락한다면?',if2:'안개 속에서 서두르면 길을 잃듯<br>마음에도 열리고 닫히는 때가 있습니다',if3:'지금은 다가갈 때일까요?',
+ lit:'금월선녀가<br>두 사람의 끊어진 끈을<br>비춰 봅니다',
+ ask:['“먼저 연락해도 될지<br>몇 번이나 망설였어요”','“그 사람도 내 생각을<br>하고 있을까요”','“다시 만나도<br>또 헤어질까 봐 겁나요”'],
+ must0:'하나라도 내 얘기 같다면',must:'연락하기 전에<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 재회사주',
+ moon0:'금월선녀가',moon:'다가갈 때와<br>기다릴 때를',moon1:'달마다 짚어 드립니다',moonP:'무조건 다시 만난다고 하지 않습니다.<br>어려우면 왜 어려운지,<br>놓아야 할 때의 신호까지 적습니다.',moonE:'다시 만나든, 보내 주든<br>후회하지 않도록',
+ box:[['우리는 왜','그렇게 좋아하고도<br>헤어졌을까요','말하지 못한 이유를 글자로 봅니다',[['헤어짐이 온 흐름','성격 차이가 만든 장면과<br>다툼이 반복된 이유'],['내가 반복하는 이별','연애할 때 나의 모습과<br>패턴을 끊는 방법'],['그 사람의 연애 방식','그 사람의 성격과<br>이별을 정리하는 방식']]],
+  ['또, 마음이','다시 열리는 때를<br>짚어 드립니다','연락할 달과 피할 달을 봅니다',[['앞으로 24개월','월별 재회운과<br>연락하기 좋은 시기, 피할 때'],['첫 연락','첫 연락은 어떻게 할지,<br>다시 만났을 때 대화법']]],
+  ['그리고 나에게 맞는','선택을<br>찾아 드립니다','다가갈지, 기다릴지 봅니다',[['다가갈까, 기다릴까','얼마나 기다리면 될지,<br>놓아야 할 때의 신호'],['다시 만난 뒤','오래 갈 수 있을지,<br>또 헤어지지 않으려면']]]],
+ doubt:['“또 뻔한 말만 하는 거 아닐까?”','“좋은 말만 해 주겠지”'],doubtA:'풀이마다 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
+lifetime:{
+ def:'평생운이란?',defQ:'타고난 나, 10년마다 바뀌는 큰 운',sky:'내 인생의 때가<br>언제 바뀌는지<br>보는 일입니다',
+ q:'누구보다 애쓰며 사는데<br>왜 나만<br>제자리인 것 같을까요…',qa:'금월선녀의 평생총운이',qb:'풀리는 때를 짚어 드립니다',
+ how:'평생운을 어떻게 볼까요?',howT:v=>'태어난 날을 <b>여덟 글자</b>로 바꾸고<br>10년마다 오는 큰 운과 맞대어,',howB:'<b>세 가지</b>를 차례로 살펴<br>인생이 바뀌는 때를 찾습니다',
+ if1:'만약, 내 때가<br>아직 안 온 거라면?',if2:'별이 계절마다 자리를 옮기듯<br>운도 10년마다 자리를 옮깁니다',if3:'내 별은 지금 어디쯤일까요?',
+ lit:'금월선녀가<br>당신의 인생을<br>비춰 봅니다',
+ ask:['“열심히 사는데<br>늘 제자리인 것 같아요”','“남들은 다 풀리는데<br>나만 늦은 것 같아요”','“내가 뭘 잘하는 사람인지<br>아직 모르겠어요”'],
+ must0:'하나라도 내 얘기 같다면',must:'평생에 한 번은<br><b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 평생총운',
+ moon0:'금월선녀가',moon:'타고난 나와<br>앞으로 올 때를',moon1:'한 권에 모두 적어 드립니다',moonP:'좋은 말만 골라 하지 않습니다.<br>막히는 때가 있으면 왜 그런지,<br>어떻게 지나면 되는지까지 적습니다.',moonE:'내 때가 올 때<br>놓치지 않도록',
+ box:[['남이 아닌','타고난 나를<br>알려 드립니다','여덟 글자에 담긴 나를 봅니다',[['성격과 마음','겉모습과 속마음,<br>장점과 단점 보완법'],['반복되는 패턴','같은 문제가 생기는 이유와<br>바꾸는 방법'],['잘 맞는 직업','일하는 스타일과<br>승진·이직하기 좋은 시기']]],
+  ['또, 인생의','돈과 사랑을<br>짚어 드립니다','언제 들어오고 언제 만날지 봅니다',[['재물운','타고난 재물운의 크기와<br>돈이 들어오는 시기'],['연애와 결혼','배우자의 모습과<br>연애·결혼하기 좋은 시기']]],
+  ['그리고 10년마다','바뀌는 큰 운을<br>펼쳐 드립니다','인생 전체를 한눈에 봅니다',[['나이별 10년 큰 운','인생 전체 운세 그래프와<br>지금 지나는 큰 운'],['앞으로 12년','한눈에 보는 12년과<br>중요한 결정하기 좋은 시기']]]],
+ doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'}};
+const GI_CORN='<i class="gi-c a"></i><i class="gi-c b"></i><i class="gi-c c"></i><i class="gi-c d"></i>';
+const GI_KNOT='<i class="gi-knot" aria-hidden="true"></i>';
+function giHtml(p,K){const {X,T,n,v,risk,lk,faq,smp,tocP,pages}=K,Y={...GI_TX[p.id]},A=k=>`assets/gr/${p.id}-${k}.webp`,toc=EXTRA_DATA.toc[p.id]||[];
+ const img=(k,c,alt='')=>`<img class="${c}" src="${A(k)}" alt="${alt}" decoding="async">`;
+ if(/_(wed|sep)$/.test(v.tk||'')){const w=/wed/.test(v.tk);Y.box=Y.box.map((b,i)=>i<2?b:[b[0],w?'부부의 앞날과 살림까지<br>그려 드립니다':'다시 이어질 때와 살림까지<br>그려 드립니다',b[2],[w?['부부 사이가 깊어지는 시기','지금 우리는 어떤 부부인지,<br>더 단단해지는 방법까지']:['다시 가까워질 수 있는 시기','다시 이어질 수 있을지,<br>시작하기 전에 확인할 것'],b[3][1]]])}
+ if(p.id==='reunion'&&v.solo){Y.lit='금월선녀가<br>끊어진 인연의 끈을<br>비춰 봅니다';Y.box=Y.box.map((b,i)=>i?b:[b[0],b[1],b[2],[b[3][0],b[3][1],['나와 맞는 사람','내가 끌리는 사람의 모습과<br>그 사람 앞에서의 나']]])}
+ return `
+ <section class="gr-cover"><div class="gr-pic gr-hero"><img src="${GR_IMG(p.id,'cover')}" alt="${X.alt[0]}" decoding="async"><div class="gr-cv"><small>금월선녀의</small><h1>${T.nm}</h1><p>${X.cover(n)}</p></div></div></section>
+ <section class="gi-def"><h2>${Y.def}</h2><p class="gi-dq">“${Y.defQ}”</p><div class="gi-sky"><p>${Y.sky}</p></div></section>
+ <section class="gi-q"><p class="gi-ql">${Y.q}</p>${img('a','gi-qi','사주를 들여다보는 금월선녀')}<div class="gi-qe"><p>${Y.qa}</p><b>${Y.qb}</b></div></section>
+ <section class="gi-how gr-how">${GI_CORN}<h2><em>금월선녀는</em>${Y.how}</h2>${GI_KNOT}<p>${Y.howT(v)}</p><p>${Y.howB}</p>${img('b','gi-hi','붓으로 사주를 적는 금월선녀')}</section>
+ <section class="gi-paper"><div class="gi-hanji">${GI_CORN}<h3>${n} 님의 사주를 펼쳐 보니</h3>${X.three(v).map(([a,b,c])=>`<div><b>${esc(a)}</b><strong>${esc(b)}</strong><p>${esc(c)}</p></div>`).join('')}</div></section>
+ <section class="gi-night"><i class="gi-cres"></i><h2>${Y.if1}</h2><p class="gi-s">${Y.if2}</p><p class="gi-b">${Y.if3}</p><i class="gi-star"></i>
+  <div class="gi-arc"><h3>${Y.lit}</h3>${Y.ask.map(t=>`<p>${t}</p>`).join('')}<i class="gi-dots"></i></div>
+  <p class="gi-m0">${Y.must0}</p><div class="gi-laurel"><p>${Y.must}</p></div><h3 class="gi-mn">${Y.mustN}</h3>
+  <div class="gi-mock"><div class="tb"><img src="assets/sample/${p.id}-body.jpg" alt="실제 리포트 화면" loading="lazy"></div><div class="ph"><img src="assets/sample/${p.id}-${smp}.jpg" alt="실제 리포트 화면" loading="lazy"></div></div></section>
+ <section class="gi-risk gr-risk"><h2>${n} 님에게 다가오는<em>${T.w} 위기</em></h2><ol>${risk.map(([t,l],k)=>`<li class="${l?'locked':''}"><i>${l?icon('lock'):k+1}</i><span>${l?(lk[0]++?'언제, 무엇 때문인지 끝까지 짚어 드려요':'막는 방법은 리포트에 적어 드려요'):t}</span></li>`).join('')}</ol></section>
+ <section class="gr-dark gr-offer gi-offer" id="cw-offer"><p class="gr-eye">금월선녀가 직접 짚어 드리는</p><h2 class="gr-brush">${T.nm}</h2><ul class="gr-get">${(SALES[p.id].locks||[]).concat([X.get]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="gr-price"><div><span>${T.nm} 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="fin"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div><p class="gr-small">${pages} PDF를 이메일로 보내드려요. 보통 10분 안에 도착해요.</p></section>
+ <section class="gi-full"><p class="t0">${Y.moon0}</p><h2>${Y.moon}</h2><p class="t1">${Y.moon1}</p><p class="t2">${Y.moonP}</p>${img('c','gi-ci','금월선녀')}<p class="t3">${Y.moonE}</p></section>
+ <section class="gi-blue">${img('roof','gi-roof')}${Y.box.map(([a,b,c,L])=>`<div class="gi-g"><p class="g0">${a}</p><h2>${b}</h2><p class="g1">${c}</p><div class="gi-w">${L.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div>`).join('')}</section>
+ <section class="gi-doubt"><p>혹시… 이런 마음으로<br>망설이고 계신가요?</p>${Y.doubt.map(t=>`<b>${t}</b>`).join('')}<i></i><h2>${Y.doubtA}</h2><small>계산은 생년월일 10,000개를 전문 만세력과<br>맞춰 봤고, 모두 똑같았습니다</small><img class="gi-fi" src="${p.id==='intimate'?A('f'):GR_IMG(p.id,'band')}" alt="" decoding="async"></section>
+ <section class="gi-cmp gr-cmp"><h2>무료로 본 것과<em>리포트에서 볼 것</em></h2><table><thead><tr><th></th><th>무료</th><th>리포트</th></tr></thead><tbody>${X.free.map(([t,f])=>`<tr><td>${t}</td><td class="${f?'o':'x'}">${f?'○':'–'}</td><td class="o">○</td></tr>`).join('')}</tbody></table></section>
+ <section class="gi-toc gr-toc"><div class="gi-th"><i>금월</i><p>금월선녀의</p><h2>${T.nm}<br><em>목차</em></h2></div><ol>${toc.map(t=>{if(v.solo&&CW_TOC_TITLES_RN_S[t[0]])t=[t[0],...CW_TOC_TITLES_RN_S[t[0]]];return `<li><span>제${t[0]}장</span><b>${esc(t[1])}</b>${t[2]?`<em>${esc(t[2])}</em>`:''}<ul>${(tocP[t[0]]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`}).join('')}</ol></section>
+ <section class="gr-paper gr-faq"><h2>자주 묻는 질문</h2>${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+ <section class="gr-end">${`<div class="gr-pic"><img src="${GR_IMG(p.id,'end')}" alt="금월선녀" decoding="async"><h2>${X.end}</h2></div>`}</section><div class="cw-spacer"></div>`}
+
+// 실사 상세 페이지(사장님 2027-01-01 "사주별관이랑 비슷하게, 웹툰식은 릴스랑 안 맞아"). 6개 상품 모두 같은 틀, 사진과 글만 다르다.
+// 사진은 상품·칸마다 따로 찍은 금월선녀 25장(전부 860×1411, 머리 위~손에 든 물건 아래). 계산(cwCompute)·가격·목차·질문 글은 지금 상세 페이지와 같은 것을 쓴다(제1조항).
+const GR_IDS=['newyear','wealth','romance','intimate','reunion','lifetime'];
+const GR_U=v=>v.map.unit==='month'?'달':'해',GR_CNT=(v,k)=>v.map.cells.filter(c=>c[k].length).length;
+const GR_WHEN=v=>{const u=GR_U(v),g=GR_CNT(v,'good'),b=GR_CNT(v,'bad');return `좋은 ${u} ${g?g+'번':'없음'}, 조심할 ${u} ${b?b+'번':'없음'}`};
+const GR_SEAT=v=>'자축인묘진사오미신유술해'[v.fp.day.branch]+'('+'子丑寅卯辰巳午未申酉戌亥'[v.fp.day.branch]+')';
+const GR_NEAR=(v,k)=>{const c=(k&&v.map.cells.find(c=>c.good.includes(k)))||v.map.cells.find(c=>c.good.length);return c?cwWhen(c):''};
+const GR_TX={
+newyear:{cover:()=>'2027년에는 나도<br>나의 해로 만들어 보자',
+ what:'신년운세란?',whatA:'내 사주가<br>2027년을 만나는 이야기',whatB:'같은 2027년이라도<br>누구는 풀리고 누구는 막히는 이유,<br><b>나를 돕는 달이 다르기 때문입니다</b>',
+ how:'2027년을 어떻게 볼까요?',three:v=>[['1. 2027년이 나에게 주는 기운',`${v.ny.sg} · ${v.ny.bg}`,'정미년의 두 글자가 내 사주에서 맡는 역할이에요.'],['2. 삼재와 큰 운의 변화',`${v.ny.sj?v.ny.sj:'삼재 아님'}, 대운 ${v.ny.dwCh?'바뀜':'그대로'}`,'대운은 10년마다 바뀌는 큰 운이에요.'],['3. 풀리는 달과 막히는 달',GR_WHEN(v),'2027년 1월부터 12월까지 한 달씩 짚었어요.']],
+ ask:['올해는 정말<br>작년과 달라지고 싶어요','이직이든 이사든<br>언제 움직여야 할지 모르겠어요','2027년이 삼재라는데<br>괜히 겁이 나요','새해 계획은 세우는데<br>늘 흐지부지돼요'],askEnd:'의지가 약해서가 아니라<br><b>움직일 달을 몰랐던 걸 수 있어요</b>',
+ get:'돈이 들어오는 달과 나가는 달',free:[['2027년 운의 좋은 점과 조심할 점',1],['좋은 달이 몇 번인지',1],['1월부터 12월까지 달마다 할 일',0],['돈이 들어오는 달과 나가는 달',0],['이직·이사·계약하기 좋은 시기',0],['나를 도와줄 은인',0],['조심할 건강과 구설',0]],
+ cap:['1월부터 12월까지 달마다 매긴 점수','처음 보는 분도 읽히는 쉬운 설명'],end:'나를 돕는 달,<br>미리 알고 시작하세요',alt:['눈 덮인 대문 앞에서 청사초롱을 든 금월선녀','열두 장의 종이 앞에서 붓을 든 금월선녀']},
+wealth:{cover:n=>`${n} 님의 돈,<br>언제 들어오고 어디로 샐까요?`,
+ what:'재물운이란?',whatA:'타고난 돈 그릇과,<br>돈이 들고 나는 때',whatB:'똑같이 벌어도<br>누구는 모이고 누구는 새는 이유,<br><b>돈이 오는 때가 다르기 때문입니다</b>',
+ how:'재물운을 어떻게 볼까요?',three:v=>[['1. 돈을 버는 방식',v.money,'내 여덟 글자에서 돈이 만들어지는 길이에요.'],['2. 돈을 다루는 버릇',`${v.risk} ${v.T.riskW}`,'들어온 돈을 지키는지, 굴리는지를 봐요.'],['3. 돈이 오고 가는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']],
+ ask:['열심히 버는데<br>통장은 늘 그대로예요','부업이든 투자든<br>뭘 해야 할지 모르겠어요','돈이 들어오면<br>꼭 나갈 일이 생겨요','집은 언제 사야 할지<br>도무지 모르겠어요'],askEnd:'돈복이 없어서가 아니라<br><b>때를 몰라서 놓쳤을 수 있어요</b>',
+ get:'나에게 맞는 부업과 투자 방법',free:[['타고난 돈 성향',1],['앞으로 12년 중 좋은 해가 몇 번인지',1],['해마다 재물 점수와 할 일',0],['앞으로 12개월, 돈 쓸 달과 아낄 달',0],['돈이 새는 곳과 막는 법',0],['나에게 맞는 부업과 투자 방법',0],['집 장만과 노후의 돈',0]],
+ cap:['해마다 점수를 매긴 12년 재물운','처음 보는 분도 읽히는 쉬운 설명'],end:'돈이 들어오는 때,<br>미리 알고 맞이하세요',alt:['금화가 가득한 자개함을 든 금월선녀','주판을 두드리는 금월선녀']},
+romance:{cover:n=>`${n} 님의 다음 인연,<br>언제 어떤 사람으로 올까요?`,
+ what:'연애운이란?',whatA:'내가 사랑하는 방식과,<br>인연이 들어오는 때',whatB:'좋은 사람이어도<br>누구는 이어지고 누구는 엇갈리는 이유,<br><b>인연이 오는 때가 다르기 때문입니다</b>',
+ how:'연애운을 어떻게 볼까요?',three:v=>[['1. 인연을 만나는 방식',v.money,'내 여덟 글자에서 인연이 이어지는 길이에요.'],['2. 사랑할 때의 버릇',`${v.risk} ${v.T.riskW}`,'먼저 다가가는지, 천천히 여는지를 봐요.'],['3. 인연이 오고 가는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']],
+ ask:['좋아하는 마음은 큰데<br>연애는 늘 비슷하게 끝나요','언제쯤 좋은 사람을<br>만날 수 있을까요','이 사람이 맞는지<br>자꾸 확신이 안 서요','결혼은 할 수 있을지<br>가끔 걱정돼요'],askEnd:'매력이 없어서가 아니라<br><b>인연이 오는 때를 몰랐을 수 있어요</b>',
+ get:'잘 맞는 사람과 조심할 사람',free:[['타고난 연애 성향',1],['앞으로 12년 중 좋은 해가 몇 번인지',1],['다음 연인은 어떤 사람인지',0],['어디서, 어떻게 만나는지',0],['앞으로 12개월 월별 연애운',0],['내 연애가 늘 엇갈리는 이유',0],['결혼 시기와 결혼 상대',0]],
+ cap:['해마다 점수를 매긴 12년 연애운','글자마다 뜻을 적은 나의 사주표'],end:'인연이 오는 때,<br>놓치지 말고 맞이하세요',alt:['벚꽃 아래 붉은 실을 든 금월선녀','거울을 든 금월선녀']},
+intimate:{cover:()=>'우리 두 사람,<br>오래 함께할 수 있을까요?',
+ what:'궁합이란?',whatA:'두 사람의 사주가<br>만나는 자리',whatB:'서로 좋아하는데도<br>같은 일로 자꾸 다투는 이유,<br><b>타고난 기운이 다르기 때문입니다</b>',
+ how:'궁합을 어떻게 볼까요?',three:v=>[v.pair?['1. 두 사람의 궁합 점수',`${v.pair.score}점`,`${v.pair.name} 님과 나의 여덟 글자를 나란히 놓고 봤어요.`]:['1. 나의 배우자 자리',GR_SEAT(v),'태어난 날의 아래 글자예요. 오래 함께할 사람을 봐요.'],v.pair?['2. 두 사람의 배우자 자리',CW_PALACE_SHORT[v.pair.palace]||'','함께 살 때 편한지, 부딪히는지를 봐요.']:['2. 가까워지는 해',GR_NEAR(v,'hap_im')||'리포트에서 자세히','두 사람이 가까워지기 쉬운 때예요.'],['3. 가까워지고 멀어지는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']],
+ ask:['같이 있는데도<br>가끔 혼자인 것 같아요','왜 늘 같은 일로<br>다투는지 모르겠어요','이 사람과 결혼해도<br>괜찮을까요','그 사람 속마음을<br>도무지 모르겠어요'],askEnd:'사랑이 식어서가 아니라<br><b>표현하는 방식이 다를 수 있어요</b>',
+ get:'그 사람의 속마음과 사랑 표현',free:[['나의 인연 성향',1],['앞으로 12년 중 좋은 해가 몇 번인지',1],['서로 끌리는 이유',0],['자주 다투는 이유와 화해법',0],['그 사람의 속마음과 사랑 표현',0],['돈과 생활 습관이 맞는지',0],['결혼 시기와 부부가 된 모습',0]],
+ cap:['해마다 점수를 매긴 12년 궁합운','처음 보는 분도 읽히는 쉬운 설명'],end:'두 사람의 때,<br>미리 알고 지켜 가세요',alt:['원앙 한 쌍을 든 금월선녀','두루마리 두 개를 펼친 금월선녀']},
+reunion:{cover:()=>'그 사람과 나,<br>다시 이어질 수 있을까요?',
+ what:'재회운이란?',whatA:'끊어진 인연이<br>다시 이어지는 때',whatB:'똑같이 연락해도<br>누구는 이어지고 누구는 멀어지는 이유,<br><b>마음이 열리는 때가 다르기 때문입니다</b>',
+ how:'재회운을 어떻게 볼까요?',three:v=>[v.pair?['1. 두 사람의 궁합 점수',`${v.pair.score}점`,`${v.pair.name} 님과 나의 여덟 글자를 나란히 놓고 봤어요.`]:['1. 나의 배우자 자리',GR_SEAT(v),'태어난 날의 아래 글자예요. 깊은 인연을 봐요.'],v.pair?['2. 두 사람의 배우자 자리',CW_PALACE_SHORT[v.pair.palace]||'','다시 만나면 편할지, 부딪힐지를 봐요.']:['2. 다시 이어지기 좋은 달',GR_NEAR(v,'best_re')||'리포트에서 자세히','앞으로 24개월에서 짚은 달이에요.'],['3. 이어지고 엇갈리는 때',GR_WHEN(v),'앞으로 24개월을 한 달씩 짚었어요.']],
+ ask:['헤어졌는데도<br>자꾸 생각이 나요','먼저 연락해도 될지<br>몇 번이나 망설였어요','그 사람도 내 생각을<br>하고 있을까요','다시 만나도<br>또 헤어질까 봐 겁나요'],askEnd:'마음이 모자라서가 아니라<br><b>연락할 때를 몰랐을 수 있어요</b>',
+ get:'다가갈지 기다릴지, 나에게 맞는 선택',free:[['나의 인연 성향',1],['앞으로 24개월 중 좋은 달이 몇 번인지',1],['우리가 헤어진 진짜 이유',0],['연락하기 좋은 달과 피할 달',0],['첫 연락은 어떻게 할지',0],['다가갈지, 기다릴지',0],['다시 만나면 오래 갈지',0]],
+ cap:['달마다 점수를 매긴 24개월 재회운','처음 보는 분도 읽히는 쉬운 설명'],end:'다시 이어지는 때,<br>서두르지 말고 준비하세요',alt:['다리 위에서 등불을 들고 기다리는 금월선녀','끊어진 붉은 끈을 다시 묶는 금월선녀']},
+lifetime:{cover:n=>`${n} 님의 인생,<br>언제부터 풀릴까요?`,
+ what:'평생운이란?',whatA:'타고난 나와,<br>10년마다 바뀌는 큰 운',whatB:'똑같이 애써도<br>누구는 일찍 풀리고 누구는 늦는 이유,<br><b>운이 바뀌는 때가 다르기 때문입니다</b>',
+ how:'평생운을 어떻게 볼까요?',three:v=>{const k=v.fp.day.stem,el=CW_STEM_EL[k],yr=new Date().getFullYear(),x=v.dw.periods.find(x=>x.startYear>yr);return [['1. 타고난 나',`${'갑을병정무기경신임계'[k]}${el}(${'甲乙丙丁戊己庚辛壬癸'[k]}${CW_EL_HANJA[el]})`,'태어난 날의 위 글자예요. 사주에서 나 자신을 뜻해요.'],['2. 인생의 전환점',x?`${x.ageFrom}세부터 새로운 운`:'리포트에서 자세히','10년마다 바뀌는 큰 운이 다시 바뀌는 나이예요.'],['3. 풀리는 때와 막히는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']]},
+ ask:['열심히 사는데<br>늘 제자리인 것 같아요','남들은 다 풀리는데<br>나만 늦은 것 같아요','이직·결혼·이사,<br>언제 해야 할지 모르겠어요','내가 뭘 잘하는 사람인지<br>아직 모르겠어요'],askEnd:'노력이 모자라서가 아니라<br><b>아직 내 때가 안 왔을 수 있어요</b>',
+ get:'나에게 맞는 직업과 이직 시기',free:[['타고난 성향',1],['앞으로 12년 중 좋은 해가 몇 번인지',1],['나에게 맞는 직업과 이직 시기',0],['돈이 들어오는 시기와 모으는 법',0],['배우자의 모습과 결혼 시기',0],['10년마다 바뀌는 큰 흐름',0],['나에게 좋은 색·숫자·방향',0]],
+ cap:['앞으로 12년을 한눈에 보는 표','처음 보는 분도 읽히는 쉬운 설명'],end:'내 운이 풀리는 때,<br>미리 알고 준비하세요',alt:['별이 가득한 밤 혼천의를 든 금월선녀','큰 책을 펼친 금월선녀']}};
+const GR_IMG=(id,k)=>`assets/gr/${id}-${k}.webp`;
+// 상세 화면 사진 미리 받기: 이름 단계 = 맨 위 3장, 질문 단계 = 나머지를 위에서부터(옛 웹툰 그림은 더 이상 안 받는다)
+const grPre=(id,level,sd)=>[GR_IMG(id,'cover'),...(sd?[]:[`assets/gr/sky-${id}.webp`,GR_IMG(id,'a')]),...(level==='top'||sd?[]:[GR_IMG(id,'b'),`assets/gr/star-${id}.webp`,...['c','roof',id==='intimate'?'f':'band','end'].map(k=>GR_IMG(id,k))])];
+function grPage(p,i){
+ const d=draft(p.id),key=revealKey(p,d),X=GR_TX[p.id];
+ app.innerHTML=`<div class="shell flow cw-result gr" data-product="${p.id}"><div class="flow-top cw-top"><a class="icon-btn" href="#/" aria-label="홈으로">${icon('close')}</a><span>${esc(p.name)}</span><span class="icon-btn" aria-hidden="true"></span></div><main id="main"><div class="cw-loading">사주를 펼치는 중…</div></main></div>`;
+ cwLoad().then(lib=>{if(!document.querySelector('.cw-result'))return;cwPid=p.id;const v=cwCompute(p,d,lib),T=v.T,n=esc(v.name);cwNm=v.name;const days=typeof eventDays==='function'?eventDays():null;
+ const G=x=>['calm','scroll'].includes(x)?`assets/gr/${x}.webp`:GR_IMG(p.id,x),pages=T.pages||'약 50쪽',lk=[0],smp=p.id==='lifetime'?'005':'05',tocP=CW_TOC_PAGES[v.tk]||CW_TOC_PAGES[p.id];
+ const risk=(()=>{const t=document.createElement('div');t.innerHTML=cwRisks(v);return [...t.querySelectorAll('li')].map(li=>[li.querySelector('span').innerHTML,li.classList.contains('locked')])})();
+ const pic=(img,cls,html='',alt='')=>`<div class="gr-pic ${cls}"><img src="${G(img)}" alt="${alt}" decoding="async">${html}</div>`;
+ const faq=[FAQ[0],FAQ[1],FAQ[2],...((typeof PRODUCT_FAQ!=='undefined'&&PRODUCT_FAQ[p.id])||[]),FAQ[5]];
+ if(GI_TX[p.id]){document.querySelector('.cw-result').classList.add('gi');document.querySelector('#main').innerHTML=giHtml(p,{X,T,n,v,risk,lk,faq,smp,tocP,pages})}else document.querySelector('#main').innerHTML=`
+ <section class="gr-cover">${pic('cover','gr-hero',`<div class="gr-cv"><small>금월선녀의</small><h1>${T.nm}</h1><p>${X.cover(n)}</p></div>`,X.alt[0])}</section>
+ <section class="gr-paper gr-what"><h2>${X.what}</h2><p class="gr-q">“${X.whatA}”</p></section>
+ ${pic('band','gr-coins',`<p>${X.whatB}</p>`)}
+ <section class="gr-dark gr-how"><h2><em>금월선녀</em>는<br>${X.how}</h2><p class="gr-sub">태어난 해·달·날·시를 여덟 글자로 바꿔<br>세 가지를 차례로 봅니다</p>${pic('how','gr-fade','',X.alt[1])}
+  <div class="gr-card gr-three"><h3>${n} 님의 사주를 펼쳐 보니</h3>
+   ${X.three(v).map(([a,b,c])=>`<div><b>${esc(a)}</b><strong>${esc(b)}</strong><p>${esc(c)}</p></div>`).join('')}</div></section>
+ <section class="gr-ask">${pic('ask','',`<h2>혹시, 이런 마음으로<br>찾아오셨나요?</h2>`,'금월선녀')}<div class="gr-ask-l">${X.ask.map(t=>`<p>“${t}”</p>`).join('')}</div><p class="gr-ask-e">${X.askEnd}</p></section>
+ <section class="gr-paper gr-risk"><h2>${n} 님에게 다가오는<br><em>${T.w} 위기</em></h2><ol>${risk.map(([t,l],k)=>`<li class="${l?'locked':''}"><i>${l?icon('lock'):k+1}</i><span>${l?(lk[0]++?'언제, 무엇 때문인지 끝까지 짚어 드려요':'막는 방법은 리포트에 적어 드려요'):t}</span></li>`).join('')}</ol></section>
+ <section class="gr-dark gr-offer" id="cw-offer"><p class="gr-eye">금월선녀가 직접 짚어 드리는</p><h2 class="gr-brush">${T.nm}</h2><ul class="gr-get">${(SALES[p.id].locks||[]).concat([X.get]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="gr-price"><div><span>${T.nm} 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="fin"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div><p class="gr-small">${pages} PDF를 이메일로 보내드려요. 보통 10분 안에 도착해요.</p></section>
+ <section class="gr-paper gr-cmp"><h2>무료로 본 것과<br><em>리포트에서 볼 것</em></h2><table><thead><tr><th></th><th>무료</th><th>리포트</th></tr></thead><tbody>${X.free.map(([t,f])=>`<tr><td>${t}</td><td class="${f?'o':'x'}">${f?'○':'–'}</td><td class="o">○</td></tr>`).join('')}</tbody></table></section>
+ <section class="gr-dark gr-real"><h2>실제로 받아 보시는<br><em>리포트입니다</em></h2><p class="gr-sub">예시 사주로 만든 진짜 리포트 화면이에요</p><figure><img src="assets/sample/${p.id}-body.jpg" alt="${X.cap[0]}" loading="lazy"><figcaption>${X.cap[0]}</figcaption></figure><figure><img src="assets/sample/${p.id}-${smp}.jpg" alt="${X.cap[1]}" loading="lazy"><figcaption>${X.cap[1]}</figcaption></figure></section>
+ <section class="gr-doubt">${pic('calm','',`<h2>“또 뻔한 말만<br>듣는 거 아닐까?”</h2>`,'금월선녀')}<div class="gr-card"><p>풀이마다 <b>내 사주의 어느 글자 때문인지</b> 함께 적어 드려요.</p><p>계산은 생년월일 10,000개를 전문 만세력과 맞춰 봤고, <b>모두 똑같았어요.</b></p></div></section>
+ <section class="gr-dark gr-toc">${pic('scroll','',`<div class="gr-scr"><b>${T.nm}</b><span>모두 ${(EXTRA_DATA.toc[p.id]||[]).length}장</span></div>`,'두루마리를 펼친 금월선녀')}<div class="gr-card"><ol>${(EXTRA_DATA.toc[p.id]||[]).map(t=>{if(v.solo&&CW_TOC_TITLES_RN_S[t[0]])t=[t[0],...CW_TOC_TITLES_RN_S[t[0]]];return `<li><i>${t[0]}</i><div><b>${esc(t[1])}</b><ul>${(tocP[t[0]]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></li>`}).join('')}</ol></div></section>
+ <section class="gr-paper gr-faq"><h2>자주 묻는 질문</h2>${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+ <section class="gr-end">${pic('end','',`<h2>${X.end}</h2>`,'금월선녀')}</section><div class="cw-spacer"></div>`;
+ const bar=document.createElement('div');bar.className='cw-bar-fixed gr-bar';bar.innerHTML=`${days!==null?`<p>할인 혜택 마감까지 <b>D-${days}</b></p>`:''}<button type="button" data-cw-buy>내 ${T.nm} 지금 받아보기</button>`;document.querySelector('.cw-result').appendChild(bar);
+ {const sp=document.querySelector('.cw-result .cw-spacer'),f=()=>sp.style.height=bar.offsetHeight+'px';f();requestAnimationFrame(f);setTimeout(f,800)}
+ const offer=document.querySelector('#cw-offer');
+ const onScroll=()=>{if(!bar.isConnected){removeEventListener('scroll',onScroll);return}bar.classList.toggle('show',offer.getBoundingClientRect().top<innerHeight*.8)};addEventListener('scroll',onScroll,{passive:true});onScroll();
+ bar.querySelector('[data-cw-buy]').onclick=()=>{revealState.key=key;advance(p,i)};
+ window.uTrack&&uTrack('cw_result',{product:p.id});
+ // 어디까지 봤는지: 지금 상세 페이지와 같은 이름으로 보내 앞뒤를 비교할 수 있게 한다
+ const steps=[['04_year','.gr-how'],['06_risk','.gr-risk'],['07_price','#cw-offer'],['08_why','.gr-cmp'],['10_book','.gr-real'],['11_contents','.gr-toc'],['13_end','.gr-end']],seen=new Set();
+ const onSee=()=>{if(!bar.isConnected){removeEventListener('scroll',onSee);return}for(const [a,q] of steps){if(seen.has(a))continue;const e=document.querySelector('.gr '+q);if(e&&e.getBoundingClientRect().top<innerHeight*.6){seen.add(a);window.uTrack&&uTrack(`see_${p.id}_${a}`,{product:p.id})}}};addEventListener('scroll',onSee,{passive:true});
+ }).catch(e=>{console.error(e);document.querySelector('#main').innerHTML='<div class="cw-loading">잠시 후 다시 시도해 주세요.</div>'});
+}
+
+// 상품 표지(홈에서 눌렀을 때 첫 화면): 글은 지금 사이트 표지 그대로, 그림만 실사
+// 이름·질문 화면: 사진을 통째로 보이게 하고 남는 양옆은 같은 사진을 흐리게 깐다
+const grBg=h=>h;
+const grLines=id=>{const [a,b]=CW_COVER_ALT[id].split(' — '),nm=CW_TX[id].nm;return [a.replace(nm,'').trim(),nm,b]};
+function grCover(p){const [a,nm,b]=grLines(p.id);return `<div class="cw-cover-video cw-cover-bg gr-cbg" data-p="${p.id}"><img src="${GR_IMG(p.id,'cover')}" alt="" width="860" height="1411" fetchpriority="high" decoding="async"></div><div class="cw-cover-title gr-ct"><p>${a}</p><b>${nm}</b><p>${b}</p></div>`}
+// 홈 카드·큰 그림, 인사·이름·질문 화면 배경도 실사로
+for(const id of GR_IDS){const m={originalImage:GR_IMG(id,'how'),background:GR_IMG(id,'cover'),alt:'금월선녀'},c=`assets/gr/card-${id}.webp`;
+ CARD_POSTERS[id]=c;for(const k of ['card','hero'])if(MEDIA[id+'.'+k])MEDIA[id+'.'+k]={...MEDIA[id+'.'+k],image:c};
+ MEDIA[id+'.cover']={...MEDIA[id+'.cover'],image:GR_IMG(id,'cover'),alt:'금월선녀'};
+ STORY_MEDIA[id+'.name']=m;STORY_MEDIA[id+'.intro']={character:'assets/geumwol/blank.png',originalImage:GR_IMG(id,'cover'),background:GR_IMG(id,'cover'),alt:'금월선녀'};
+ CW_STEP_BG[id]={ask:'assets/gr/calm.webp',question:GR_IMG(id,'ask')};}
+
+
 function cwPage(p,i){
+ if(GR_IDS.includes(p.id))return grPage(p,i);
  const d=draft(p.id),key=revealKey(p,d);
  app.innerHTML=`<div class="shell flow cw-result" data-product="${p.id}"><div class="flow-top cw-top">${'<a class="icon-btn" href="#/" aria-label="홈으로">'+icon('close')+'</a>'}<span>${esc(p.name)}</span><span class="icon-btn" aria-hidden="true"></span></div><main id="main"><div class="cw-loading">사주를 펼치는 중…</div></main></div>`;
  cwPid=p.id;cwLoad().then(lib=>{if(!document.querySelector('.cw-result'))return;cwPid=p.id;const v=cwCompute(p,d,lib),T=v.T,n=esc(v.name);cwNm=v.name;const days=typeof eventDays==='function'?eventDays():null;
@@ -8664,7 +9176,7 @@ function cwPage(p,i){
 
 // D. 결제 화면 (청월 96~100번): 맨 위 붓글씨 배너 칸, 세 칸 고르기(하나 더 고르면 전부 10%, 지금 묶음 규칙 그대로), 큰 버튼 문구.
 function cwCheckout(p,d){
- const hero=document.querySelector('.co2 .co-hero');if(hero)hero.outerHTML=(cwPid=p.id,cwSlot(33,335,100,'붓글씨 '+CW_TX[p.id].nm+' + 금월선녀','<p class="cw-banner-t">'+CW_TX[p.id].nm+'</p>'));
+ const hero=document.querySelector('.co2 .co-hero');if(hero&&GR_IDS.includes(p.id)){cwPid=p.id;hero.outerHTML=`<div class="gr-banner"><img src="${GR_IMG(p.id,'band')}" alt=""><p>${CW_TX[p.id].nm}</p></div>`}else if(hero)hero.outerHTML=(cwPid=p.id,cwSlot(33,335,100,'붓글씨 '+CW_TX[p.id].nm+' + 금월선녀','<p class="cw-banner-t">'+CW_TX[p.id].nm+'</p>'));
  const T=CW_TX[p.id],xs=[...new Set(T.sets.flatMap(x=>x.ids))],sets=T.sets.filter(x=>x.ids.every(id=>document.querySelector(`.bundle-x input[name=extra][value="${id}"]`)));
  const sum=x=>x.ids.reduce((a,id)=>a+(pById(id)?.price||0),p.price),cost=x=>x.ids.length?discounted(sum(x)):p.price;
  const box=document.createElement('section');box.className='cw-sets';
