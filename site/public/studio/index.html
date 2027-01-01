@@ -8,710 +8,108 @@
 <link rel="icon" type="image/svg+xml" href="/studio/icon.svg">
 <link rel="apple-touch-icon" href="/studio/apple-touch-icon.png">
 <link rel="manifest" href="/studio/manifest.webmanifest">
-<meta name="theme-color" content="#151115">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f3ecdc">
 <style>
 @font-face { font-family: Pretendard; src: url(/assets/fonts/PretendardVariable.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-:root {
-  --paper: #f3ecdc; --paper2: #ebe2cc; --card: #fbf7ee; --ink: #000; --ink2: #000; --line: #d9cdb1;
-  --red: #9e2f22; --red2: #c0473a; --gold: #b8954a;
-  --yt: #d93025; --ig: #c13584; --fb: #1877f2; --th: #1f1b16; --dg: #ff6f0f; --ok: #3d7a4a;
-  --r: 14px; --shadow: 0 1px 0 rgba(58,46,34,.06), 0 8px 24px -12px rgba(58,46,34,.25);
-}
+:root { --paper: #f3ecdc; --card: #fbf7ee; --ink: #1d1712; --soft: #5d5043; --line: #d9cdb1; --red: #9e2f22; }
 * { box-sizing: border-box; }
-html, body { margin: 0; }
-body { background: var(--paper); color: var(--ink); font-family: Pretendard, "Gowun Batang", sans-serif; font-weight: 700; font-size: 17px; line-height: 1.6;
-  background-image: radial-gradient(rgba(120,95,60,.06) 1px, transparent 1px); background-size: 4px 4px; min-height: 100vh; }
-button, input, select { font: inherit; color: inherit; }
-.han { font-family: "Song Myung", serif; }
-.seal { display: inline-grid; place-items: center; width: 40px; height: 40px; background: var(--red); color: #f6e6c8;
-  font-family: "Song Myung", serif; font-size: 13px; line-height: 15px; text-align: center; border-radius: 3px; flex: none; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.5 Pretendard, sans-serif; word-break: keep-all; font-variant-numeric: tabular-nums; }
+button, input { font: inherit; color: inherit; }
 .hidden { display: none !important; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
-/* 로그인 */
-#login { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
-.login-card { width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-  padding: 36px 28px 28px; box-shadow: var(--shadow); text-align: center; position: relative; }
-.login-card::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line); border-radius: 12px; pointer-events: none; }
-.login-card .seal { width: 64px; height: 64px; font-size: 20px; line-height: 23px; margin-bottom: 16px; }
-.login-card h1 { font-family: "Song Myung", serif; font-weight: 400; font-size: 28px; margin: 0 0 4px; }
-.login-card p { color: var(--ink2); margin: 0 0 22px; font-size: 15px; }
-.field { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 16px; }
-.field:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 10px; padding: 11px 16px;
-  background: var(--red); color: #fff7ea; cursor: pointer; font-weight: 700; text-decoration: none; transition: transform .08s, background .15s; }
-.btn:hover { background: var(--red2); } .btn:active { transform: translateY(1px); }
-.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); font-weight: 700; }
-.btn.ghost:hover { background: var(--paper2); }
-.btn.small { padding: 7px 11px; font-size: 14px; border-radius: 8px; }
-.btn.block { width: 100%; margin-top: 12px; }
-.err { color: var(--red); min-height: 22px; font-size: 14px; margin-top: 10px; }
+#login { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
+#loginForm { width: 100%; max-width: 360px; }
+#login h1 { font-size: 26px; margin: 0 0 18px; }
+#pw { width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+#loginForm button { width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font-weight: 700; cursor: pointer; }
+#loginErr { color: var(--red); min-height: 26px; margin: 10px 0 0; }
 
-/* 머리 */
-header { position: sticky; top: 0; z-index: 5; background: rgba(243,236,220,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.bar { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
-.brand b { font-family: "Song Myung", serif; font-weight: 400; font-size: 21px; }
-.brand small { display: block; color: var(--ink2); font-size: 12px; line-height: 1; }
-select.field { width: auto; padding: 8px 10px; font-size: 14px; }
-nav { max-width: 1120px; margin: 0 auto; padding: 0 12px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-nav button { border: 0; background: none; padding: 10px 12px 12px; cursor: pointer; color: var(--ink2); white-space: nowrap; border-bottom: 3px solid transparent; }
-nav button.on { color: var(--ink); border-bottom-color: var(--red); font-weight: 700; }
-main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 80px; }
-h2.sec { font-family: "Song Myung", serif; font-weight: 400; font-size: 24px; margin: 6px 0 14px; display: flex; align-items: center; gap: 10px; }
-h2.sec::before { content: ""; width: 6px; height: 22px; background: var(--red); border-radius: 2px; }
-.muted { color: var(--ink2); font-size: 14px; }
-.empty { background: var(--card); border: 1px dashed var(--line); border-radius: var(--r); padding: 28px 20px; text-align: center; color: var(--ink2); }
+#app { max-width: 720px; margin: 0 auto; padding: 24px 16px 56px; }
+.when { color: var(--soft); font-size: 15px; margin: 0; }
+h1, h2 { margin: 0; line-height: 1.35; }
+#app h1 { font-size: 26px; }
+#app h2 { font-size: 20px; margin: 40px 0 12px; }
 
-/* 날짜 칩 */
-.days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
-.day { flex: none; min-width: 66px; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 8px 10px; text-align: center; cursor: pointer; }
-.day b { display: block; font-size: 18px; } .day span { font-size: 12px; color: var(--ink2); }
-.day.on { background: var(--ink); color: #f6ecd6; border-color: var(--ink); } .day.on span { color: #fff; }
-.day .dots { display: flex; gap: 3px; justify-content: center; margin-top: 4px; }
-.day .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); } .day .dots i.ok { background: var(--ok); }
-.progress { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.progress .track { flex: 1; height: 8px; background: var(--paper2); border-radius: 99px; overflow: hidden; }
-.progress .fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--red)); border-radius: 99px; transition: width .3s; }
+.steps { list-style: none; margin: 20px 0 0; padding: 0; }
+.steps li { padding: 13px 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: baseline; gap: 10px; }
+.row b { font-size: 24px; font-weight: 700; margin-left: auto; }
+.row i { font-style: normal; width: 68px; text-align: right; font-weight: 700; }
+.bar { height: 10px; margin-top: 7px; background: #e6dcc3; border-radius: 3px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--red); }
 
-/* 게시물 카드 */
-.slot { font-family: "Song Myung", serif; font-size: 18px; margin: 22px 0 10px; color: var(--ink2); }
-.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-.post { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; position: relative; }
-.post::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); }
-.post.done { opacity: .62; }
-.post-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px 8px 18px; }
-.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; color: #fff; background: var(--c); }
-.time { font-size: 13px; color: var(--ink2); }
-.hot { margin-left: auto; font-size: 12px; color: var(--red); border: 1px solid #e6c2b9; background: #fbeee9; padding: 2px 8px; border-radius: 99px; }
-.post h3 { margin: 0; padding: 0 14px 10px 18px; font-size: 16.5px; line-height: 1.45; word-break: keep-all; }
-.media { background: #1d1813; display: flex; justify-content: center; }
-.media video { width: 100%; max-height: 420px; background: #1d1813; }
-.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); }
-.thumbs img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; cursor: zoom-in; }
-.texts { padding: 10px 14px 4px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-details.tx { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-details.tx summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; font-size: 14px; }
-details.tx summary::-webkit-details-marker { display: none; }
-details.tx summary .lab { font-weight: 700; }
-details.tx summary .pre { color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
-details.tx pre { margin: 0; padding: 4px 12px 12px; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font-family: inherit; font-size: 14.5px; line-height: 1.65; border-top: 1px dashed var(--line); max-height: 360px; overflow: auto; }
-.copy { flex: none; border: 1px solid var(--line); background: var(--paper); border-radius: 7px; padding: 3px 9px; font-size: 13px; cursor: pointer; }
-.copy.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
-#rules, #sources, #daily { margin: 12px 14px 0; background: var(--paper); border: 2px solid #a8262b; border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--ink2); }
-#rules summary, #sources summary, #daily summary { font-weight: 700; color: #a8262b; cursor: pointer; }
-#rules h4 { margin: 10px 0 4px; font-size: 15px; color: inherit; }
-#rules ul { margin: 4px 0 6px; padding-left: 18px; }
-#rules li { margin: 2px 0; }
-#rules a { color: #a8262b; text-decoration: underline; }
-#sources table, #daily table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
-#sources th, #sources td, #daily th, #daily td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #e5ddd0; }
-#sources td.n, #daily td.n { text-align: right; }
-#daily td, #daily th { font-size: 13px; padding: 4px 3px; }
-#daily tr.bad td { color: #a8262b; font-weight: 700; background: #fbeaea; }
-#daily.alert { background: #fff3f3; }
-#daily .note { font-size: 12px; margin: 4px 0 0; word-break: break-all; }
-.tip { margin: 0 14px 0 18px; font-size: 13px; color: var(--ink2); background: var(--paper); border-radius: 8px; padding: 7px 10px; }
-.post-foot { margin-top: auto; display: flex; gap: 8px; padding: 12px 14px 14px 18px; flex-wrap: wrap; }
-.toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px 6px 8px; background: #fff; font-size: 14px; }
-.toggle i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-style: normal; font-size: 12px; color: transparent; }
-.toggle.on { background: var(--ok); border-color: var(--ok); color: #fff; } .toggle.on i { border-color: #fff; color: #fff; }
-.toggle.appr.on { background: var(--red); border-color: var(--red); }
-.result { font-size: 13px; padding: 6px 10px; border-radius: 8px; width: 100%; word-break: break-all; }
-.result.ok { background: #e7f2e9; color: var(--ok); } .result.bad { background: #fbeee9; color: var(--red); }
-.result a { color: inherit; }
-.approve-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; margin-bottom: 14px; }
-.approve-bar b { margin-right: auto; }
-
-/* 주간표 */
-.table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: 14px; }
-.table th, .table td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--line); }
-.table th { background: var(--paper2); font-weight: 700; }
-.table tr:last-child td { border-bottom: 0; }
-.table td.lab { text-align: left; white-space: nowrap; }
-.cell { display: inline-block; width: 26px; height: 26px; border-radius: 7px; background: var(--paper2); border: 1px solid var(--line); cursor: pointer; vertical-align: middle; }
-.cell.ok { background: var(--ok); border-color: var(--ok); }
-.scroll { overflow-x: auto; }
-.box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px; }
-.box pre { white-space: pre-wrap; font-family: inherit; margin: 10px 0 0; line-height: 1.7; }
-
-/* 뜬 주제 */
-.trend { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.trend:last-child { border-bottom: 0; }
-.ratio { font-weight: 700; color: var(--red); font-size: 15px; min-width: 64px; text-align: right; }
-.src { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--paper2); white-space: nowrap; }
-.trend a { color: var(--ink); text-decoration: none; } .trend a:hover { text-decoration: underline; }
-.trend small { display: block; color: var(--ink2); }
-.notes li { margin: 2px 0; }
-
-/* 만들기 */
-.make { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
-.make label { display: grid; gap: 4px; font-size: 14px; color: var(--ink2); }
-.status { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; color: #fff; }
-.st-ready { background: var(--ok); } .st-requested, .st-running { background: var(--gold); } .st-failed { background: var(--red); }
-.weekrow { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
-.weekrow:last-child { border-bottom: 0; }
-.ok-box { border-left: 5px solid var(--ok); } .bad-box { border-left: 5px solid var(--red); }
-.problems li { margin: 6px 0; }
-
-/* 현황 (사장님 2026-11-01: 몇 주차·스레드 준비·승인·n/7·하루 n/6·오류만) */
-.stat { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-bottom: 18px; }
-.stat .box { margin: 0; }
-.stat .k { font-size: 14px; color: var(--ink2); }
-.stat .v { font-size: 28px; line-height: 1.3; }
-.stat .v.good { color: var(--ok); } .stat .v.bad { color: var(--red); }
-.stat .al { display: flex; flex-direction: column; margin-top: 8px; } .stat .al span { font-size: 14px; color: var(--ink2); }
-.stat .al b { font-size: 20px; line-height: 1.35; } .stat .al b.good { color: var(--ok); } .stat .al b.bad { color: var(--red); }
-.drow { display: grid; grid-template-columns: 96px 1fr auto; gap: 6px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--line); }
-.drow:last-child { border-bottom: 0; }
-.drow.today { background: #fff8e8; margin: 0 -16px; padding: 12px 16px; }
-.pips { display: flex; gap: 4px; flex-wrap: nowrap; }
-.pips i { flex: none; width: 18px; height: 18px; border-radius: 6px; background: var(--paper2); border: 1px solid var(--line); }
-.pips i.ok { background: var(--ok); border-color: var(--ok); } .pips i.bad { background: var(--red); border-color: var(--red); }
-.dres { font-size: 15px; white-space: nowrap; } .dres.ok { color: var(--ok); } .dres.bad { color: var(--red); }
-.errs { grid-column: 1 / -1; margin: 0; padding-left: 18px; color: var(--red); font-size: 14px; }
-
-/* 확대 보기 */
-#zoom { position: fixed; inset: 0; background: rgba(20,14,10,.88); display: grid; place-items: center; z-index: 20; padding: 16px; }
-#zoom img { max-width: 100%; max-height: 92vh; border-radius: 8px; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #f6ecd6; padding: 10px 16px; border-radius: 99px; font-size: 14px; z-index: 30; }
-@media (max-width: 520px) {
-  .grid { grid-template-columns: 1fr; }
-  .brand small { display: none; }
-  h2.sec { font-size: 21px; }
-}
+.scroll { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: right; padding: 11px 5px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 14px; font-weight: 600; color: var(--soft); line-height: 1.3; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; padding-left: 8px; white-space: nowrap; }
+td b { display: block; font-size: 18px; }
+td small { display: block; font-size: 13px; color: var(--soft); }
+tbody tr { cursor: pointer; }
+tbody tr.on { background: var(--card); box-shadow: inset 3px 0 var(--red); }
+td button { border: 0; background: none; padding: 0; font-weight: 700; cursor: pointer; }
+#out { margin-top: 32px; border: 0; background: none; color: var(--soft); text-decoration: underline; cursor: pointer; padding: 8px 0; }
+@media (max-width: 420px) { th { font-size: 13px; } th, td { padding-left: 3px; padding-right: 3px; } }
 </style>
 </head>
 <body>
-
 <section id="login" class="hidden">
-  <form class="login-card" id="loginForm">
-    <div class="seal">運命<br>書齋</div>
+  <form id="loginForm">
     <h1>운명서재 스튜디오</h1>
-    <p>사장님 전용 SNS 게시물 관리</p>
-    <input class="field" id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" required>
-    <button class="btn block" type="submit">들어가기</button>
-    <div class="err" id="loginErr"></div>
+    <input id="pw" type="password" autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호" required>
+    <button type="submit">들어가기</button>
+    <p id="loginErr" role="alert"></p>
   </form>
 </section>
-
-<section id="app" class="hidden">
-  <header>
-    <div class="bar">
-      <div class="brand"><span class="seal">운명<br>서재</span><div><b>스튜디오</b><small>SNS 게시물 관리</small></div></div>
-      <select class="field" id="weekSel" aria-label="주 고르기"></select>
-      <button class="btn ghost small" id="logout">나가기</button>
-    </div>
-    <!-- SNS 별로 메뉴를 나눈다 (사장님 2026-11-01 "스레드랑 인스타, 유튜브, 페북 sns별로 다 나눠놔") -->
-    <nav id="tabs">
-      <button data-ch="threads" class="on">스레드</button>
-      <button data-ch="instagram-reel">인스타</button>
-      <button data-ch="youtube">유튜브</button>
-      <button data-ch="facebook-reel">페북</button>
-    </nav>
-  </header>
-  <details id="rules"><summary>게시 규칙 (못 박음)</summary><div id="rulesBody">불러오는 중…</div></details>
-  <details id="daily" class="rules-like"><summary id="dailySum">일별 주문 (보냄·못 보냄)</summary><div id="dailyBody">불러오는 중…</div></details>
-  <details id="sources" class="rules-like"><summary>손님이 온 곳 (결제 수)</summary><div id="sourcesBody">불러오는 중…</div></details>
-  <details id="funnel" class="rules-like"><summary>결제창 앞뒤 (최근 14일)</summary><div id="funnelBody">불러오는 중…</div></details>
-  <details id="rebuy" class="rules-like"><summary>재구매 링크 (지금까지)</summary><div id="rebuyBody">불러오는 중…</div></details>
-  <details id="news" class="rules-like"><summary id="newsSum">소식 메일 (소식 받기 동의한 분만)</summary><div id="newsBody">불러오는 중…</div></details>
-  <details id="trial" class="rules-like"><summary id="trialSum">체험단 (무료 코드 · 후기 싣기)</summary><div id="trialBody">불러오는 중…</div></details>
-  <main id="view"></main>
-</section>
-
-<div id="zoom" class="hidden"></div>
-
+<main id="app" class="hidden">
+  <h1 id="title"></h1>
+  <p class="when" id="when"></p>
+  <ol class="steps" id="steps"></ol>
+  <h2>일별</h2>
+  <div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="days"></tbody></table></div>
+  <button id="out" type="button">로그아웃</button>
+</main>
 <script>
-const CH = {
-  'youtube': { name: '유튜브 쇼츠', color: 'var(--yt)', icon: '▶' },
-  'instagram-reel': { name: '인스타 릴스', color: 'var(--ig)', icon: '◎', auto: true },
-  'facebook-reel': { name: '페이스북 릴스', color: 'var(--fb)', icon: 'f', auto: true },
-  'instagram-cards': { name: '인스타 게시글', color: 'var(--ig)', icon: '▦', auto: true },
-  'facebook-post': { name: '페이스북 글', color: 'var(--fb)', icon: 'f', auto: true },
-  'threads': { name: '스레드', color: 'var(--th)', icon: '@', auto: true, tip: '1/2가 먼저 올라가고, 나머지는 그 글에 답글로 이어서 올라가요.' },
-};
-fetch('/studio/rules.json').then(r => r.json()).then(R => {
-  const b = document.getElementById('rulesBody'); b.textContent = '';
-  for (const s of R.slots) {
-    b.append(el('h4', {}, `${s.slot} ${s.time} · ${s.what}`));
-    b.append(el('ul', {}, s.formats.map(f => el('li', {}, `${f.name} (${f.ref})`))));
-    b.append(el('p', { class: 'tip' }, s.rotate));
-  }
-  b.append(el('h4', {}, '늘 지킬 것'));
-  b.append(el('ul', {}, R.always.map(t => el('li', {}, t))));
-  for (const g of R.refs || []) {
-    b.append(el('h4', {}, `참고 계정 · ${g.group}`));
-    b.append(el('ul', {}, g.items.map(it => el('li', {},
-      el('a', { href: it.url, target: '_blank', rel: 'noopener' }, it.name), ` · ${it.stat} · ${it.why}`))));
-  }
-  const W = R.evening_writing;
-  if (W) {
-    b.append(el('h4', {}, '저녁 스레드 글 쓰는 법 (잘 터진 계정 분석)'));
-    for (const [k, lab] of [['first_line', '첫 줄'], ['structure', '구조'], ['topics', '소재'], ['reply_chain', '댓글로 이어 쓰기'], ['endings', '끝맺음'], ['tone', '말투'], ['never', '안 쓰는 것']])
-      b.append(el('ul', {}, el('li', {}, el('b', {}, lab + ': '), W[k].join(' · '))));
-  }
-}).catch(() => { document.getElementById('rulesBody').textContent = '규칙 파일을 못 읽었어요: /studio/rules.json'; });
-const AUTO_TIP = '승인하면 정해진 시각에 자동으로 올라가요. 토스 정식 결제 전에는 사이트 주소 줄은 빼고 올라가요.';
-const isDone = it => CH[it.channel]?.auto ? Boolean(S.data.posted?.[it.id]?.ok) : Boolean(S.data.done[it.id]);
-const S = { weeks: [], week: null, data: null, tab: 'status', ch: 'threads', day: null };
+const STEPS = [['link', '링크 누름'], ['free', '무료 결과'], ['detail', '상세 페이지'], ['pay', '결제 화면'], ['press', '결제하기 누름'], ['paid', '결제']];
+const SHORT = ['링크', '무료<br>결과', '상세', '결제<br>화면', '결제<br>하기', '결제'];
 const $ = s => document.querySelector(s);
-const el = (tag, attrs = {}, ...kids) => {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'class') n.className = v; else if (k === 'style') n.style.cssText = v;
-    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null) n.setAttribute(k, v);
-  }
-  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) n.append(k.nodeType ? k : document.createTextNode(String(k)));
-  return n;
-};
-const api = async (path, opts = {}) => {
-  const r = await fetch('/api/studio/' + path, { credentials: 'same-origin', headers: opts.body ? { 'Content-Type': 'application/json' } : {}, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
-  if (r.status === 401 && path !== 'login') { show('login'); throw new Error('login'); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(j.code || r.status), { code: j.code, status: r.status });
-  return j;
-};
-const fileUrl = (path, dl) => `/api/studio/file/${S.week}?path=${encodeURIComponent(path)}${dl ? '&dl=1' : ''}`;
-const toast = msg => { const t = el('div', { class: 'toast' }, msg); document.body.append(t); setTimeout(() => t.remove(), 1600); };
-const fmtDate = iso => { const d = new Date(iso + 'T00:00:00'); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
-const todayIso = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const H = 3600e3, kst = t => new Date(new Date(t).getTime() + 9 * H);
+const clock = t => { const d = kst(t), h = d.getUTCHours(), m = d.getUTCMinutes(); return h || m ? `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}` : '밤 12시'; };
+const dayName = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
+const pct = (n, all) => (all ? (n / all * 100).toFixed(1) + '%' : '-');
+let data = null, picked = '';
 
-function show(which) {
-  $('#login').classList.toggle('hidden', which !== 'login');
-  $('#app').classList.toggle('hidden', which !== 'app');
-  if (which === 'login') setTimeout(() => $('#pw').focus(), 50);
+function show(app) { $('#login').classList.toggle('hidden', app); $('#app').classList.toggle('hidden', !app); }
+function paint() {
+  const today = kst(Date.now()).toISOString().slice(0, 10);
+  const day = data.days.find(d => d.date === picked) || data.days[0];
+  if (!day) return;
+  $('#title').textContent = dayName(day.date) + (day.date === today ? ' 오늘' : '');
+  $('#when').textContent = (data.at ? `${kst(data.at).toISOString().slice(0, 10) === today ? '' : dayName(kst(data.at).toISOString().slice(0, 10)) + ' '}${clock(data.at)} 집계` : '첫 집계 전') + ` · 다음 집계 ${clock(data.next)}`;
+  $('#steps').innerHTML = STEPS.map(([k, name]) => `<li><div class="row"><span>${name}</span><b>${day[k].toLocaleString()}명</b><i>${pct(day[k], day.link)}</i></div><div class="bar"><span style="width:${day.link ? day[k] / day.link * 100 : 0}%"></span></div></li>`).join('');
+  $('#head').innerHTML = '<th scope="col">날짜</th>' + SHORT.map(s => `<th scope="col">${s}</th>`).join('');
+  $('#days').innerHTML = data.days.map(d => `<tr data-d="${d.date}" class="${d === day ? 'on' : ''}"><td><button type="button" aria-pressed="${d === day}">${+d.date.slice(5, 7)}/${+d.date.slice(8)}</button></td>${STEPS.map(([k], i) => `<td><b>${d[k].toLocaleString()}</b>${i ? `<small>${pct(d[k], d.link)}</small>` : ''}</td>`).join('')}</tr>`).join('');
 }
-
+async function load() {
+  const r = await fetch('/api/studio/steps', { credentials: 'same-origin' });
+  if (r.status === 401) return show(false);
+  if (!r.ok) throw Error(r.status);
+  data = await r.json(); show(true); paint();
+}
+const open = () => load().catch(() => { if (data) return; show(true); $('#title').textContent = '숫자를 불러오지 못했어요'; $('#when').textContent = '잠시 뒤 새로고침해 주세요.'; });
+$('#days').addEventListener('click', e => { const tr = e.target.closest('tr'); if (!tr) return; picked = tr.dataset.d; paint(); scrollTo({ top: 0, behavior: 'smooth' }); });
+$('#out').addEventListener('click', async () => { await fetch('/api/studio/logout', { method: 'POST' }).catch(() => {}); data = null; show(false); });
 $('#loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('#loginErr').textContent = '';
-  try { await api('login', { method: 'POST', body: { password: $('#pw').value } }); $('#pw').value = ''; await boot(); }
-  catch (err) {
-    $('#loginErr').textContent = { WRONG_PASSWORD: '비밀번호가 맞지 않아요.', TOO_MANY: '여러 번 틀려서 한 시간 동안 막혔어요.', NOT_CONFIGURED: '넷리파이에 STUDIO_PASSWORD 가 아직 없어요.' }[err.code] || '들어가지 못했어요. 잠시 뒤 다시 해 주세요.';
-  }
+  e.preventDefault(); $('#loginErr').textContent = '';
+  const r = await fetch('/api/studio/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('#pw').value }) }).catch(() => null);
+  if (r?.ok) { $('#pw').value = ''; return open(); }
+  const c = (await r?.json().catch(() => null))?.code;
+  $('#loginErr').textContent = { WRONG_PASSWORD: '비밀번호가 맞지 않아요.', TOO_MANY: '여러 번 틀려서 한 시간 동안 막혔어요.' }[c] || '들어가지 못했어요. 잠시 뒤 다시 해 주세요.';
 });
-$('#logout').addEventListener('click', async () => { await api('logout', { method: 'POST' }).catch(() => {}); show('login'); });
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.ch = b.dataset.ch; S.tab = 'status'; render(); });
-$('#weekSel').addEventListener('change', async e => { await loadWeek(e.target.value); });
-$('#zoom').addEventListener('click', () => $('#zoom').classList.add('hidden'));
-
-async function boot() {
-  const me = await fetch('/api/studio/me').then(r => r.json()).catch(() => ({}));
-  if (!me.loggedIn) return show('login');
-  show('app');
-  loadSources(); loadDaily(); loadFunnel(); loadTrial(); loadRebuy(); loadNews();
-  await loadWeeks();
-}
-// 체험단(사장님 2026-11-05 "체험단 후기 30명"): 무료 코드 만들기(모두 30개, 한 번에 10개까지)와 후기 싣기.
-// 코드 링크를 체험단 한 분께 하나씩 보내면, 고른 리포트 한 권이 0원으로 결제 없이 만들어져요. 한 번 쓰면 끝.
-// 후기는 리포트를 받은 손님만 주문 화면에서 남기고, 여기서 '싣기'를 눌러야 사이트에 보여요. 체험단 후기에는 '체험단 무료 제공'이 저절로 붙어요.
-const PNAME = { lifetime: '평생총운', romance: '연애사주', intimate: '연인궁합', reunion: '재회사주', newyear: '2027 신년운세', wealth: '재물사주', career: '직업운', business: '사업운', health: '건강운' };
-// 소식 메일(자청 기획안 F-3, 11-05): 무료 결과 메일에서 '새 리포트 소식 받기'에 동의한 분께만 보내요. 제목 앞 (광고)와 그만 받기 링크는 저절로 붙어요.
-async function loadNews() {
-  const box = $('#newsBody');
-  try {
-    const { subscribers } = await api('news');
-    $('#newsSum').textContent = `소식 메일 (동의한 분 ${subscribers}명)`;
-    const sub = el('input', { class: 'field', value: '2027 신년운세, 2월 28일까지만 열려요' });
-    const txt = el('textarea', { class: 'field', rows: 6 }); txt.value = '안녕하세요, 운명서재예요.\n2027년 열두 달 가운데 내 운이 풀리는 달과 조심할 달을 알려 드리는 2027 신년운세를 2월 28일까지만 열어요.\n좋은 운 3개, 조심할 운 3개는 지금도 무료로 먼저 볼 수 있어요.\nunmyeong-saju.com/dn';
-    let cursor = '';
-    const send = el('button', { class: 'btn small', onclick: async () => {
-      if (!confirm(`동의한 ${subscribers}명에게 보낼까요? 제목 앞에 (광고)가 붙어요.`)) return;
-      send.disabled = true;
-      try { const r = await api('news', { method: 'POST', body: { subject: sub.value, body: txt.value, cursor } }); cursor = r.next || ''; alert(`${r.sent}통 보냈어요.${r.next ? ' 남은 분이 있어요. 한 번 더 눌러 주세요.' : ''}`); }
-      catch (e) { alert('보내지 못했어요.'); }
-      send.disabled = false;
-    } }, '보내기');
-    box.replaceChildren(el('p', { class: 'note' }, '받는 분: 무료 결과 메일에서 소식 받기에 동의한 분만. 할인·쿠폰은 넣지 마세요(10-27 결정).'), el('p', {}, '제목'), sub, el('p', {}, '내용'), txt, send);
-  } catch { box.textContent = '불러오지 못했어요.'; }
-}
-async function loadTrial() {
-  const box = $('#trialBody');
-  try {
-    const [{ codes }, { reviews }] = await Promise.all([api('trial-codes'), api('reviews')]);
-    const used = codes.filter(c => c.usedBy).length, pend = reviews.filter(r => r.status === 'pending').length;
-    $('#trialSum').textContent = `체험단 (코드 ${codes.length}/30 · 쓴 코드 ${used} · 싣기 기다리는 후기 ${pend})`;
-    const count = el('select', { class: 'field', 'aria-label': '만들 개수' }, ...[1, 3, 5, 10].map(n => el('option', { value: n }, n + '개')));
-    const make = el('button', { class: 'btn small', onclick: async () => {
-      make.disabled = true;
-      try { const r = await api('trial-codes', { method: 'POST', body: { count: Number(count.value) } }); await navigator.clipboard?.writeText(r.codes.map(c => c.url).join('\n')).catch(() => {}); alert(r.codes.length + '개 만들었어요. 링크를 복사해 두었어요.'); }
-      catch (e) { alert(e.code === 'TRIAL_LIMIT' ? '체험단 코드는 모두 30개까지예요.' : '만들지 못했어요.'); }
-      make.disabled = false; loadTrial();
-    } }, '무료 코드 만들기');
-    const ct = el('table', {}, el('tr', {}, el('th', {}, '링크 (한 분께 하나씩)'), el('th', {}, '상태')));
-    for (const c of codes) ct.append(el('tr', {}, el('td', {}, el('code', {}, `https://unmyeong-saju.com/?coupon=${c.code}&from=trial`)), el('td', {}, c.usedBy ? `씀 · ${PNAME[c.productId] || ''}` : '안 씀')));
-    const rv = el('div', {});
-    if (!reviews.length) rv.append(el('p', {}, '아직 들어온 후기가 없어요.'));
-    for (const r of reviews) {
-      const act = a => async () => { if (a === 'delete' && !confirm('이 후기를 지울까요?')) return; await api('reviews/' + r.orderId, { method: 'POST', body: { action: a } }); loadTrial(); };
-      rv.append(el('div', { class: 'rules-like', style: 'padding:12px 0;border-top:1px solid #333' },
-        el('p', {}, `${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)} · ${PNAME[r.productId] || r.productId} · ${r.nick}${r.trial ? ' · 체험단 무료 제공' : ''} · ${String(r.at).slice(0, 10)} · `, el('b', {}, { pending: '싣기 기다림', approved: '사이트에 실림', hidden: '숨김' }[r.status] || r.status)),
-        el('p', {}, r.text),
-        el('div', {}, r.status !== 'approved' ? el('button', { class: 'btn small', onclick: act('approve') }, '싣기') : null, ' ', r.status !== 'hidden' ? el('button', { class: 'btn ghost small', onclick: act('hide') }, '숨기기') : null, ' ', el('button', { class: 'btn ghost small', onclick: act('delete') }, '지우기'))));
-    }
-    box.replaceChildren(el('div', {}, count, ' ', make), el('p', { class: 'note' }, '링크를 체험단 한 분께 하나씩 보내 주세요. 고른 리포트 한 권이 0원으로 만들어져요(같이 고른 다른 리포트는 정가 결제). 한 번 쓴 링크는 다시 안 돼요.'), ct,
-      el('h4', {}, '후기'), el('p', { class: 'note' }, "후기 글은 고칠 수 없어요(싣기·숨기기·지우기만). 체험단 후기에는 사이트에서 '체험단 무료 제공'이 저절로 붙어요."), rv);
-  } catch { box.textContent = '불러오지 못했어요.'; }
-}
-// 손님이 온 곳: 짧은 주소(/d, /dn …)나 ?from= 꼬리표로 들어와 결제한 수(사장님 2026-11-03)
-const SOURCE_NAMES = { d: '당근 소식 링크 (/d)', dn: '당근 광고 신년운세 (/dn)', dr: '당근 광고 연애사주 (/dr)', dw: '당근 광고 재물운 (/dw)', df: '당근 광고 무료 사주 (/df)',
-  bn: '블로그 신년운세 (/bn)', bw: '블로그 재물운 (/bw)', bc: '블로그 연인궁합 (/bc)', bf: '블로그 무료 사주 (/bf)', tn: '스레드 신년운세 (/tn)',
-  m: '메타 광고 (/m)', t: '스레드 (/t)', i: '인스타 (/i)', f: '페북 (/f)', y: '유튜브 (/y)', tm: '무료 결과 메일 (tm)', s: '무료 결과 공유 카드 (/s)', dw2: '당근 새 광고 재물운 (/dw2)', dn2: '당근 새 광고 신년운세 (/dn2)', dre: '당근 광고 재회사주 (/dre)', dre1: '당근 재회1 · 전 애인의 프사 (dre1)', dre2: '당근 재회2 · 헤어진 지 3주 (dre2)', dre3: '당근 재회3 · 연락해도 되는 달 (dre3)', dw3: '당근 재물1 · 돈 들어오는 해 12년 지도 (dw3)', dw4: '당근 재물2 · 왜 항상 가난할까 (dw4)', dw5: '당근 재물3 · 돈 들어오는 때 (dw5)', dn3: '당근 신년1 · 운이 풀리는 달 (dn3)', dn4: '당근 신년2 · 좋은 운 준비 (dn4)', dn5: '당근 신년3 · 어떤 운이 쏟아질까 (dn5)', rv: '후기 요청 메일 (rv)', trial: '체험단 무료 (0원)', direct: '꼬리표 없이 들어옴' };
-// 일별 주문(사장님 2026-11-04): 날짜마다 결제 수와 리포트가 손님 메일로 갔는지. 못 보낸 게 있으면 칸이 열리고 빨갛게 보인다.
-async function loadDaily() {
-  const box = $('#dailyBody');
-  try {
-    const { days } = await api('daily');
-    const bad = days.reduce((n, d) => n + d.held + (d.bounced || 0), 0), run = days.reduce((n, d) => n + d.running, 0);
-    $('#dailySum').textContent = '일별 주문 (보냄·못 보냄)' + (bad ? ` · 못 보낸 리포트 ${bad}개` : run ? ` · 만드는 중 ${run}개` : ' · 모두 보냄');
-    if (bad) { $('#daily').open = true; $('#daily').classList.add('alert'); }
-    const t = el('table', {}, el('tr', {}, ...['날짜', '주문', '금액', '보냄', '도착 확인', '못 보냄', '만드는 중', '취소'].map(h => el('th', {}, h))));
-    for (const d of days) {
-      const [, mo, da] = d.date.split('-');
-      t.append(el('tr', { class: d.held || d.bounced ? 'bad' : '' },
-        el('td', {}, `${Number(mo)}/${Number(da)}`), el('td', { class: 'n' }, d.orders + '건'), el('td', { class: 'n' }, d.amount.toLocaleString('ko-KR') + '원'),
-        el('td', { class: 'n' }, d.sent + (d.late ? ` (늦게 ${d.late})` : '')),
-        el('td', { class: 'n' }, (d.delivered || 0) + (d.bounced ? ` (튕김 ${d.bounced})` : '')), el('td', { class: 'n' }, String(d.held)), el('td', { class: 'n' }, String(d.running)), el('td', { class: 'n' }, String(d.canceled))));
-    }
-    box.replaceChildren(t, el('p', { class: 'note' }, "못 보냄 = 글 검사를 4번 다 통과하지 못해 멈춘 리포트예요. 클로드에게 '다시 보내'라고 하면 다시 만들어요. 손님 메일 주소가 틀려 튕긴 건 https://resend.com/emails 에서 보여요."));
-  } catch { box.textContent = '불러오지 못했어요.'; }
-}
-// 결제창 앞뒤(P-30, 11-05): 결제하기를 누른 사람 중 몇 명이 결제했는지, 온 곳마다. 광고 클릭 수는 당근 화면에 있다.
-async function loadFunnel() {
-  const box = $('#funnelBody');
-  try {
-    const { from, to, sources } = await api('funnel');
-    const rows = Object.entries(sources).sort((a, b) => b[1].started - a[1].started);
-    if (!rows.length) { box.textContent = '최근 14일 동안 결제하기를 누른 손님이 없어요.'; return; }
-    const t = el('table', {}, el('tr', {}, ...['들어온 곳', '결제하기 누름', '결제함', '결제 안 함', '결제율'].map(h => el('th', {}, h))));
-    for (const [k, v] of rows) {
-      const rate = v.started ? Math.round(v.paid / v.started * 100) + '%' : '-';
-      t.append(el('tr', {}, el('td', {}, SOURCE_NAMES[k] || k), el('td', { class: 'n' }, v.started + '명'), el('td', { class: 'n' }, v.paid + '명'),
-        el('td', { class: 'n' }, v.unpaid + (v.waiting ? ` (+ 결제창 열림 ${v.waiting})` : '')), el('td', { class: 'n' }, rate)));
-    }
-    box.replaceChildren(t, el('p', { class: 'note' }, `${from} ~ ${to}. 기간을 바꿔 보려면 /api/studio/funnel?from=YYYY-MM-DD&to=YYYY-MM-DD. 같은 사람이 같은 날 같은 상품을 여러 번 눌러도 한 명으로 셉니다. 결제창까지 왔다가 결제하지 않은 사람이 많으면 결제창·가격 쪽, 적으면 그 앞(소개·정보 입력) 쪽을 봅니다.`));
-  } catch { box.textContent = '불러오지 못했어요.'; }
-}
-// 재구매 기준선(P-CR-1, 11-05): 리포트 끝 재구매 링크가 몇 번 다시 쓰였는지. 안내 메일(P-10)을 켜기 전 값과 비교한다.
-async function loadRebuy() {
-  const box = $('#rebuyBody');
-  try {
-    const r = await api('rebuy');
-    const t = el('table', {}, el('tr', {}, ...['결제한 주문', '재구매 링크 받음', '한 번 이상 쓰임', '쓰인 비율', '링크로 결제', '그 금액'].map(h => el('th', {}, h))),
-      el('tr', {}, el('td', { class: 'n' }, r.paidOrders + '건'), el('td', { class: 'n' }, r.issued + '건'), el('td', { class: 'n' }, r.used + '건'),
-        el('td', { class: 'n' }, r.rate == null ? '-' : r.rate + '%'), el('td', { class: 'n' }, r.rebuyOrders + '건'), el('td', { class: 'n' }, r.rebuyAmount.toLocaleString('ko-KR') + '원')));
-    box.replaceChildren(t, el('p', { class: 'note' }, '시험 결제와 묶음으로 함께 만든 책은 세지 않습니다. 재구매 링크는 결제한 주문마다 리포트 끝에 하나씩 들어갑니다.'));
-  } catch { box.textContent = '불러오지 못했어요.'; }
-}
-async function loadSources() {
-  const box = $('#sourcesBody');
-  try {
-    const { months } = await api('sources');
-    box.replaceChildren(...months.map(({ month, sources }) => {
-      const rows = Object.entries(sources).sort((a, b) => b[1].orders - a[1].orders);
-      const wrap = el('div', {}, el('h4', {}, `${month.slice(0, 4)}년 ${Number(month.slice(5))}월`));
-      if (!rows.length) { wrap.append(el('p', {}, '아직 결제가 없어요.')); return wrap; }
-      const t = el('table', {}, el('tr', {}, el('th', {}, '들어온 곳'), el('th', {}, '결제'), el('th', {}, '금액')));
-      for (const [k, v] of rows) t.append(el('tr', {}, el('td', {}, SOURCE_NAMES[k] || k), el('td', { class: 'n' }, v.orders + '건'), el('td', { class: 'n' }, v.amount.toLocaleString('ko-KR') + '원')));
-      wrap.append(t); return wrap;
-    }));
-  } catch { box.textContent = '불러오지 못했어요.'; }
-}
-async function loadWeeks(keep) {
-  S.weeks = (await api('weeks')).weeks;
-  const sel = $('#weekSel');
-  sel.replaceChildren(...(S.weeks.length ? S.weeks.map(w => el('option', { value: w.week }, weekName(w.week))) : [el('option', { value: '' }, '아직 없음')]));
-  const ready = S.weeks.filter(w => w.status === 'ready');
-  const cur = keep && S.weeks.find(w => w.week === keep) ? keep
-    : (ready.find(w => w.week <= todayIso()) || ready[ready.length - 1] || S.weeks[0] || {}).week;
-  if (cur) { sel.value = cur; await loadWeek(cur); } else { S.week = null; S.data = null; render(); }
-}
-async function loadWeek(week) {
-  S.week = week;
-  S.data = await api('weeks/' + week);
-  // 다음 주 승인도 이번 주 안에 해야 해서 뒤에 만든 묶음도 읽어 둔다 (사장님 2026-11-01)
-  S.more = await Promise.all(S.weeks.filter(w => w.status === 'ready' && w.week > week).slice(0, 2)
-    .map(w => api('weeks/' + w.week).catch(() => null))).then(a => a.filter(Boolean));
-  // 같은 주에 묶음이 여러 개일 수 있다(한 주치 묶음 + 그날 영상 묶음). 현황은 앞 묶음까지 합쳐서 센다 (사장님 2026-11-02 '7 / 42개 왜 이래').
-  S.prev = await Promise.all(S.weeks.filter(w => w.status === 'ready' && w.week < week).sort((a, b) => b.week.localeCompare(a.week)).slice(0, 2)
-    .map(w => api('weeks/' + w.week).catch(() => null))).then(a => a.filter(Boolean));
-  const days = S.data.manifest?.days || [];
-  S.day = (days.find(d => d.date === todayIso()) || days[0] || {}).date;
-  render();
-}
-
-function render() {
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', S.tab === 'status' && b.dataset.ch === S.ch));
-  const v = $('#view');
-  v.replaceChildren(({ status: viewStatus, today: viewToday, week: viewWeek, trends: viewTrends, make: viewMake, check: viewCheck })[S.tab]());
-  window.scrollTo({ top: 0 });
-}
-const needWeek = () => el('div', { class: 'empty' }, S.week && S.data?.week?.status !== 'ready'
-  ? '이 주 게시물을 만드는 중이에요. "만들기" 탭에서 진행 상황을 볼 수 있어요.'
-  : '아직 만든 게시물이 없어요. "만들기" 탭에서 첫 주를 만들어 주세요.');
-
-function copyBtn(text) {
-  return el('button', { class: 'copy', type: 'button', onclick: async e => {
-    e.preventDefault(); e.stopPropagation();
-    try { await navigator.clipboard.writeText(text); } catch { const t = el('textarea', {}, text); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
-    e.target.classList.add('ok'); e.target.textContent = '복사됨'; setTimeout(() => { e.target.classList.remove('ok'); e.target.textContent = '복사'; }, 1400);
-  } }, '복사');
-}
-function textBlock(label, text, open) {
-  return el('details', { class: 'tx', ...(open ? { open: '' } : {}) },
-    el('summary', {}, el('span', { class: 'lab' }, label), el('span', { class: 'pre' }, text.split('\n')[0]), copyBtn(text)),
-    el('pre', {}, text));
-}
-async function setApproved(ids, on) {
-  const r = await api('approve', { method: 'POST', body: { week: S.week, ids, approved: on } });
-  S.data.approved = r.approved;
-  render();
-}
-async function setDone(id, on) {
-  const r = await api('done', { method: 'POST', body: { week: S.week, id, done: on } });
-  S.data.done = r.done;
-  render();
-}
-function postCard(it) {
-  const ch = CH[it.channel];
-  const done = isDone(it);
-  const appr = Boolean(S.data.approved?.[it.id]);
-  const res = S.data.posted?.[it.id];
-  const media = it.video ? el('div', { class: 'media' }, el('video', { src: fileUrl(it.video), poster: it.thumb ? fileUrl(it.thumb) : undefined, controls: '', preload: 'none', playsinline: '' }))
-    : it.images ? el('div', { class: 'thumbs' }, it.images.map(p => el('img', { src: fileUrl(p), loading: 'lazy', alt: '', onclick: () => { $('#zoom').replaceChildren(el('img', { src: fileUrl(p) })); $('#zoom').classList.remove('hidden'); } })))
-    : null;
-  const texts = Object.entries(it.texts || {});
-  const dls = [];
-  if (it.video) dls.push(el('a', { class: 'btn small', href: fileUrl(it.video, 1) }, '영상 받기'));
-  if (it.images) dls.push(el('button', { class: 'btn small', type: 'button', onclick: () => it.images.forEach((p, i) => setTimeout(() => { const a = el('a', { href: fileUrl(p, 1) }); document.body.append(a); a.click(); a.remove(); }, i * 400)) }, `사진 ${it.images.length}장 받기`));
-  return el('article', { class: 'post' + (done ? ' done' : ''), style: `--c:${ch.color}` },
-    el('div', { class: 'post-head' }, el('span', { class: 'chip' }, ch.icon, ' ', ch.name), el('span', { class: 'time' }, `${it.time} 예약`),
-      it.score > 0 ? el('span', { class: 'hot', title: '이번 주 레퍼런스 계정에서 뜬 주제와 겹치는 정도' }, `뜬 주제 ${it.score}`) : null),
-    el('h3', {}, it.title),
-    media,
-    el('div', { class: 'texts' }, texts.map(([k, t], i) => textBlock(k, t, i === 0 && it.channel === 'threads'))),
-    ch.tip || ch.auto ? el('p', { class: 'tip' }, [ch.tip, ch.auto ? AUTO_TIP : ''].filter(Boolean).join(' ')) : null,
-    el('div', { class: 'post-foot' }, dls,
-      ch.auto
-        ? (res?.ok ? null : el('button', { class: 'toggle appr' + (appr ? ' on' : ''), type: 'button', onclick: () => setApproved([it.id], !appr) }, el('i', {}, '✓'), appr ? '승인함' : '승인하기'))
-        : el('button', { class: 'toggle' + (done ? ' on' : ''), type: 'button', onclick: () => setDone(it.id, !done) }, el('i', {}, '✓'), done ? '올렸어요' : '올리면 눌러 주세요'),
-      res ? el('div', { class: 'result ' + (res.ok ? 'ok' : 'bad') }, res.ok
-        ? ['올라갔어요 ✓ ', res.url ? el('a', { href: res.url, target: '_blank', rel: 'noopener' }, '게시물 보기') : '']
-        : `올리기 실패: ${res.error} (다음 회차에 다시 시도해요)`) : null));
-}
-
-const weekName = iso => { const d = new Date(iso + 'T00:00:00'); return `${d.getMonth() + 1}월 ${Math.floor((d.getDate() - 1) / 7) + 1}주차`; };
-// 현황: 이 주가 몇 주차인지, 스레드가 준비됐는지, 승인이 끝났는지, 며칠치 올라갔는지, 하루 n개 중 몇 개가 오류 없이 올라갔는지만 보여 준다 (사장님 2026-11-01)
-const STAT = {
-  threads: { name: '스레드', unit: '글', per: 6, auto: true, chans: ['threads'] },
-  'instagram-reel': { name: '인스타 릴스', unit: '영상', per: 2, auto: true, chans: ['instagram-reel'] },
-  youtube: { name: '유튜브 쇼츠', unit: '영상', per: 2, auto: false, chans: ['youtube'] },
-  'facebook-reel': { name: '페북 릴스', unit: '영상', per: 2, auto: true, chans: ['facebook-reel'] },
-};
-function viewStatus() {
-  const c = STAT[S.ch] || STAT.threads, ch = STAT[S.ch] ? S.ch : 'threads', need = c.per * 7;
-  if (!S.data?.manifest) return el('div', {}, el('h2', { class: 'sec' }, '현황'), needWeek());
-  // 앞 묶음 + 고른 묶음을 날짜별로 합친다. 같은 글(id)은 한 번만 센다.
-  const packs = [...(S.prev || []).slice().reverse(), S.data].filter(x => x?.manifest);
-  const posted = Object.assign({}, ...packs.map(x => x.posted || {})), appr = Object.assign({}, ...packs.map(x => x.approved || {}));
-  const byDate = new Map();
-  for (const x of packs) for (const d of x.manifest.days || []) {
-    const cur = byDate.get(d.date) || { ...d, items: [] }, ids = new Set(cur.items.map(i => i.id));
-    cur.items = cur.items.concat((d.items || []).filter(i => !ids.has(i.id))); byDate.set(d.date, cur);
-  }
-  const m = { week: packs.map(x => x.manifest.week).sort()[0], days: [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)) };
-  // 월~일 7일만 보여 준다 (사장님 2026-11-01). 오늘이 든 주, 묶음이 그보다 뒤에 시작하면 묶음의 첫 월요일 주.
-  const iso = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
-  const monOf = s => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); };
-  const firstMon = (() => { const d = new Date(m.week + 'T00:00:00'); d.setDate(d.getDate() + ((8 - d.getDay()) % 7)); return iso(d); })();
-  const mon = monOf(todayIso()) < firstMon ? firstMon : monOf(todayIso());
-  const sun = (() => { const d = new Date(mon + 'T00:00:00'); d.setDate(d.getDate() + 6); return iso(d); })();
-  const days = m.days.filter(d => d.date >= mon && d.date <= sun).map(d => ({ d, th: d.items.filter(i => c.chans.includes(i.channel)) })).filter(x => x.th.length);
-  const allTh = days.flatMap(x => x.th);
-  const claude = allTh.filter(i => i.approved_by === 'claude').length;
-  const mine = allTh.filter(i => appr[i.id]).length;
-  const today = todayIso();
-  // 오류 = 올리다 실패한 글 + 올릴 시각이 30분 넘게 지났는데 안 올라간 글 (사장님 2026-11-01 "업로드 안되면 있음")
-  const late = (x, i) => c.auto && !posted[i.id]?.ok && Date.now() > new Date(`${x.d.date}T${i.time}:00`).getTime() + 30 * 60000;
-  const why = i => posted[i.id] && !posted[i.id].ok ? `올리기 실패: ${posted[i.id].error}`
-    : i.approved_by !== 'claude' && !appr[i.id] ? '승인 안 해서 안 올라감' : '시간이 지났는데 안 올라감';
-  const st = x => {
-    const ok = x.th.filter(i => posted[i.id]?.ok).length, bad = x.th.filter(i => (posted[i.id] && !posted[i.id].ok) || late(x, i));
-    return { ok, bad, n: x.th.length, full: ok === x.th.length };
-  };
-  const fullDays = days.filter(x => st(x).full).length;
-  const errs = days.flatMap(x => st(x).bad.map(i => ({ x, i })));
-  const errN = errs.length;
-
-  // 승인은 이번 주·다음 주 두 줄 (사장님 2026-11-01). 클로드 승인은 사장님이 대화방에서 "올려" 한 주만.
-  const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return iso(d); };
-  // 다음 주 줄은 다음 주 묶음만 센다. 이번 주에서 밀려난 글은 세지 않는다 (사장님 2026-11-01 "여기서만 미루고 만거지").
-  const apprLine = (a, b, next) => {
-    const seen = new Map();
-    for (const dt of next ? (S.more || []) : packs) for (const d of dt.manifest?.days || []) if (d.date >= a && d.date <= b)
-      for (const i of d.items) if (c.chans.includes(i.channel)) seen.set(i.id, { i, ok: i.approved_by === 'claude' || (dt.approved || {})[i.id] });
-    const v = [...seen.values()], n = v.length, ok = v.filter(x => x.ok).length;
-    if (!n) return { t: '아직 준비 전', cls: 'bad' };
-    if (n < need) return { t: `아직 준비 전 (${n} / ${need}개)`, cls: 'bad' };
-    if (ok < n) return { t: `승인 기다림 (${ok} / ${n})`, cls: 'bad' };
-    return { t: v.some(x => x.i.approved_by === 'claude') ? '클로드에서 이미 승인 완료' : '직접 승인 완료', cls: 'good' };
-  };
-  const nMon = addDays(mon, 7), nSun = addDays(mon, 13);
-  const aNow = apprLine(mon, sun), aNext = apprLine(nMon, nSun, true);
-  const card = (k, v, cls) => el('div', { class: 'box' }, el('div', { class: 'k' }, k), el('div', { class: 'v ' + (cls || '') }, v));
-  return el('div', {},
-    el('h2', { class: 'sec' }, `${weekName(mon)} ${c.name} 현황`),
-    el('p', { class: 'muted' }, `${fmtDate(mon)} (월) ~ ${fmtDate(sun)} (일)`),
-    el('div', { class: 'stat' },
-      card(`${c.name} 준비`, allTh.length ? `${allTh.length}개 준비됨` : '없음', allTh.length >= need ? 'good' : 'bad'),
-      el('div', { class: 'box' }, el('div', { class: 'k' }, '승인'),
-        el('div', { class: 'al' }, el('span', {}, `이번 주 ${fmtDate(mon)}~${fmtDate(sun)}`), el('b', { class: aNow.cls }, aNow.t)),
-        el('div', { class: 'al' }, el('span', {}, `다음 주 ${fmtDate(nMon)}~${fmtDate(nSun)}`), el('b', { class: aNext.cls }, aNext.t))),
-      card('며칠치 올라갔나', `${fullDays} / 7일`),
-      el('div', { class: 'box' }, el('div', { class: 'k' }, '오류'), el('div', { class: 'v ' + (errN ? 'bad' : 'good') }, errN ? `있음 ${errN}건` : '없음'),
-        errN ? el('ul', { class: 'errs', style: 'margin-top:6px' }, errs.map(({ x, i }) => el('li', {}, `${fmtDate(x.d.date)} (${x.d.weekday}) ${i.time} · ${why(i)}`))) : null)),
-    !c.auto ? el('p', { class: 'muted' }, '유튜브는 아직 자동으로 올리는 연결이 없어요. 영상은 준비돼 있고, 올리기는 직접 해야 해요.') :
-    ch !== 'threads' && claude ? el('p', { class: 'muted' }, '사장님이 대화방에서 "올려" 하신 주라서 클로드에서 이미 승인 완료했어요. 정해진 시각에 저절로 올라가요.') :
-    ch !== 'threads' ? el('p', { class: 'muted' }, el('span', {}, '영상은 하루 2개(08:00·19:00), 승인한 것만 올라가요. 인스타 게시글·페북 글은 어제 반응 좋은 스레드 글 2개를 12:30·21:00에 저절로 골라 올려요. 사장님이 대화방에서 "올려" 하시면 클로드가 한 주치를 한 번에 승인해요. '),
-      el('button', { class: 'btn ghost small', type: 'button', onclick: () => { S.tab = 'today'; render(); } }, '오늘 영상 보고 승인하기')) :
-    el('p', { class: 'muted' }, claude ? '심사원 50명 심사를 통과하고 사장님이 대화방에서 "올려" 하신 주라서 클로드에서 이미 승인 완료했어요. 정해진 시각에 저절로 올라가요.' + (mine ? ` 직접 누르신 승인도 ${mine}개 있어요.` : '') : '승인한 글만 올라가요.'),
-    el('h2', { class: 'sec' }, '하루하루 잘 올라가는지'),
-    el('div', { class: 'box' }, days.map(x => {
-      const s = st(x);
-      const label = s.bad.length ? `${s.ok} / ${s.n} · 오류 ${s.bad.length}` : s.full ? `${s.ok} / ${s.n} 완료` : x.d.date > today ? `${s.n}개 예정` : `${s.ok} / ${s.n} 올림`;
-      return el('div', { class: 'drow' + (x.d.date === today ? ' today' : '') },
-        el('b', {}, `${fmtDate(x.d.date)} ${x.d.weekday}${x.d.date === today ? ' · 오늘' : ''}`),
-        el('div', { class: 'pips' }, x.th.map(i => el('i', { class: posted[i.id]?.ok ? 'ok' : s.bad.includes(i) ? 'bad' : '', title: `${i.time} ${i.title}` }))),
-        el('span', { class: 'dres ' + (s.bad.length ? 'bad' : s.full ? 'ok' : '') }, label),
-        s.bad.length ? el('ul', { class: 'errs' }, s.bad.map(i => el('li', {}, `${i.time} · ${why(i)}`))) : null);
-    })),
-    el('p', { class: 'muted' }, `칸 하나가 ${c.name} ${c.unit} 하나예요.`+' 초록은 올라간 것, 빨강은 오류, 빈칸은 아직 안 올라간 것이에요.'));
-}
-
-function viewToday() {
-  const m = S.data?.manifest;
-  if (!m) return el('div', {}, el('h2', { class: 'sec' }, '오늘 올릴 것'), needWeek());
-  const days = m.days;
-  const day = days.find(d => d.date === S.day) || days[0];
-  const all = day.items, doneN = all.filter(isDone).length;
-  const autoIds = all.filter(i => CH[i.channel]?.auto && !S.data.posted?.[i.id]?.ok).map(i => i.id);
-  const apprN = autoIds.filter(id => S.data.approved?.[id]).length;
-  const chips = el('div', { class: 'days' }, days.map(d => el('button', { class: 'day' + (d.date === day.date ? ' on' : ''), type: 'button', onclick: () => { S.day = d.date; render(); } },
-    el('span', {}, d.weekday + (d.date === todayIso() ? ' · 오늘' : '')), el('b', {}, new Date(d.date + 'T00:00:00').getDate()),
-    el('div', { class: 'dots' }, d.items.map(i => el('i', { class: isDone(i) ? 'ok' : '' }))))));
-  const slots = ['오전', '점심', '오후', '저녁', '밤', '늦은밤'].map(slot => {
-    const items = all.filter(i => i.slot === slot);
-    return items.length ? [el('div', { class: 'slot' }, `${slot} ${(items.find(i => i.channel === 'threads') || items[0]).time}`), el('div', { class: 'grid' }, items.map(postCard))] : [];
-  });
-  return el('div', {},
-    el('h2', { class: 'sec' }, `${fmtDate(day.date)} (${day.weekday}) 올릴 것`),
-    chips,
-    autoIds.length ? el('div', { class: 'approve-bar' },
-      el('b', {}, `자동 게시 승인 ${apprN} / ${autoIds.length}`),
-      el('button', { class: 'btn small', type: 'button', onclick: () => setApproved(autoIds, true) }, '이날 전부 승인'),
-      apprN ? el('button', { class: 'btn ghost small', type: 'button', onclick: () => setApproved(autoIds, false) }, '승인 모두 취소') : null) : null,
-    el('div', { class: 'progress' }, el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${Math.round(doneN / all.length * 100)}%` })), el('span', { class: 'muted' }, `${doneN} / ${all.length} 올림`)),
-    slots.flat());
-}
-
-function viewWeek() {
-  const m = S.data?.manifest;
-  if (!m) return el('div', {}, el('h2', { class: 'sec' }, '이번 주'), needWeek());
-  const chans = Object.keys(CH);
-  const head = el('tr', {}, el('th', {}, '날짜'), chans.map(c => el('th', {}, CH[c].name)));
-  const rows = m.days.map(d => el('tr', {},
-    el('td', { class: 'lab' }, `${fmtDate(d.date)} ${d.weekday}`),
-    chans.map(c => el('td', {}, d.items.filter(i => i.channel === c).map(i => el('span', { class: 'cell' + (isDone(i) ? ' ok' : ''), title: `${i.time} ${i.title}`, onclick: () => { S.day = d.date; S.tab = 'today'; render(); } }, ''))))));
-  const total = m.days.reduce((n, d) => n + d.items.length, 0), doneN = m.days.reduce((n, d) => n + d.items.filter(isDone).length, 0);
-  return el('div', {},
-    el('h2', { class: 'sec' }, `${fmtDate(m.week)}부터 한 주`),
-    el('div', { class: 'progress' }, el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${Math.round(doneN / total * 100)}%` })), el('span', { class: 'muted' }, `${doneN} / ${total} 올림`)),
-    el('div', { class: 'scroll' }, el('table', { class: 'table' }, el('thead', {}, head), el('tbody', {}, rows))),
-    el('p', { class: 'muted' }, '칸을 누르면 그날 화면으로 가요. 초록 칸은 올라간 것이에요.'),
-    el('h2', { class: 'sec', style: 'margin-top:28px' }, '당근 소식 (주 1회)'),
-    el('div', { class: 'box', style: '--c:var(--dg); border-left:5px solid var(--dg)' },
-      el('div', { style: 'display:flex;align-items:center;gap:8px' }, el('b', {}, '당근 비즈프로필 소식 글'), el('span', { style: 'margin-left:auto' }, copyBtn(m.daangn['소식']))),
-      el('pre', {}, m.daangn['소식'])));
-}
-
-function viewTrends() {
-  const m = S.data?.manifest;
-  if (!m) return el('div', {}, el('h2', { class: 'sec' }, '뜬 주제'), needWeek());
-  const t = m.trends || { items: [], notes: [] };
-  const picked = m.days.flatMap(d => d.items.filter(i => i.channel === 'youtube').map(i => ({ d, i })));
-  return el('div', {},
-    el('h2', { class: 'sec' }, '이번 주 고른 재료'),
-    el('div', { class: 'box' }, picked.map(({ d, i }) => el('div', { class: 'trend' },
-      el('span', { class: 'src' }, `${d.weekday} ${i.slot}`), el('div', {}, i.title), el('span', { class: 'ratio' }, i.score > 0 ? `뜬 주제 ${i.score}` : '-')))),
-    el('h2', { class: 'sec' }, '레퍼런스 계정에서 뜬 게시물'),
-    el('p', { class: 'muted' }, `모은 때: ${t.fetchedAt ? t.fetchedAt.replace('T', ' ').slice(0, 16) : '-'} · 숫자는 "평소의 몇 배"예요.`),
-    el('div', { class: 'box' }, t.items.length ? t.items.slice(0, 40).map(x => el('div', { class: 'trend' },
-      el('span', { class: 'src' }, x.source),
-      el('div', {}, x.url ? el('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.title) : x.title, el('small', {}, [x.account, `${x.unit} ${Number(x.value).toLocaleString()}`, x.at].filter(Boolean).join(' · '))),
-      el('span', { class: 'ratio' }, x.ratio ? `${x.ratio}배` : ''))) : el('div', { class: 'muted' }, '아직 모은 자료가 없어요. 아래 안내의 키를 넣으면 자동으로 모아요.')),
-    el('div', { class: 'box' }, el('b', {}, '모으기 기록'), el('ul', { class: 'notes muted' }, (t.notes || []).map(n => el('li', {}, n)))));
-}
-
-function tomorrow() { const d = new Date(); d.setDate(d.getDate() + 1); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
-function nextMonday() { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
-function viewMake() {
-  const input = el('input', { class: 'field', type: 'date', value: nextMonday(), style: 'width:auto' });
-  const msg = el('div', { class: 'muted', style: 'margin-top:10px' });
-  const go = el('button', { class: 'btn', type: 'button', onclick: async () => {
-    go.disabled = true; msg.textContent = '시작하는 중…';
-    try { await api('generate', { method: 'POST', body: { start: input.value } }); msg.textContent = '시작했어요. 15분쯤 걸려요. 이 화면에서 상태가 "준비됨"으로 바뀌면 끝이에요.'; await loadWeeks(S.week); S.tab = 'make'; render(); }
-    catch (e) { msg.textContent = { ALREADY_RUNNING: '그 주는 지금 만드는 중이에요.', BAD_WEEK: '날짜를 골라 주세요.' }[e.code] || '시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.'; }
-    finally { go.disabled = false; }
-  } }, '일주일치 만들기');
-  const label = { ready: '준비됨', requested: '시작함', running: '만드는 중', failed: '실패' };
-  const dayIn = el('input', { class: 'field', type: 'date', value: tomorrow(), style: 'width:auto' });
-  const dayMsg = el('div', { class: 'muted', style: 'margin-top:10px' });
-  const dayGo = el('button', { class: 'btn', type: 'button', onclick: async () => {
-    dayGo.disabled = true; dayMsg.textContent = '시작하는 중…';
-    try { await api('generate', { method: 'POST', body: { start: dayIn.value, days: 1 } }); dayMsg.textContent = '시작했어요. 10분쯤 걸려요. 상태가 "준비됨"으로 바뀌면 "오늘 올릴 것"에서 보고 승인해 주세요.'; await loadWeeks(S.week); S.tab = 'make'; render(); }
-    catch (e) { dayMsg.textContent = { ALREADY_RUNNING: '그날은 지금 만드는 중이에요.', BAD_WEEK: '날짜를 골라 주세요.' }[e.code] || '시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.'; }
-    finally { dayGo.disabled = false; }
-  } }, '하루치 만들기 / 다시 만들기');
-  return el('div', {},
-    el('h2', { class: 'sec' }, '하루치 만들기'),
-    el('div', { class: 'box' },
-      el('div', { class: 'make' }, el('label', {}, '날짜', dayIn), dayGo),
-      dayMsg,
-      el('p', { class: 'muted' }, '매일 오후 2시에 다음 날 게시물을 저절로 만들어요. 마음에 안 들면 이 버튼으로 다시 만들어요. 다시 만들면 그날 승인은 지워져요.')),
-    el('h2', { class: 'sec' }, '일주일치 만들기'),
-    el('div', { class: 'box' },
-      el('div', { class: 'make' }, el('label', {}, '첫날', input), go,
-        el('button', { class: 'btn ghost', type: 'button', onclick: () => loadWeeks(S.week).then(() => { S.tab = 'make'; render(); }) }, '새로고침')),
-      msg,
-      el('p', { class: 'muted' }, '레퍼런스 계정에서 이번 주 뜬 주제를 먼저 모으고, 겹치는 재료부터 하루 6개(유튜브 2, 인스타 릴스 1, 인스타 카드 1, 스레드 2)씩 만들어요. API 비용은 들지 않아요.')),
-    el('h2', { class: 'sec' }, '만든 게시물 묶음'),
-    el('div', { class: 'box' }, S.weeks.length ? S.weeks.map(w => el('div', { class: 'weekrow' },
-      el('b', {}, `${fmtDate(w.week)} ${(w.posts || 0) > 16 ? '주' : '하루치'}`), el('span', { class: 'status st-' + w.status }, label[w.status] || w.status),
-      w.posts ? el('span', { class: 'muted' }, `게시물 ${w.posts}개`) : null,
-      w.problems ? el('span', { class: 'muted', style: 'color:var(--red)' }, `검사 ${w.problems}건`) : null,
-      w.note ? el('span', { class: 'muted' }, w.note) : null,
-      w.status === 'ready' ? el('button', { class: 'btn ghost small', style: 'margin-left:auto', type: 'button', onclick: () => { $('#weekSel').value = w.week; loadWeek(w.week).then(() => { S.tab = 'today'; render(); }); } }, '보기') : null))
-      : el('div', { class: 'muted' }, '아직 만든 주가 없어요.')));
-}
-
-function viewCheck() {
-  const m = S.data?.manifest;
-  if (!m) return el('div', {}, el('h2', { class: 'sec' }, '검사 결과'), needWeek());
-  const p = m.problems || [];
-  return el('div', {},
-    el('h2', { class: 'sec' }, '올리기 전 검사'),
-    el('div', { class: 'box ' + (p.length ? 'bad-box' : 'ok-box') },
-      p.length ? [el('b', {}, `고칠 곳 ${p.length}건`), el('ul', { class: 'problems' }, p.map(x => el('li', {}, x)))]
-        : [el('b', {}, '문제 없음'), el('p', { class: 'muted' }, '금지어, 과장 약속, 채널별 글자 수, 사이트 주소, 사주 근거(엔진 계산과 같은지)를 모두 확인했어요.')]),
-    el('div', { class: 'box' }, el('b', {}, '검사하는 것'), el('ul', { class: 'muted' },
-      ['참고용·재미로 같은 금지어', '돈벼락·수백억·100% 같은 과장 약속', '유튜브 제목 100자, 인스타 캡션 2,200자, 스레드 한 칸 500자', '유튜브 설명과 스레드 끝에 사이트 주소', '띠별 글의 합·충·형·파·해·원진, 삼재가 사주 엔진 계산과 같은지']
-        .map(x => el('li', {}, x)))));
-}
-
-boot();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && data) open(); });
+open();
 </script>
 </body>
 </html>

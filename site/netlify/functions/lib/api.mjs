@@ -7,7 +7,8 @@ import {
 } from './orders.mjs';
 import { ready, tossKeyMode } from './services.mjs';
 import { quote, rebuyForJob } from './discounts.mjs';
-import { makeStudio } from './studio.mjs';
+import { makeStudio, loggedIn } from './studio.mjs';
+import { recordStep } from './funnel.mjs';
 import { LeadError, sendTasterMail, stopLead } from './leads.mjs';
 import { submitReview, reviewFor, publicReviews } from './reviews.mjs';
 import { reviewByLink, deliveredCount, COUNTER_MIN } from './followup.mjs';
@@ -37,6 +38,11 @@ export function makeApi({ store, services, env, studioStore = store, leadStore =
     const m = req.method;
     try {
       if (parts[0] === 'studio' || (parts[0] === 'internal' && parts[1] === 'studio')) return await studio(req, parts);
+      // 손님이 어느 단계까지 갔는지(무작위 번호와 단계 이름만). 스튜디오에 로그인한 기기는 세지 않는다.
+      if (m === 'POST' && parts.join('/') === 'step') {
+        await recordStep(studioStore, env, await readJson(req, 512), { ip: req.headers.get('x-nf-client-connection-ip') || '', ua: req.headers.get('user-agent') || '', owner: loggedIn(req, env) });
+        return new Response(null, { status: 204 });
+      }
       // Resend 메일 도착·튕김 알림(P-IT-2). 비밀값(RESEND_WEBHOOK_SECRET)이 없으면 꺼져 있다.
       if (m === 'POST' && parts.join('/') === 'mail-events') {
         if (!env.RESEND_WEBHOOK_SECRET) return json({ error: 'NOT_FOUND' }, 404);

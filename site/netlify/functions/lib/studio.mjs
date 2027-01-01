@@ -5,6 +5,7 @@ import { createHmac } from 'node:crypto';
 import { ApiError, sameSecret } from './orders.mjs';
 import { studioReviews, moderateReview, trialCodes, issueTrialCodes } from './reviews.mjs';
 import { sendNews } from './followup.mjs';
+import { readFunnel, rememberOwner } from './funnel.mjs';
 
 const COOKIE = 'studio_s';
 const DAYS30 = 30 * 24 * 3600;
@@ -32,7 +33,7 @@ export function sessionCookie(env, now = Date.now()) {
   return `${COOKIE}=${exp}.${sign(env, exp)}; Path=/; Max-Age=${DAYS30}; HttpOnly; Secure; SameSite=Strict`;
 }
 
-function loggedIn(req, env, now = Date.now()) {
+export function loggedIn(req, env, now = Date.now()) {
   if (!env.STUDIO_PASSWORD || !env.WORKER_SECRET) return false;
   const raw = (req.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(`${COOKIE}=`));
   if (!raw) return false;
@@ -191,6 +192,11 @@ export function makeStudio({ store, services, env, orderStore = store, leadStore
     }
     // 일별 주문과 발송 결과(사장님 2026-11-04 "일별 주문 횟수랑 성공실패"). 최근 14일, 한국 날짜 기준.
     if (route === 'studio/daily' && m === 'GET') return json({ days: await dailyOrders(orderStore) });
+    // 일별 단계(사장님 2027-01-01): 4시간마다 집계한 표. 이 화면을 연 인터넷은 사장님 것으로 보고 손님 수에서 뺀다.
+    if (route === 'studio/steps' && m === 'GET') {
+      await rememberOwner(store, env, req.headers.get('x-nf-client-connection-ip') || '');
+      return json(await readFunnel(store));
+    }
     // 결제창 앞뒤: 온 곳마다 결제하기 누른 사람·결제한 사람·안 한 사람(P-30). 최근 14일.
     if (route === 'studio/funnel' && m === 'GET') {
       const q = new URL(req.url).searchParams;
