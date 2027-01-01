@@ -123,6 +123,10 @@ function fail(text){$('title').textContent='주문을 불러오지 못했어요'
 // 결제가 안 됐거나 주문을 못 찾으면, 이 기기에서 마지막으로 보던 결제 화면으로 돌아갈 길을 먼저 보여 준다(2026-11-05 자청 점검 F-9).
 function backToCheckout(){try{const pid=localStorage.getItem('unmyeong.lastCheckout')||'';if(/^[a-z]{3,12}$/.test(pid)){const a=$('back-checkout');a.href='/#/f/'+pid+'/sales';a.hidden=false}}catch{}}
 
+// 끝난 주문의 열쇠를 지워야 같은 내용으로 다시 결제할 때 새 주문이 만들어진다(안 지우면 두 번 취소한 손님은 세 번째부터 결제가 막혔다, 2027-01-02).
+function forgetAttempt(v){if(v.status==='payment_failed')try{sessionStorage.removeItem('unmyeong.order-attempt.'+v.productId)}catch{}}
+// 결제창에서 취소하면 방금 보던 결제 화면으로 바로 돌려보낸다(사장님 2027-01-02). 입력한 내용이 이 탭에 없으면 예전처럼 이 화면에 머문다.
+function returnToPay(v){try{const id=v.productId;if(v.status!=='payment_failed'||!/^[a-z]{3,12}$/.test(id)||!JSON.parse(sessionStorage.getItem('unmyeong.drafts'))?.[id]?.self?.birth)return false;sessionStorage.setItem('unmyeong.payBack',id);$('title').textContent='결제 화면으로 돌아가고 있어요';location.replace('/#/f/'+id+'/checkout');return true}catch{return false}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 async function download(btn,id,name){btn.disabled=true;try{const blob=await api('pdf',undefined,{},id);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name||'금월선녀의 운명서재.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}catch{alert('PDF를 내려받지 못했어요. 이메일로 받은 파일을 확인해주세요.');}btn.disabled=false;}
 async function api(action='',body,extra={},id=orderId){
@@ -169,7 +173,7 @@ async function start(){
   history.replaceState(null,'',location.pathname+'?orderId='+encodeURIComponent(orderId));
   try{
     if(paymentKey){$('message').textContent='결제를 승인하고 있어요. 이 화면을 닫지 말아주세요.';show(await api('confirm',{paymentKey,amount:Number(amount)}));}
-    else if(code){show(await api('fail',{code}));if(code==='PAY_PROCESS_CANCELED')$('message').textContent='결제를 취소했어요. 다시 주문하려면 처음 화면에서 상품을 선택해주세요.';return;}
+    else if(code){const v=await api('fail',{code});forgetAttempt(v);if(code==='PAY_PROCESS_CANCELED'&&returnToPay(v))return;show(v);if(code==='PAY_PROCESS_CANCELED')$('message').textContent='결제를 취소했어요. 다시 주문하려면 처음 화면에서 상품을 선택해주세요.';return;}
   }catch(e){
     if(e.message==='AMOUNT_MISMATCH')return fail('결제 금액이 주문 금액과 달라 결제를 승인하지 않았어요.');
     if(e.message!=='ORDER_UNAVAILABLE'){try{show(await api());}catch{}$('message').textContent='결제가 승인되지 않았어요. 카드 정보를 확인한 뒤 다시 주문해주세요.';$('message').classList.add('error');return;}
