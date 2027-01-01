@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>운명서재 · 결제</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0a09;--card:#16130f;--line:rgba(216,187,120,.22);--ink:#f4efe4;--muted:#b9b0a0;--gold:#d8bb78;--bad:#e08e80}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:40px 20px 60px}
+.brand{font-family:"Noto Serif KR",serif;color:var(--gold);font-size:22px;text-decoration:none;letter-spacing:.04em}
+h1{font-size:24px;line-height:1.4;margin:28px 0 8px;text-wrap:balance}
+p{line-height:1.7;color:var(--muted);margin:0 0 12px;text-wrap:pretty}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:22px 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
+.row span{color:var(--muted)} .row strong{font-variant-numeric:tabular-nums;text-align:right}
+.steps{list-style:none;padding:0;margin:18px 0 0}
+.steps li{padding:8px 0 8px 26px;position:relative;color:var(--muted);font-size:15px}
+.steps li:before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;border:1px solid var(--muted)}
+.steps li.done{color:var(--ink)} .steps li.done:before{background:var(--gold);border-color:var(--gold)}
+.steps li.now{color:var(--gold)} .steps li.now:before{border-color:var(--gold);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.steps li.now:before{animation:none}}
+.error{color:var(--bad)}
+.review h2{font-size:22px;margin:0 0 8px;color:var(--ink)} .review p{font-size:17px}
+.stars{border:0;padding:0;margin:8px 0 14px;display:grid;gap:6px} .stars legend{font-size:17px;color:var(--ink);margin:0 0 6px;padding:0}
+.stars label{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--gold);cursor:pointer} .stars input{width:22px;height:22px;accent-color:#d8bb78}
+.rv-f{display:block;margin:0 0 14px} .rv-f span{display:block;font-size:17px;color:var(--ink);margin:0 0 6px}
+.rv-f textarea,.rv-f input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:#0b0a09;color:var(--ink);font:inherit;font-size:17px;line-height:1.6}
+.rv-c{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.6;color:var(--ink);margin:0 0 6px} .rv-c input{width:22px;height:22px;flex:0 0 22px;margin:3px 0 0;accent-color:#d8bb78}
+#review-msg{font-size:17px;margin:10px 0 0} #review-msg.ok{color:#9fe0a8}
+button,a.button{display:block;width:100%;min-height:52px;margin:10px 0 0;border-radius:8px;font:inherit;font-weight:650;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;line-height:52px;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .16s}
+button{border:0;background:var(--gold);color:#1a150e}
+button.secondary,a.button{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:active,a.button:active{transform:scale(.97)} button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fine{font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/">운명서재</a>
+  <h1 id="title">주문을 불러오고 있어요</h1>
+  <p id="message" role="status" aria-live="polite">잠시만 기다려주세요.</p>
+  <section class="card" id="detail" hidden>
+    <div class="row"><span>상품</span><strong id="product"></strong></div>
+    <div class="row"><span>결제 금액</span><strong id="amount"></strong></div>
+    <div class="row"><span>받을 이메일</span><strong id="email"></strong></div>
+  </section>
+  <button id="pay" type="button" hidden>결제하기</button>
+  <a class="button" id="home" href="/" hidden>처음 화면으로</a>
+</main>
+<script>
+// 갤럭시(안드로이드) 인스타 안에서 결제하면 페이 앱에서 돌아오지 못해 승인이 끊긴다(사장님 2027-01-01 실제 결제에서 확인).
+// 그래서 index.html 이 주문을 만든 뒤 크롬으로 이 화면을 열고, 결제와 돌아오기를 모두 크롬에서 끝낸다.
+// 주문 열쇠는 주소의 # 뒤로만 받는다(서버로 안 나감). 읽자마자 주소창에서 지우고 이 기기에만 둔다.
+const $=id=>document.getElementById(id);
+const METHODS={KAKAOPAY:'카카오페이',NAVERPAY:'네이버페이',TOSSPAY:'토스페이',TRANSFER:'계좌이체'};
+const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
+const orderId=h.get('o')||q.get('orderId')||'';
+const slot='unmyeong.order.'+orderId;
+let saved=null;try{saved=JSON.parse(localStorage.getItem(slot))}catch{}
+if(h.get('t'))saved={accessToken:h.get('t'),method:h.get('m')||'KAKAOPAY',extras:Number(h.get('x'))||0,at:Date.now()};
+const failed=q.has('code');
+history.replaceState(null,'',location.pathname+'?orderId='+encodeURIComponent(orderId));
+function stop(title,text){$('title').textContent=title;$('message').textContent=text;$('message').classList.add('error');$('pay').hidden=true;$('home').hidden=false}
+async function start(){
+  if(!/^[a-f0-9-]{36}$/.test(orderId)||!saved?.accessToken)return stop('주문을 불러오지 못했어요','인스타로 돌아가서 결제하기를 다시 눌러주세요. 돈은 빠져나가지 않았어요.');
+  let order,config;
+  try{
+    const r=await fetch('/api/orders/'+orderId,{headers:{Authorization:'Bearer '+saved.accessToken},cache:'no-store'});if(!r.ok)throw Error('ORDER');order=await r.json();
+    config=await(await fetch('/api/payment-config',{cache:'no-store'})).json();if(config.customerAnalysisReady!==true||!config.clientKey)throw Error('CONFIG');
+  }catch{return stop('주문을 불러오지 못했어요','인터넷 연결을 확인한 뒤 이 화면을 새로고침해주세요. 돈은 빠져나가지 않았어요.')}
+  const method=METHODS[saved.method]?saved.method:'KAKAOPAY';
+  saved={...saved,method,amount:order.amount,productId:order.productId};
+  const text=JSON.stringify(saved);try{localStorage.setItem(slot,text)}catch{}try{sessionStorage.setItem(slot,text)}catch{}
+  if(order.status!=='awaiting_payment'){location.replace('/order-status.html?orderId='+encodeURIComponent(orderId));return}
+  const name=(config.productNames?.[order.productId]??'운명서재 사주 결과')+(saved.extras?` 외 ${saved.extras}건`:'');
+  const won=Number(order.amount).toLocaleString('ko-KR')+'원';
+  $('product').textContent=name;$('amount').textContent=won;$('email').textContent=order.emailHint;$('detail').hidden=false;
+  $('title').textContent=failed?'결제가 끝나지 않았어요':'여기서 결제를 이어가 주세요';
+  $('message').textContent=failed?'아래 버튼을 누르면 같은 주문으로 다시 결제할 수 있어요.':'결제가 끊기지 않게 크롬으로 옮겼어요. 입력하신 내용은 그대로예요.';
+  const pay=$('pay');pay.textContent=METHODS[method]+'로 '+won+' 결제하기';pay.hidden=false;
+  pay.onclick=async()=>{pay.disabled=true;$('message').classList.remove('error');
+    try{
+      if(!window.TossPayments)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://js.tosspayments.com/v2/standard';s.onload=ok;s.onerror=()=>no(Error('SDK'));document.head.append(s)});
+      const fields=method==='TRANSFER'?{method:'TRANSFER',transfer:{cashReceipt:{type:'소득공제'},useEscrow:false}}:{method:'CARD',card:{flowMode:'DIRECT',easyPay:method}};
+      await TossPayments(config.clientKey).payment({customerKey:orderId}).requestPayment({...fields,amount:{currency:'KRW',value:order.amount},orderId,orderName:name,successUrl:location.origin+'/order-status.html',failUrl:location.origin+'/pay.html?orderId='+encodeURIComponent(orderId)});
+    }catch{$('message').textContent='결제창을 열지 못했어요. 다시 눌러주세요.';$('message').classList.add('error')}
+    pay.disabled=false};
+}
+start();
+</script>
+</body>
+</html>
