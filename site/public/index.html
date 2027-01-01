@@ -2517,6 +2517,24 @@ html body .cw-result .cw-card.cw-chart thead th:first-child{width:24%}html body 
 .gi[data-product=romance]{--ink:#3d0a25}.gi[data-product=intimate]{--ink:#1c1a10}.gi[data-product=reunion]{--ink:#07262b}.gi[data-product=lifetime]{--ink:#1c0f45}
 .gi .gi-risk li span b{font-weight:800;color:#a3182a;font-size:1.12em}
 
+/* 2027-01-01 저녁 사장님: 여섯 사주 모두 — 달 안 글씨, '꼭 봐야 할 사주' 글씨 크게, 월계수 사이 좁게 */
+.gi .gi-sky p{font-size:min(34px,7.6vw);line-height:1.5}
+.gi .gi-m0{font-size:min(29px,6.7vw)}
+.gi .gi-laurel{width:fit-content;padding:6px 44px}
+.gi .gi-laurel p{font-size:min(38px,8.7vw)}
+.gi .gi-mn{font-size:min(46px,10.4vw)}
+/* 신년운세: 별이 또렷한 하늘, 여백 맞추기, 위기 제목 크게, 끝말 한 줄 */
+.gi[data-product=newyear]{--moon:url(assets/gr/moon-newyear2.webp)}
+.gi[data-product=newyear] .gi-risk h2{font-size:min(44px,10.2vw)}
+.gi .gi-full .t3 span{display:block;margin-top:16px;color:var(--gold)}
+.gi .gr-get li{white-space:pre-line}
+.gi[data-product=newyear] .gi-def{padding-top:26px}
+.gi[data-product=newyear] .gi-sky{box-sizing:content-box;padding-bottom:18px}
+.gi[data-product=newyear] .gi-q{padding-top:38px}.gi-gap{display:block;height:28px}
+.gi[data-product=newyear] .gi-qi{margin-top:39px}
+.gi[data-product=newyear] .gi-full{padding-top:67px}
+.gi[data-product=wealth] .gi-sky p{font-size:min(31px,6.9vw)}
+
 /* 2027-01-01 사장님: 흰 바탕 → 살짝 빛바랜 전통 한지, 그라데이션 없애기, 묻히는 글씨 진하게 */
 :root{--hj:#f6efde url(assets/gr/hanji.webp) center top/512px;--hjc:#fbf6ea;--hl:#d8c7a3;--ht:#5f5040}
 html,body,#app,.shell:not(.flow),.shell.reveal-flow,.shell.light,.light,.co2,.co2 .co-main,.shell.cw-result:not(.gr),.drawer,.light-modal,.taster-result{background:var(--hj)!important}
@@ -7953,20 +7971,31 @@ const TASTER_FROM='unmyeong.fromTaster';
 function tasterGo(id){return `/f/${id}/${['reunion','intimate'].includes(id)?'partner':'reveal'}`}
 function tasterFrom(id,topic){try{sessionStorage.setItem(TASTER_FROM,JSON.stringify({id,topic}))}catch{}}
 function fromTaster(id){try{const v=JSON.parse(sessionStorage.getItem(TASTER_FROM)||'null');return v&&v.id===id?v:null}catch{return null}}
+// 좋은 해가 3년 안에 없을 때 대신 보여 주는 '가장 가까운 좋은 달' 문구. 달은 해보다 작은 운이라 '크게'라고 쓰지 않는다.
+const TF_MONTH={
+money:{line:'돈의 별인 재성(財星)이 바깥에서 들어오는 달',meaning:'재성은 사주에서 돈을 뜻하는 별입니다. 이 별이 들어오는 달에는 월급 밖의 돈이 들어올 길이 열리기 쉽습니다.',hook:'이 달에 돈이 어디서 들어오는지, 그때 어디에 돈을 넣어야 하는지 정확히 알아야, 내 그릇에 맞는 재물운을 온전히 다 받을 수 있습니다.'},
+spouse_m:{line:'아내 자리의 별인 정재(正財)가 바깥에서 들어오는 달',meaning:'남자 사주에서 정재(正財)는 아내, 곧 오래 곁에 둘 사람을 뜻하는 별입니다. 이 별이 들어오는 달에는 진지하게 만날 사람과 이어지기 쉽습니다. 이미 짝이 있다면 그 사람과 한층 가까워지기 좋은 달입니다.',hook:'이 달에 그 사람을 어디서 만나는지 정확히 알아야, 오래 함께할 인연을 놓치지 않습니다.'},
+spouse_f:{line:'남편 자리의 별인 정관(正官)이 바깥에서 들어오는 달',meaning:'여자 사주에서 정관(正官)은 남편, 곧 오래 곁에 둘 사람을 뜻하는 별입니다. 이 별이 들어오는 달에는 진지하게 만날 사람과 이어지기 쉽습니다. 이미 짝이 있다면 그 사람과 한층 가까워지기 좋은 달입니다.',hook:'이 달에 그 사람을 어디서 만나는지 정확히 알아야, 오래 함께할 인연을 놓치지 않습니다.'},
+peach:{line:'사람을 끄는 도화(桃花)가 바깥에서 들어오는 달',meaning:'도화(桃花)는 복숭아꽃이라는 뜻으로, 사람의 눈길을 끄는 매력을 말합니다. 이 달에는 {name} 님의 매력이 평소보다 잘 드러나, 먼저 다가오는 사람이 생기기 쉽습니다.',hook:'이 달에 다가오는 사람 가운데 누구를 잡아야 하는지 정확히 알아야, 커진 매력을 연애로 이어 갈 수 있습니다.'},
+hap_ro:{line:'태어난 날의 지지와 합(合)하는 달',meaning:'태어난 날의 지지는 연인과 배우자의 자리입니다. 그 자리와 손을 잡는 합(合)이 들어오는 달에는 만나던 사람과 사이가 깊어지고, 새로 만난 사람과도 이어지기 쉽습니다.',hook:'이 달에 마음을 어떻게 전해야 하는지 정확히 알아야, 손을 잡는 기운을 사귐과 결혼으로 이어 갈 수 있습니다.'},
+hap_im:{line:'태어난 날의 지지와 합(合)하는 달',meaning:'태어난 날의 지지는 연인과 배우자의 자리입니다. 그 자리와 손을 잡는 합(合)이 들어오는 달에는 두 사람 사이가 가까워지기 쉽습니다.',hook:'이 달에 관계를 어떻게 굳혀야 하는지 정확히 알아야, 내 그릇에 맞는 궁합운을 온전히 다 받을 수 있습니다.'},
+job:{line:'직장과 자리의 별인 관성(官星)이 바깥에서 들어오는 달',meaning:'관성은 나를 알아주는 윗사람과 자리를 뜻하는 별입니다. 이 별이 들어오는 달에는 나를 알아보는 사람이 생기기 쉽습니다.',hook:''}};
+const TF_LOCKS={newyear:['2027년이 나에게 좋은 해인지\n월별 운세와 흐름 풀이','삼재와 대운이 바뀌었는지 확인','1월부터 12월까지 달마다 할 일']},TF_CTA={newyear:'내 2027년 신년 운세 이어서 보기'};
+function tasterNearMonth(fp,sex,id,texts){const R=texts.REVEAL;return revealLib.luckMap(fp,sex,'reunion',{...texts,REVEAL:{...R,PRODUCTS:{...R.PRODUCTS,reunion:R.PRODUCTS[id]}}},revealStartYear(),revealStartMonth(revealLib)).cells.find(c=>c.good.length)}
 function tasterFocusHtml(r,id){
  const t=tasterTopic(id),fp=tasterState.fp;if(!t||!fp||!revealLib)return '';
  const {tst,texts}=tasterLib,me=tasterState.person,R=texts.REVEAL,p=pById(id),n=esc(r.name);
  const gi=r.good.findIndex(a=>a.id===id),bi=r.bad.findIndex(a=>a.id===id),good=gi>=0,a=good?r.good[gi]:r.bad[bi];
  const other=tst.areaParts(fp,me,texts,id)[good?'bad':'good'];
  const m=revealLib.luckMap(fp,me.sex,id,texts,revealStartYear(),revealStartMonth(revealLib)),month=m.unit==='month',U=month?'달':'해';
- const vals={name:r.name,weak:m.weak},near=m.cells.find(c=>c.good.length),job=k=>/직장|승진|이직/.test(R.MARKS[k].meaning),mk=near&&R.MARKS[(id==='lifetime'&&near.good.find(k=>!job(k)))||near.good[0]],cnt=k=>{const c=m.cells.filter(x=>x[k].length).length;return c?c+'번 있어요':'없어요'},J=month?'은':'는';
- const span=m.cells.length===24?'앞으로 24개월':month?'2027년 열두 달':'앞으로 12년',when=near?(id==='newyear'?'2027년 '+near.label:month?near.label:near.label+'년'):'';
+ const vals={name:r.name,weak:m.weak},near0=m.cells.find(c=>c.good.length),far=!month&&(!near0||+near0.label>revealStartYear()+2),nearM=far?tasterNearMonth(fp,me.sex,id,texts):null,near=nearM||near0,job=k=>/직장|승진|이직/.test(R.MARKS[k].meaning),mk=near&&(nearM?TF_MONTH:R.MARKS)[(id==='lifetime'&&near.good.find(k=>!job(k)))||near.good[0]],cnt=k=>{const c=m.cells.filter(x=>x[k].length).length;return c?c+'번 있어요':'없어요'},J=month?'은':'는';
+ const span=m.cells.length===24?'앞으로 24개월':month?'2027년 열두 달':'앞으로 12년',when=near?(id==='newyear'?'2027년 '+near.label:month||nearM?near.label:near.label+'년'):'';
  return `<section class="taster-focus" aria-label="${esc(t[3])}"><span class="tf-rank ${good?'good':'bad'}">${good?'좋은 운':'조심할 운'} ${(good?gi:bi)+1}위</span><h2>${n} 님의 ${esc(t[3])}</h2>
  <p>${esc(a.text)}</p>
  ${other?`<h3>${good?'조심할 점도 있어요':'그래도 좋은 점이 있어요'}</h3><p>${esc(other.text)}</p>`:''}
- ${near?`<div class="tf-near"><small>가장 가까운 좋은 ${U}</small><strong>${esc(when)}</strong><p>${esc(tst.fill(mk.line,vals))}입니다. ${esc(tst.fill(mk.meaning,vals))}</p></div>`:''}
+ ${near?`<div class="tf-near"><small>가장 가까운 좋은 ${nearM?'달':U}</small><strong>${esc(when)}</strong><p>${esc(tst.fill(mk.line,vals))}입니다. ${esc(tst.fill(mk.meaning,vals))}</p></div>`:''}
  <p class="tf-count">${span} 가운데<br>좋은 ${U}${J} ${cnt('good')}.<br>조심할 ${U}${J} ${cnt('bad')}.</p>
- <div class="tf-more"><h3>여기까지만 보면 안 돼요</h3><p>${esc(tst.fill(mk&&id!=='lifetime'?mk.hook:a.hook,vals))}</p><ul>${(SALES[id]?.locks||[]).map(x=>`<li>${icon('lock')}<span>${esc(x)}</span></li>`).join('')}</ul><a class="taster-pick-cta" href="#${tasterGo(id)}" data-taster-product="${id}">내 ${esc(p.short)}에서 이어 보기 →</a><small>방금 넣은 생일 그대로, 다시 입력 없이</small></div></section><h2 class="tf-rest">${n} 님의 나머지 운도<br>모두 봐 드릴게요</h2>`;
+ <div class="tf-more"><h3>여기까지만 보면 안 돼요</h3><p>${esc(tst.fill(mk&&id!=='lifetime'?mk.hook:a.hook,vals))}</p><ul>${(TF_LOCKS[id]||SALES[id]?.locks||[]).map(x=>`<li>${icon('lock')}<span>${esc(x).replace('\n','<br>')}</span></li>`).join('')}</ul><a class="taster-pick-cta" href="#${tasterGo(id)}" data-taster-product="${id}">${TF_CTA[id]||`내 ${esc(p.short)}에서 이어 보기`} →</a><small>방금 넣은 생일 그대로, 다시 입력 없이</small></div></section><h2 class="tf-rest">${n} 님의 나머지 운도<br>모두 봐 드릴게요</h2>`;
 }
 function grHero(t,h){return h.replace(/<img src="[^"]+"/,`<img src="${GR_IMG(t,'cover')}"`)}
 function tasterPage(topic=tasterState.topic){
@@ -8942,17 +8971,17 @@ intimate:{
   ['그리고 함께할','결혼과 살림까지<br>자세히 그려 드립니다','오래 함께할 때의 모습을 미리 봅니다',[['결혼 인연 시기','결혼까지 갈 수 있을지,<br>결혼하면 어떤 부부가 될지'],['돈과 일상','두 사람의 돈 기운과<br>함께 돈을 관리하는 법']]]],
  doubt:['“또 뻔한 말만 하는 거 아닐까?”','“좋은 말만 해 주겠지”'],doubtA:'풀이마다 두 사람의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
 newyear:{
- def:'신년운세란?',defQ:'내 사주로 보는 2027년,<br>기회가 오는 달과 조심할 달',sky:'2027년의 기운이<br>언제 나를 도와주는지<br>보는 일입니다',
- q:'매년 열심히 살았는데<br>왜 내 한 해는<br>늘 똑같이 끝날까요?<br><br>나에게 좋은 운은<br>도대체 언제 찾아올까요?',qa:'금월선녀의 신년운세가',qb:'기회가 오는 달을 짚어 드립니다',
- how:'2027년을 어떻게 볼까요?',howT:v=>'태어난 날을 사주의 <b>여덟 글자</b>로 바꾸고<br>2027년의 두 글자와 하나하나 맞대어,',howB:'<b>세 가지</b>를 차례로 분석하여<br>기회가 오는 달과 막히는 달을 봅니다',
- if1:'만약, 2027년의 기회를<br>모르고 지나친다면?',if2:'같은 2027년이라도 사람마다<br>기회가 오는 달과 막히는 달이 다릅니다',if3:'기회의 달을 모르고 지나친다면<br>다시 1년을 기다려야 합니다.<br>또 한 해가 그냥 지나가 버립니다.',
+ def:'신년운세란?',defQ:'내 사주로 보는 2027년,<br>기회가 오는 때와 조심할 때',sky:'2027년의 기운이<br>언제 나를 도와주는지<br>보는 일입니다',
+ q:'매년 열심히 살았는데<br>왜 내 한 해는<br>늘 똑같이 끝날까요?<i class="gi-gap"></i>나에게 좋은 운은<br>도대체 언제 찾아올까요?',qa:'금월선녀의 신년운세가',qb:'기회가 오는 때를 짚어 드립니다',
+ how:'2027년을 어떻게 볼까요?',howT:v=>'태어난 날을 사주의 <b>여덟 글자</b>로 바꾸고<br>2027년의 두 글자와 하나하나 맞대어,',howB:'<b>세 가지</b>를 차례로 분석하여<br>기회가 오는 때와 막히는 때를 봅니다',
+ if1:'만약, 2027년의 기회를<br>모르고 지나친다면?',if2:'같은 2027년이라도 사람마다<br>기회가 오는 때와 막히는 때가 다릅니다',if3:'기회의 때를 모르고 지나친다면<br>다시 1년을 기다려야 합니다.<br>또 한 해가 그냥 지나가 버립니다.',
  lit:'금월선녀가<br>당신의 열두 달을<br>비춰 봅니다',
- ask:['“새해마다 다짐하는데<br>연말이면 늘 그대로예요”','“이직이든 이사든<br>언제 움직여야 할지 모르겠어요”','“2027년이 삼재라는데<br>무슨 일이 생길까 겁나요”'],
+ ask:['“새해마다 다짐하는데<br>연말이면 늘 그대로예요”','“올해 돈과 인연이<br>언제 어떻게 찾아올지 모르겠어요”','“2027년에는 행복하고 싶은데<br>무슨 일이 생길까 겁나요”'],
  must0:'하나라도 내 얘기 같다면',must:'<b>꼭 봐야 할 사주</b>',mustN:'금월선녀의 신년운세',
- moon0:'금월선녀가',moon:'기회가 오는 달과<br>조심해야 할 달을',moon1:'열두 달 모두 짚어 드립니다',moonP:'무조건 좋다고 하지 않습니다.<br>조심할 달이 있으면 왜 그런지,<br>무엇을 피하면 되는지까지 적습니다.',moonE:'기회는 꽉 잡고<br>2027년을 나의 해로',
- get:['큰 기회가 찾아오는 달과 준비할 일','돈이 쏟아지는 시기와 빠져나가는 시기','삼재와 조심할 시기, 미리 피하는 방법','1월부터 12월까지 달마다 할 일'],
- box:[['올해 가장 궁금한','돈과 일이 풀리는 달을<br>자세히 알려 드립니다','2027년 열두 달을 하나하나 짚어 봅니다',[['일과 직장','평가와 승진,<br>이직과 새 일 시작하기 좋은 시기'],['재물','큰돈이 쏟아지는 시기와<br>돈이 빠져나가는 시기'],['사업과 문서','사업과 부업,<br>계약과 집·부동산']]],
-  ['또, 곁에 있는','나를 도와줄 사람을<br>자세히 짚어 드립니다','누가 은인이고 누구를 조심할지 봅니다',[['연애와 결혼','새로운 사랑이 찾아오는 시기,<br>연인과 부부 관계'],['사람운','나를 도와줄 은인과<br>구설을 조심할 때']]],
+ moon0:'금월선녀가',moon:'기회가 오는 때와<br>조심해야 할 때를',moon1:'열두 달 모두 짚어 드립니다',moonP:'무조건 좋다고 하지 않습니다.<br>조심할 때가 있으면 왜 그런지,<br>무엇을 피하면 되는지까지 적습니다.',moonE:'기회는 꽉 잡고,<br>위기는 미리 대비하고.<span>2027년을 나의 해로</span>',
+ get:['큰 기회가 찾아오는 때와 준비하는 방법','돈이 쏟아지는 시기와 빠져나가는 시기','삼재와 조심할 시기, 미리 피하는 방법','1월부터 12월까지\n운의 흐름과 달마다 할 일'],
+ box:[['올해 가장 궁금한','돈과 일이 풀리는 때를<br>자세히 알려 드립니다','2027년 열두 달을 하나하나 짚어 봅니다',[['일과 직장','평가와 승진,<br>이직과 새 일 시작하기 좋은 시기'],['재물','큰돈이 쏟아지는 시기와<br>돈이 빠져나가는 시기'],['사업과 문서','계약과 집·부동산,<br>사업과 부업, 투자까지']]],
+  ['또, 곁에 있는','나를 도와줄 사람을<br>자세하게 알려 드립니다','누가 은인이고 누구를 조심할지 대비합니다',[['연애와 결혼','새로운 사랑이 찾아오는 시기,<br>연인과 부부 관계'],['사람운','나를 도와줄 은인과 귀인,<br>구설을 조심할 때']]],
   ['그리고 모르면 당하는','위기의 때를<br>미리 알려 드립니다','미리 알면 대비할 수 있습니다',[['삼재와 대운','삼재인지 확인하고<br>큰 운이 바뀌는지 봅니다'],['건강과 이동','조심할 시기와 생활 습관,<br>이사하고 움직이기 좋은 시기']]]],
  doubt:['“또 뻔한 말만 하는 거 아닐까?”','“누구한테나 하는 말이겠지”'],doubtA:'풀이마다 내 사주의<br>어느 글자 때문인지<br>함께 적어 드립니다'},
 wealth:{
@@ -9022,18 +9051,18 @@ function giHtml(p,K){const {X,T,n,v,risk,lk,faq,smp,tocP,pages}=K,Y={...GI_TX[p.
  <section class="gi-def"><h2>${Y.def}</h2><p class="gi-dq">“${Y.defQ}”</p><div class="gi-sky"><p>${Y.sky}</p></div></section>
  <section class="gi-q"><p class="gi-ql">${Y.q}</p>${img('a','gi-qi','사주를 들여다보는 금월선녀')}<div class="gi-qe"><p>${Y.qa}</p><b>${Y.qb}</b></div></section>
  <section class="gi-how gr-how">${GI_CORN}<h2><em>금월선녀는</em>${Y.how}</h2>${GI_KNOT}<p>${Y.howT(v)}</p><p>${Y.howB}</p>${img('b','gi-hi','붓으로 사주를 적는 금월선녀')}</section>
- <section class="gi-paper"><div class="gi-hanji">${GI_CORN}<h3>${n} 님의 사주를 펼쳐 보니</h3>${X.three(v).map(([a,b,c])=>`<div><b>${esc(a)}</b><strong>${esc(b)}</strong><p>${esc(c)}</p></div>`).join('')}</div></section>
+ <section class="gi-paper"><div class="gi-hanji">${GI_CORN}<h3>${n} 님의 사주를 펼쳐 보니</h3>${X.three(v).map(([a,b,c])=>`<div><b>${esc(a)}</b><strong>${esc(b)}</strong><p>${esc(c).replace(/\n/g,'<br>')}</p></div>`).join('')}</div></section>
  <section class="gi-night"><i class="gi-cres"></i><h2>${Y.if1}</h2><p class="gi-s">${Y.if2}</p><p class="gi-b">${Y.if3}</p><i class="gi-star"></i>
   <div class="gi-arc"><h3>${Y.lit}</h3>${Y.ask.map(t=>`<p>${t}</p>`).join('')}<i class="gi-dots"></i></div>
   <p class="gi-m0">${Y.must0}</p><div class="gi-laurel"><p>${Y.must}</p></div><h3 class="gi-mn">${Y.mustN}</h3>
-  <div class="gi-mock"><div class="tb"><img src="assets/sample/${p.id}-body.jpg" alt="실제 리포트 화면" loading="lazy"></div><div class="ph"><img src="assets/sample/${p.id}-${smp}.jpg" alt="실제 리포트 화면" loading="lazy"></div></div></section>
+  <div class="gi-mock"><div class="tb"><img src="assets/sample/${p.id}-body.jpg" alt="실제 리포트 화면" loading="lazy"></div><div class="ph"><img src="assets/sample/${p.id}-text.jpg" alt="리포트 설명 화면" loading="lazy"></div></div></section>
  <section class="gi-risk gr-risk"><h2>${n} 님에게 다가오는<em>${T.w} 위기</em></h2><ol>${risk.map(([t,l],k)=>`<li class="${l?'locked':''}"><i>${l?icon('lock'):k+1}</i><span>${l?[T.w+' 위기를 막는 방법은 리포트에 적어 드려요','언제, 무엇 때문인지 자세하게 짚어 드려요'][lk[0]++?1:0]:t.replace(/^(\d+년(?: \d+월)?|\d+월)/,'<b>$1</b>')}</span></li>`).join('')}</ol></section>
  <section class="gr-dark gr-offer gi-offer" id="cw-offer"><p class="gr-eye">금월선녀가 직접 짚어 드리는</p><h2 class="gr-brush">${T.nm}</h2><ul class="gr-get">${(Y.get||(SALES[p.id].locks||[]).concat([X.get])).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <div class="gr-price"><div><span>${T.nm} 복채</span><s>${money(p.original)}</s></div><div><span>한정 특별할인 <em>${discountPercent(p)}%</em></span><b>-${money(p.original-p.price)}</b></div><div class="fin"><span>최종 혜택가</span><strong>${money(p.price)}</strong></div></div><p class="gr-small">${pages} PDF를 이메일로 보내드려요. 보통 10분 안에 도착해요.</p></section>
  <section class="gi-full"><p class="t0">${Y.moon0}</p><h2>${Y.moon}</h2><p class="t1">${Y.moon1}</p><p class="t2">${Y.moonP}</p>${img('c','gi-ci','금월선녀')}<p class="t3">${Y.moonE}</p></section>
  <section class="gi-blue">${img('roof','gi-roof')}${Y.box.map(([a,b,c,L])=>`<div class="gi-g"><p class="g0">${a}</p><h2>${b}</h2><p class="g1">${c}</p><div class="gi-w">${L.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div>`).join('')}</section>
  <section class="gi-doubt"><p>혹시… 이런 마음으로<br>망설이고 계신가요?</p>${Y.doubt.map(t=>`<b>${t}</b>`).join('')}<i></i><h2>${Y.doubtA}</h2><small>계산은 생년월일 10,000개를 전문 만세력과<br>맞춰 봤고, 모두 똑같았습니다</small><img class="gi-fi" src="${p.id==='intimate'?A('f'):GR_IMG(p.id,'band')}" alt="" decoding="async"></section>
- <section class="gi-cmp gr-cmp"><h2>무료로 본 것과<em>리포트에서 볼 것</em></h2><table><thead><tr><th></th><th>무료</th><th>리포트</th></tr></thead><tbody>${X.free.map(([t,f])=>`<tr><td>${t}</td><td class="${f?'o':'x'}">${f?'○':'–'}</td><td class="o">○</td></tr>`).join('')}</tbody></table></section>
+ ${p.id==='newyear'?'':`<section class="gi-cmp gr-cmp"><h2>무료로 본 것과<em>리포트에서 볼 것</em></h2><table><thead><tr><th></th><th>무료</th><th>리포트</th></tr></thead><tbody>${X.free.map(([t,f])=>`<tr><td>${t}</td><td class="${f?'o':'x'}">${f?'○':'–'}</td><td class="o">○</td></tr>`).join('')}</tbody></table></section>`}
  <section class="gi-toc gr-toc"><div class="gi-th"><i>금월</i><p>금월선녀의</p><h2>${T.nm}<br><em>목차</em></h2></div><ol>${toc.map(t=>{if(v.solo&&CW_TOC_TITLES_RN_S[t[0]])t=[t[0],...CW_TOC_TITLES_RN_S[t[0]]];return `<li><span>제${t[0]}장</span><b>${esc(t[1])}</b>${t[2]?`<em>${esc(t[2])}</em>`:''}<ul>${(tocP[t[0]]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`}).join('')}</ol></section>
  <section class="gr-paper gr-faq"><h2>자주 묻는 질문</h2>${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
  <section class="gr-end">${`<div class="gr-pic"><img src="${GR_IMG(p.id,'end')}" alt="금월선녀" decoding="async"><h2>${X.end}</h2></div>`}</section><div class="cw-spacer"></div>`}
@@ -9045,13 +9074,15 @@ const GR_U=v=>v.map.unit==='month'?'달':'해',GR_CNT=(v,k)=>v.map.cells.filter(
 const GR_WHEN=v=>{const u=GR_U(v),g=GR_CNT(v,'good'),b=GR_CNT(v,'bad');return `좋은 ${u} ${g?g+'번':'없음'}, 조심할 ${u} ${b?b+'번':'없음'}`};
 const GR_SEAT=v=>'자축인묘진사오미신유술해'[v.fp.day.branch]+'('+'子丑寅卯辰巳午未申酉戌亥'[v.fp.day.branch]+')';
 const GR_NEAR=(v,k)=>{const c=(k&&v.map.cells.find(c=>c.good.includes(k)))||v.map.cells.find(c=>c.good.length);return c?cwWhen(c):''};
+// 십신 뜻: 리포트 용어 풀이(saju/report/knowledge.py TEN_GOD)와 같은 뜻. 모두 받침으로 끝나 뒤에 '을 뜻해요'가 붙는다
+const GR_GOD=g=>({비견:'비견은 나와 같은 편의 힘',겁재:'겁재는 경쟁과 내 것을 나누는 일',식신:'식신은 재능과 먹을 복',상관:'상관은 말솜씨와 틀을 깨는 힘',편재:'편재는 크게 움직이는 돈',정재:'정재는 꾸준히 모이는 돈',편관:'편관은 무거운 책임과 도전',정관:'정관은 직장과 명예를 지키는 힘',편인:'편인은 직감과 남다른 기술',정인:'정인은 공부와 나를 돕는 사람'})[g]||g;
 const GR_TX={
 newyear:{cover:()=>'2027년에는 나도<br>나의 해로 만들어 보자',
  what:'신년운세란?',whatA:'내 사주가<br>2027년을 만나는 이야기',whatB:'같은 2027년이라도<br>누구는 풀리고 누구는 막히는 이유,<br><b>나를 돕는 달이 다르기 때문입니다</b>',
- how:'2027년을 어떻게 볼까요?',three:v=>[['1. 2027년이 나에게 주는 기운',`${v.ny.sg} · ${v.ny.bg}`,'정미년의 두 글자가 내 사주에서 맡는 역할이에요.'],['2. 삼재와 큰 운의 변화',`${v.ny.sj?v.ny.sj:'삼재 아님'}, 대운 ${v.ny.dwCh?'바뀜':'그대로'}`,'대운은 10년마다 바뀌는 큰 운이에요.'],['3. 풀리는 달과 막히는 달',GR_WHEN(v),'2027년 1월부터 12월까지 한 달씩 짚었어요.']],
+ how:'2027년을 어떻게 볼까요?',three:v=>[['1. 2027년이 나에게 주는 기운',`${v.ny.sg} · ${v.ny.bg}`,`정미년의 두 글자가\n내 사주에서 맡는 역할이에요.\n${GR_GOD(v.ny.sg)},\n${GR_GOD(v.ny.bg)}을 뜻해요.`],['2. 삼재와 큰 운의 변화',`${v.ny.sj?v.ny.sj:'삼재 아님'}, 대운 ${v.ny.dwCh?'바뀜':'그대로'}`,'삼재는 12년마다 3년 동안 조심하라는 때를 뜻하고,\n대운은 10년마다 바뀌는 큰 운을 뜻해요.'],['3. 풀리는 달과 막히는 달',GR_WHEN(v),`2027년 1월부터 12월까지 한 달씩 짚었어요.\n${v.name} 님에게 좋은 때와 조심할 때는 언제인지 자세하게 풀어드려요.`]],
  ask:['올해는 정말<br>작년과 달라지고 싶어요','이직이든 이사든<br>언제 움직여야 할지 모르겠어요','2027년이 삼재라는데<br>괜히 겁이 나요','새해 계획은 세우는데<br>늘 흐지부지돼요'],askEnd:'의지가 약해서가 아니라<br><b>움직일 달을 몰랐던 걸 수 있어요</b>',
  get:'돈이 들어오는 달과 나가는 달',free:[['2027년 운의 좋은 점과 조심할 점',1],['좋은 달이 몇 번인지',1],['1월부터 12월까지 달마다 할 일',0],['돈이 들어오는 달과 나가는 달',0],['이직·이사·계약하기 좋은 시기',0],['나를 도와줄 은인',0],['조심할 건강과 구설',0]],
- cap:['1월부터 12월까지 달마다 매긴 점수','처음 보는 분도 읽히는 쉬운 설명'],end:'나를 돕는 달,<br>미리 알고 시작하세요',alt:['눈 덮인 대문 앞에서 청사초롱을 든 금월선녀','열두 장의 종이 앞에서 붓을 든 금월선녀']},
+ cap:['1월부터 12월까지 달마다 매긴 점수','처음 보는 분도 읽히는 쉬운 설명'],end:'나를 도와주는 사주풀이,<br>미리 알고 시작하세요',alt:['눈 덮인 대문 앞에서 청사초롱을 든 금월선녀','열두 장의 종이 앞에서 붓을 든 금월선녀']},
 wealth:{cover:n=>`${n} 님의 재물운,<br>언제 쏟아지고<br>어디로 빠져나갈까요?`,
  what:'재물운이란?',whatA:'타고난 돈 그릇과,<br>돈이 들고 나는 때',whatB:'똑같이 벌어도<br>누구는 모이고 누구는 새는 이유,<br><b>돈이 오는 때가 다르기 때문입니다</b>',
  how:'재물운을 어떻게 볼까요?',three:v=>[['1. 돈을 버는 방식',v.money,'내 여덟 글자에서 돈이 만들어지는 길이에요.'],['2. 돈을 다루는 버릇',`${v.risk} ${v.T.riskW}`,'들어온 돈을 지키는지, 굴리는지를 봐요.'],['3. 돈이 오고 가는 때',GR_WHEN(v),'2027년부터 앞으로 12년을 한 해씩 짚었어요.']],
@@ -9084,7 +9115,7 @@ lifetime:{cover:n=>`${n} 님의 인생,<br>언제 활짝 풀리고<br>언제 조
  cap:['앞으로 12년을 한눈에 보는 표','처음 보는 분도 읽히는 쉬운 설명'],end:'내 운이 풀리는 때,<br>미리 알고 준비하세요',alt:['별이 가득한 밤 혼천의를 든 금월선녀','큰 책을 펼친 금월선녀']}};
 const GR_IMG=(id,k)=>`assets/gr/${id}-${k}.webp`;
 // 상세 화면 사진 미리 받기: 이름 단계 = 맨 위 3장, 질문 단계 = 나머지를 위에서부터(옛 웹툰 그림은 더 이상 안 받는다)
-const grPre=(id,level,sd)=>[GR_IMG(id,'cover'),...(sd?[]:[`assets/gr/moon-${id}.webp`,GR_IMG(id,'a')]),...(level==='top'||sd?[]:[GR_IMG(id,'b'),`assets/gr/star-${id}.webp`,...['c','roof',id==='intimate'?'f':'band','end'].map(k=>GR_IMG(id,k))])];
+const grPre=(id,level,sd)=>[GR_IMG(id,'cover'),...(sd?[]:[`assets/gr/moon-${id}${id==='newyear'?2:''}.webp`,GR_IMG(id,'a')]),...(level==='top'||sd?[]:[GR_IMG(id,'b'),`assets/gr/star-${id}.webp`,...['c','roof',id==='intimate'?'f':'band','end'].map(k=>GR_IMG(id,k))])];
 function grPage(p,i){
  const d=draft(p.id),key=revealKey(p,d),X=GR_TX[p.id];
  app.innerHTML=`<div class="shell flow cw-result gr" data-product="${p.id}"><div class="flow-top cw-top"><a class="icon-btn" href="#/" aria-label="홈으로">${icon('close')}</a><span>${esc(p.name)}</span><span class="icon-btn" aria-hidden="true"></span></div><main id="main"><div class="cw-loading">사주를 펼치는 중…</div></main></div>`;

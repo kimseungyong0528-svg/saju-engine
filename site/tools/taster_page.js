@@ -70,20 +70,31 @@ const TASTER_FROM='unmyeong.fromTaster';
 function tasterGo(id){return `/f/${id}/${['reunion','intimate'].includes(id)?'partner':'reveal'}`}
 function tasterFrom(id,topic){try{sessionStorage.setItem(TASTER_FROM,JSON.stringify({id,topic}))}catch{}}
 function fromTaster(id){try{const v=JSON.parse(sessionStorage.getItem(TASTER_FROM)||'null');return v&&v.id===id?v:null}catch{return null}}
+// 좋은 해가 3년 안에 없을 때 대신 보여 주는 '가장 가까운 좋은 달' 문구. 달은 해보다 작은 운이라 '크게'라고 쓰지 않는다.
+const TF_MONTH={
+money:{line:'돈의 별인 재성(財星)이 바깥에서 들어오는 달',meaning:'재성은 사주에서 돈을 뜻하는 별입니다. 이 별이 들어오는 달에는 월급 밖의 돈이 들어올 길이 열리기 쉽습니다.',hook:'이 달에 돈이 어디서 들어오는지, 그때 어디에 돈을 넣어야 하는지 정확히 알아야, 내 그릇에 맞는 재물운을 온전히 다 받을 수 있습니다.'},
+spouse_m:{line:'아내 자리의 별인 정재(正財)가 바깥에서 들어오는 달',meaning:'남자 사주에서 정재(正財)는 아내, 곧 오래 곁에 둘 사람을 뜻하는 별입니다. 이 별이 들어오는 달에는 진지하게 만날 사람과 이어지기 쉽습니다. 이미 짝이 있다면 그 사람과 한층 가까워지기 좋은 달입니다.',hook:'이 달에 그 사람을 어디서 만나는지 정확히 알아야, 오래 함께할 인연을 놓치지 않습니다.'},
+spouse_f:{line:'남편 자리의 별인 정관(正官)이 바깥에서 들어오는 달',meaning:'여자 사주에서 정관(正官)은 남편, 곧 오래 곁에 둘 사람을 뜻하는 별입니다. 이 별이 들어오는 달에는 진지하게 만날 사람과 이어지기 쉽습니다. 이미 짝이 있다면 그 사람과 한층 가까워지기 좋은 달입니다.',hook:'이 달에 그 사람을 어디서 만나는지 정확히 알아야, 오래 함께할 인연을 놓치지 않습니다.'},
+peach:{line:'사람을 끄는 도화(桃花)가 바깥에서 들어오는 달',meaning:'도화(桃花)는 복숭아꽃이라는 뜻으로, 사람의 눈길을 끄는 매력을 말합니다. 이 달에는 {name} 님의 매력이 평소보다 잘 드러나, 먼저 다가오는 사람이 생기기 쉽습니다.',hook:'이 달에 다가오는 사람 가운데 누구를 잡아야 하는지 정확히 알아야, 커진 매력을 연애로 이어 갈 수 있습니다.'},
+hap_ro:{line:'태어난 날의 지지와 합(合)하는 달',meaning:'태어난 날의 지지는 연인과 배우자의 자리입니다. 그 자리와 손을 잡는 합(合)이 들어오는 달에는 만나던 사람과 사이가 깊어지고, 새로 만난 사람과도 이어지기 쉽습니다.',hook:'이 달에 마음을 어떻게 전해야 하는지 정확히 알아야, 손을 잡는 기운을 사귐과 결혼으로 이어 갈 수 있습니다.'},
+hap_im:{line:'태어난 날의 지지와 합(合)하는 달',meaning:'태어난 날의 지지는 연인과 배우자의 자리입니다. 그 자리와 손을 잡는 합(合)이 들어오는 달에는 두 사람 사이가 가까워지기 쉽습니다.',hook:'이 달에 관계를 어떻게 굳혀야 하는지 정확히 알아야, 내 그릇에 맞는 궁합운을 온전히 다 받을 수 있습니다.'},
+job:{line:'직장과 자리의 별인 관성(官星)이 바깥에서 들어오는 달',meaning:'관성은 나를 알아주는 윗사람과 자리를 뜻하는 별입니다. 이 별이 들어오는 달에는 나를 알아보는 사람이 생기기 쉽습니다.',hook:''}};
+const TF_LOCKS={newyear:['2027년이 나에게 좋은 해인지\n월별 운세와 흐름 풀이','삼재와 대운이 바뀌었는지 확인','1월부터 12월까지 달마다 할 일']},TF_CTA={newyear:'내 2027년 신년 운세 이어서 보기'};
+function tasterNearMonth(fp,sex,id,texts){const R=texts.REVEAL;return revealLib.luckMap(fp,sex,'reunion',{...texts,REVEAL:{...R,PRODUCTS:{...R.PRODUCTS,reunion:R.PRODUCTS[id]}}},revealStartYear(),revealStartMonth(revealLib)).cells.find(c=>c.good.length)}
 function tasterFocusHtml(r,id){
  const t=tasterTopic(id),fp=tasterState.fp;if(!t||!fp||!revealLib)return '';
  const {tst,texts}=tasterLib,me=tasterState.person,R=texts.REVEAL,p=pById(id),n=esc(r.name);
  const gi=r.good.findIndex(a=>a.id===id),bi=r.bad.findIndex(a=>a.id===id),good=gi>=0,a=good?r.good[gi]:r.bad[bi];
  const other=tst.areaParts(fp,me,texts,id)[good?'bad':'good'];
  const m=revealLib.luckMap(fp,me.sex,id,texts,revealStartYear(),revealStartMonth(revealLib)),month=m.unit==='month',U=month?'달':'해';
- const vals={name:r.name,weak:m.weak},near=m.cells.find(c=>c.good.length),job=k=>/직장|승진|이직/.test(R.MARKS[k].meaning),mk=near&&R.MARKS[(id==='lifetime'&&near.good.find(k=>!job(k)))||near.good[0]],cnt=k=>{const c=m.cells.filter(x=>x[k].length).length;return c?c+'번 있어요':'없어요'},J=month?'은':'는';
- const span=m.cells.length===24?'앞으로 24개월':month?'2027년 열두 달':'앞으로 12년',when=near?(id==='newyear'?'2027년 '+near.label:month?near.label:near.label+'년'):'';
+ const vals={name:r.name,weak:m.weak},near0=m.cells.find(c=>c.good.length),far=!month&&(!near0||+near0.label>revealStartYear()+2),nearM=far?tasterNearMonth(fp,me.sex,id,texts):null,near=nearM||near0,job=k=>/직장|승진|이직/.test(R.MARKS[k].meaning),mk=near&&(nearM?TF_MONTH:R.MARKS)[(id==='lifetime'&&near.good.find(k=>!job(k)))||near.good[0]],cnt=k=>{const c=m.cells.filter(x=>x[k].length).length;return c?c+'번 있어요':'없어요'},J=month?'은':'는';
+ const span=m.cells.length===24?'앞으로 24개월':month?'2027년 열두 달':'앞으로 12년',when=near?(id==='newyear'?'2027년 '+near.label:month||nearM?near.label:near.label+'년'):'';
  return `<section class="taster-focus" aria-label="${esc(t[3])}"><span class="tf-rank ${good?'good':'bad'}">${good?'좋은 운':'조심할 운'} ${(good?gi:bi)+1}위</span><h2>${n} 님의 ${esc(t[3])}</h2>
  <p>${esc(a.text)}</p>
  ${other?`<h3>${good?'조심할 점도 있어요':'그래도 좋은 점이 있어요'}</h3><p>${esc(other.text)}</p>`:''}
- ${near?`<div class="tf-near"><small>가장 가까운 좋은 ${U}</small><strong>${esc(when)}</strong><p>${esc(tst.fill(mk.line,vals))}입니다. ${esc(tst.fill(mk.meaning,vals))}</p></div>`:''}
+ ${near?`<div class="tf-near"><small>가장 가까운 좋은 ${nearM?'달':U}</small><strong>${esc(when)}</strong><p>${esc(tst.fill(mk.line,vals))}입니다. ${esc(tst.fill(mk.meaning,vals))}</p></div>`:''}
  <p class="tf-count">${span} 가운데<br>좋은 ${U}${J} ${cnt('good')}.<br>조심할 ${U}${J} ${cnt('bad')}.</p>
- <div class="tf-more"><h3>여기까지만 보면 안 돼요</h3><p>${esc(tst.fill(mk&&id!=='lifetime'?mk.hook:a.hook,vals))}</p><ul>${(SALES[id]?.locks||[]).map(x=>`<li>${icon('lock')}<span>${esc(x)}</span></li>`).join('')}</ul><a class="taster-pick-cta" href="#${tasterGo(id)}" data-taster-product="${id}">내 ${esc(p.short)}에서 이어 보기 →</a><small>방금 넣은 생일 그대로, 다시 입력 없이</small></div></section><h2 class="tf-rest">${n} 님의 나머지 운도<br>모두 봐 드릴게요</h2>`;
+ <div class="tf-more"><h3>여기까지만 보면 안 돼요</h3><p>${esc(tst.fill(mk&&id!=='lifetime'?mk.hook:a.hook,vals))}</p><ul>${(TF_LOCKS[id]||SALES[id]?.locks||[]).map(x=>`<li>${icon('lock')}<span>${esc(x).replace('\n','<br>')}</span></li>`).join('')}</ul><a class="taster-pick-cta" href="#${tasterGo(id)}" data-taster-product="${id}">${TF_CTA[id]||`내 ${esc(p.short)}에서 이어 보기`} →</a><small>방금 넣은 생일 그대로, 다시 입력 없이</small></div></section><h2 class="tf-rest">${n} 님의 나머지 운도<br>모두 봐 드릴게요</h2>`;
 }
 function grHero(t,h){return h.replace(/<img src="[^"]+"/,`<img src="${GR_IMG(t,'cover')}"`)}
 function tasterPage(topic=tasterState.topic){
